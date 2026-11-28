@@ -7,6 +7,7 @@ on:
       - feature/replace-home-video-20261128
       - feature/ux-readability-privacy-20261128
       - feature/replace-hero-video-20261128b
+      - feature/hero-premium-editorial-20261128
   workflow_dispatch:
 
 permissions:
@@ -52,6 +53,16 @@ jobs:
           assert "motion-feature" not in html, "Removed video block still in homepage"
           assert "Авто в России" not in html, "Russian country tile not removed"
           assert html.count('class="approved-country"') == 3
+          assert 'Ваш автомобиль.' in html
+          assert 'Без случайных решений.' in html
+          assert 'без компромиссов' not in html
+          assert 'assets/hero-editorial.css' in html
+          assert pathlib.Path('assets/hero-editorial.css').is_file()
+          editorial=pathlib.Path('assets/hero-editorial.css').read_text(encoding='utf8')
+          assert 'Playfair Display' in editorial
+          assert 'white-space:normal' in editorial
+          assert 'prefers-reduced-motion' in editorial
+          assert 'assets/home-hero-latest.mp4' in html
           assert 'assets/fullscreen-hero.css' in html
           assert pathlib.Path('assets/fullscreen-hero.css').exists()
           hero_css=pathlib.Path('assets/fullscreen-hero.css').read_text(encoding='utf8')
