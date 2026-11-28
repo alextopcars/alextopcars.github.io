@@ -841,7 +841,7 @@ Promise.allSettled([
  const selected=new Map();
  // Manual offers keep priority if the identical vehicle is also advertised in Telegram.
  [...manual,...telegram].forEach(car=>{
-  const key=(String(car.make||'').replace(/[-\\s]/g,'')+'|'+String(car.model||'')+'|'+String(car.year||'')+'|'+
+  const key=(String(car.make||'').replace(/[-\s]/g,'')+'|'+String(car.model||'')+'|'+String(car.year||'')+'|'+
    (car.mileageKm!=null?'mileage:'+String(car.mileageKm):'price:'+String(car.priceRub))).toLocaleLowerCase('ru-RU');
   if(!selected.has(key))selected.set(key,car);
  });
