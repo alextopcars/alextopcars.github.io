@@ -296,7 +296,7 @@ def build_car(message: dict, today: dt.date) -> dict | None:
         availability_label = "Под заказ"
     elif explicit_stock and age < 15:
         status = "stock"
-        availability_label = "В наличии за рубежом (по посту)" if outside else "В наличии (по посту)"
+        availability_label = "В наличии за рубежом" if outside else "В наличии"
     else:
         # Older stock declarations and unspecified offers must not be presented
         # as definitely available in Belgorod today.
