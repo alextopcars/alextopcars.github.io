@@ -284,6 +284,10 @@ def build_car(message: dict, today: dt.date) -> dict | None:
     power_match = re.search(r"\(?\s*(\d{2,4})\s*л\.?\s*с\.?\s*\)?", content, re.I)
     transmission_match = re.search(r"(?:коробка|КПП)\s*[:：]?\s*(автомат|механика|вариатор|робот)", content, re.I)
     drive_match = re.search(r"привод\s*[:：]?\s*(передний|задний|полный)", content, re.I)
+    mileage_match = re.search(r"(?im)^\s*[•◾✅\-]*\s*пробег\s*[:：-]?\s*([\d .]+)\s*(?:км)?", content)
+    mileage = int(re.sub(r"\D", "", mileage_match.group(1))) if mileage_match else None
+    if mileage is not None and not (0 <= mileage <= 1000000):
+        mileage = None
     outside = bool(re.search(r"(?:из\s+Китая|в\s+Китае|в\s+Бишкеке|из\s+Кореи|в\s+Корее|из\s+Европы)", head, re.I))
     arrival = bool(re.search(r"стоимость\s+под\s*🔑\s+до\s+Белгорода", content, re.I))
 
@@ -312,6 +316,7 @@ def build_car(message: dict, today: dt.date) -> dict | None:
         "make": make,
         "model": model,
         "year": year,
+        "mileageKm": mileage,
         "priceRub": price,
         "priceNote": price_note,
         "availabilityLabel": availability_label,
@@ -388,7 +393,48 @@ def merge_existing(existing: list[dict], fetched: list[dict], today: dt.date) ->
         car = build_car(message, today)
         if car:
             merged[car["sourceId"]] = car
-    cars = sorted(merged.values(), key=lambda c: (c["postedAt"], int(c["sourceId"].split("/")[1])), reverse=True)[:MAX_ITEMS]
+    ordered = sorted(merged.values(), key=lambda c: (c["postedAt"], int(c["sourceId"].split("/")[1])), reverse=True)
+    # Reposting the same vehicle with a changed price should not produce two
+    # cards. When mileage is known, it is part of the stable vehicle identity.
+    def key(car: dict) -> tuple:
+        base = (str(car.get("make", "")).casefold(), str(car.get("model", "")).casefold(), car.get("year"))
+        mileage = car.get("mileageKm")
+        return base + (("mileage", mileage) if mileage is not None else ("price", car.get("priceRub")),)
+
+    sold: dict[tuple, dt.date] = {}
+    for message in fetched:
+        caption = message.get("text", "") or ""
+        if not SOLD_PATTERN.search(caption):
+            continue
+        lines = [re.sub(r"\s+", " ", line).strip() for line in caption.splitlines() if line.strip()]
+        title = extract_title(lines)
+        if not title:
+            continue
+        sample = dict(message)
+        # Reconstruct a temporary stock-like caption to derive standard fields.
+        sample["text"] = caption.replace("#продано", "").replace("ПРОДАН", "").replace("Продан", "")
+        test = build_car(sample, today)
+        if test is None:
+            continue
+        fingerprint = key(test)
+        try:
+            sold_date = dt.datetime.fromisoformat(message["date"].replace("Z", "+00:00")).date()
+        except (ValueError, KeyError):
+            continue
+        sold[fingerprint] = max(sold_date, sold.get(fingerprint, sold_date))
+
+    cars: list[dict] = []
+    observed_keys: set[tuple] = set()
+    for car in ordered:
+        fingerprint = key(car)
+        if fingerprint in observed_keys:
+            continue
+        if fingerprint in sold and sold[fingerprint] >= dt.date.fromisoformat(car["postedAt"]):
+            continue
+        observed_keys.add(fingerprint)
+        cars.append(car)
+        if len(cars) >= MAX_ITEMS:
+            break
     # Telegram may repeat one unrelated preview thumbnail on multiple posts.
     # Shared external photo URLs are ambiguous; never present them as a car's photo.
     photo_counts = Counter(url for c in cars for url in (c.get("images") or []) if url.startswith("https://"))
