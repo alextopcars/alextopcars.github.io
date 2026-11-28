@@ -1,0 +1,237 @@
+
+/* ALEX.TOPCARS — continuous unfiltered video up to the stock catalog.
+ * Approved logo artwork is used with true transparency: no dark rectangle. */
+
+/* Logo on light header / dark footer: pixel-perfect source contours. */
+.approved-header .brand{
+  width:286px;
+  flex:0 0 286px;
+  height:auto;
+  min-width:0;
+}
+.approved-header .brand-approved,
+.footer .footer-main .brand-approved{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:72px;
+  object-fit:contain;
+  background:transparent!important;
+  border:0;
+  border-radius:0!important;
+  box-shadow:none!important;
+  filter:none;
+}
+.footer .footer-main .brand-approved{
+  width:min(340px,100%);
+  max-height:none;
+}
+.approved-header .container{
+  width:min(1680px,calc(100% - 48px));
+}
+.approved-header .header-inner{
+  gap:clamp(10px,1.1vw,19px);
+}
+.approved-header .nav{
+  gap:clamp(10px,1.15vw,19px);
+  font-family:Montserrat,Manrope,Arial,sans-serif;
+  font-size:clamp(16px,1.02vw,18px);
+  font-weight:650;
+  letter-spacing:0;
+  line-height:1.35;
+}
+.approved-header .phone-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  flex:0 0 auto;
+  font-family:Montserrat,Manrope,Arial,sans-serif;
+  font-size:17px;
+  font-weight:700;
+  letter-spacing:-.03em;
+  color:#112d21;
+  padding:7px 9px;
+  border:0;
+  background:transparent;
+  box-shadow:none;
+  white-space:nowrap;
+}
+.approved-header .phone-pill span{
+  font-family:Montserrat,Manrope,Arial,sans-serif;
+  font-size:26px;
+  line-height:1.22;
+  font-weight:750;
+  letter-spacing:-.045em;
+  font-variant-numeric:tabular-nums;
+}
+.approved-header .phone-pill:hover{color:#9e7235}
+.approved-header .header-chat{font-size:13px;padding:12px 15px}
+.approved-header .header-contacts{gap:9px}
+.approved-header .social-link{display:none}
+/* A larger navigation and phone require a compact menu on narrower screens. */
+@media(max-width:1550px){
+  .approved-header .brand{width:274px;flex-basis:274px}
+  .approved-header .menu-toggle{display:block}
+  .approved-header .nav{
+    display:none;
+    position:absolute;
+    top:100%!important;
+    left:0;
+    right:0;
+    z-index:20;
+    margin:0;
+    padding:19px max(24px,6vw);
+    background:rgba(255,253,248,.98);
+    box-shadow:0 18px 30px rgba(17,44,28,.13);
+    border-bottom:1px solid #e8dfd1;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:2px;
+    transform:none;
+  }
+  .approved-header .nav.open{display:flex}
+  .approved-header .nav a{font-size:17px;padding:11px 6px}
+  .approved-header .phone-pill span{font-size:26px}
+}
+@media(max-width:1020px){
+  .approved-header .brand{width:247px;flex-basis:247px}
+  .approved-header .header-chat{display:none}
+  .approved-header .phone-pill span{font-size:24px}
+}
+@media(max-width:720px){
+  .approved-header .brand{width:209px;flex-basis:209px}
+  .approved-header .brand-approved{max-height:58px}
+  .approved-header .phone-pill span{font-size:19px}
+  .approved-header .phone-pill{font-size:15px;padding:5px 3px}
+  .approved-header .header-inner{gap:7px}
+}
+@media(max-width:560px){
+  .approved-header .container{width:calc(100% - 18px)}
+  .approved-header .brand{width:172px;flex-basis:172px}
+  .approved-header .brand-approved{max-height:51px}
+  .approved-header .phone-pill{display:inline-flex!important;gap:3px;margin:0;padding:4px 0;background:transparent}
+  .approved-header .phone-pill span{font-size:clamp(14px,3.8vw,18px);font-weight:750}
+  .approved-header .menu-toggle{margin-left:3px;padding:7px 8px;flex:0 0 auto}
+  .approved-header .nav a{font-size:18px}
+}
+@media(max-width:395px){
+  .approved-header .brand{width:150px;flex-basis:150px}
+  .approved-header .phone-pill span{font-size:14px}
+  .approved-header .phone-pill{font-size:12px}
+  .approved-header .header-inner{gap:3px}
+}
+@media(max-width:350px){
+  .approved-header .brand{width:133px;flex-basis:133px}
+  .approved-header .phone-pill span{font-size:13px}
+}
+/* Extend the same sticky 100svh video behind the next sections. */
+.opening-cinema > .approved-features,
+.opening-cinema > .approved-bottom,
+.opening-cinema > .import-ad{
+  position:relative;
+  z-index:1;
+  background:transparent!important;
+}
+.opening-cinema > .approved-features{
+  padding:38px 0 18px;
+}
+.opening-cinema .approved-feature{
+  background:rgba(253,251,246,.87);
+  border:1px solid rgba(255,255,255,.83);
+  color:#1e3427;
+  box-shadow:0 15px 40px rgba(11,24,15,.15);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+.opening-cinema .approved-feature::before{
+  content:none!important;
+  display:none!important;
+}
+.opening-cinema .approved-feature:hover{
+  background:rgba(255,255,255,.96);
+  border-color:#d6b883;
+}
+.opening-cinema > .approved-bottom{padding:10px 0 42px}
+.opening-cinema > .approved-bottom .container{
+  background:rgba(255,252,245,.9);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  border-color:rgba(255,255,255,.8);
+  box-shadow:0 14px 32px rgba(4,17,11,.16);
+}
+.opening-cinema > .import-ad{
+  padding-top:clamp(56px,6.8vw,96px);
+  padding-bottom:clamp(55px,7vw,95px);
+  color:#fffdf7;
+}
+.opening-cinema > .import-ad::before{
+  opacity:.22;
+}
+.opening-cinema > .import-ad .kicker{
+  color:#f3d09a!important;
+  text-shadow:0 2px 6px rgba(0,0,0,.7);
+}
+.opening-cinema > .import-ad .import-ad-heading h2{
+  color:#fffdf6!important;
+  text-shadow:0 3px 14px rgba(0,0,0,.83);
+}
+.opening-cinema > .import-ad .import-ad-heading h2 em{
+  color:#f4d395;
+  text-shadow:0 3px 14px rgba(0,0,0,.85);
+}
+.opening-cinema > .import-ad .import-ad-lead p{
+  color:#fffdf6!important;
+  font-weight:650;
+  font-size:16px;
+  line-height:1.7;
+  text-shadow:0 2px 10px rgba(0,0,0,.91);
+}
+.opening-cinema > .import-ad .import-ad-note{
+  color:#fffdf6!important;
+  font-size:13px;
+  line-height:1.8;
+  font-weight:650;
+  text-shadow:0 2px 9px rgba(0,0,0,.92);
+}
+.opening-cinema > .import-ad .import-ad-card{
+  box-shadow:0 14px 43px rgba(8,21,11,.24);
+}
+/* Blend the moving film naturally into the light stock catalogue. */
+.opening-cinema > .cinema-fade{
+  position:relative;
+  z-index:1;
+  height:clamp(175px,20vw,305px);
+  background:linear-gradient(to bottom,
+    rgba(248,246,240,0) 0%,
+    rgba(248,246,240,.14) 20%,
+    rgba(248,246,240,.58) 57%,
+    #f8f6f0 100%);
+  pointer-events:none;
+}
+.section.catalog#catalog{
+  background:#f8f6f0!important;
+  padding-top:45px;
+}
+@media(max-width:900px){
+  .opening-cinema > .approved-features{padding-top:26px}
+  .opening-cinema > .approved-bottom{padding-bottom:29px}
+  .opening-cinema > .import-ad{padding-top:54px}
+  .opening-cinema > .cinema-fade{height:185px}
+}
+@media(max-width:560px){
+  .opening-cinema > .approved-features{padding:19px 0 12px}
+  .opening-cinema .approved-feature{
+    background:rgba(255,253,248,.94);
+    backdrop-filter:blur(6px);
+  }
+  .opening-cinema > .approved-bottom{padding-bottom:18px}
+  .opening-cinema > .approved-bottom .container{background:rgba(255,252,247,.95)}
+  .opening-cinema > .import-ad{padding-top:48px;padding-bottom:48px}
+  .opening-cinema > .import-ad .import-ad-lead p{font-size:15px}
+  .opening-cinema > .import-ad .import-ad-note{font-size:12px}
+  .opening-cinema > .cinema-fade{height:160px}
+  .section.catalog#catalog{padding-top:30px}
+}
+@media(prefers-reduced-motion:reduce){
+  .opening-cinema .approved-feature{transition:none}
+}
