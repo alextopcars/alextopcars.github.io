@@ -61,6 +61,13 @@ class TelegramCatalogTests(unittest.TestCase):
         self.assertIn("за рубежом",car["availabilityLabel"])
         self.assertTrue(car["images"])
 
+    def test_stock_labels_do_not_include_post_suffix(self):
+        local = sync.build_car(message(110, MONZA.replace("из Китая", "из наличия")), TODAY)
+        foreign = sync.build_car(message(111, MONZA), TODAY)
+        self.assertEqual(local["availabilityLabel"], "В наличии")
+        self.assertEqual(foreign["availabilityLabel"], "В наличии за рубежом")
+        self.assertNotIn("(по посту)", local["availabilityLabel"] + foreign["availabilityLabel"])
+
     def test_extract_real_audi_caption(self):
         car=sync.build_car(message(104,AUDI),TODAY)
         self.assertEqual(car["title"],"Audi Q3 35TFCI")
