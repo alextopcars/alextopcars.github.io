@@ -149,3 +149,77 @@ footer .brand-approved{
   .site-header .brand{width:161px;flex-basis:161px}
   .site-header .header-phone{font-size:11px}
 }
+
+
+/* Approved original mockup UI: matching buttons and application form. */
+.hero-actions .button,
+.credit .button,
+.application .button,
+.bank-card .button,
+.button.button-green,
+.button.button-light{
+  min-height:53px;
+  padding:13px 24px;
+  border-radius:999px;
+  font-weight:800;
+  letter-spacing:-.012em;
+  line-height:1.35;
+  transition:background .25s ease,border-color .25s ease,box-shadow .3s ease,transform .3s ease;
+}
+.button.button-green{
+  color:#fffef9;
+  border:1px solid rgba(220,185,121,.56);
+  background:linear-gradient(135deg,#0e4b36 0%,#073625 70%,#062c20 100%);
+  box-shadow:0 12px 26px rgba(8,50,31,.18),inset 0 1px 0 rgba(255,255,255,.13);
+}
+.button.button-green:hover{
+  background:linear-gradient(135deg,#186249,#0b412e);
+  box-shadow:0 17px 30px rgba(8,50,31,.24);
+}
+.button.button-light{
+  background:linear-gradient(145deg,#fffefa,#f8f2e7);
+  border:1px solid #e6d9c5;
+  color:#183e2b;
+  box-shadow:0 8px 18px rgba(30,45,30,.08);
+}
+.application,.bank-card{
+  border:1px solid #e2d5bf;
+  border-radius:24px;
+  background:linear-gradient(145deg,#fffefa,#f9f5ed);
+  box-shadow:0 16px 42px rgba(18,42,26,.09),inset 0 1px 0 #fff;
+}
+.application .field :is(input,select){
+  min-height:52px;
+  border:1px solid #e0d9ca;
+  border-radius:13px;
+  background:#fffefa;
+  color:#1b3426;
+  font-size:16px;
+  box-shadow:inset 0 1px 2px rgba(34,48,30,.035);
+}
+.application .field :is(input,select):focus{
+  border-color:#ba9255;
+  outline:none;
+  box-shadow:0 0 0 3px rgba(194,158,98,.19);
+}
+.application .consent{
+  background:#eff5eb;
+  border-color:#d5dfd0;
+  border-radius:15px;
+}
+.application .consent input[type="checkbox"]{accent-color:#0a5138}
+.application .submit{min-height:55px}
+.summary{
+  border:1px solid rgba(227,195,140,.34);
+  border-radius:23px;
+  background:linear-gradient(155deg,#174835,#0a3526);
+  box-shadow:0 16px 43px rgba(13,42,24,.18);
+}
+@media(max-width:640px){
+  .application,.bank-card{border-radius:19px}
+  .button.button-green,.button.button-light{min-height:51px}
+}
+@media(prefers-reduced-motion:reduce){
+  .button{transition:none!important}
+  .button:hover{transform:none!important}
+}
