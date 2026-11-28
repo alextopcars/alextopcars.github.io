@@ -769,7 +769,7 @@ function renderStockCar(car){
  const images=(Array.isArray(car.images)?car.images:[]).filter(Boolean);
  let imageIndex=0;
  const img=document.createElement('img');img.className='stock-car-main-image';img.alt=car.imageAlt||car.title||'Автомобиль в наличии';img.loading='lazy';img.decoding='async';
- const badge=document.createElement('span');badge.className='stock-car-badge';badge.textContent='В наличии';
+ const badge=document.createElement('span');badge.className='stock-car-badge';badge.textContent=car.availabilityLabel||'В наличии';
  const counter=document.createElement('span');counter.className='stock-car-counter';
  const thumbs=document.createElement('div');thumbs.className='stock-car-thumbs';
  function setImage(index){if(!images.length)return;imageIndex=(index+images.length)%images.length;img.src=images[imageIndex];counter.textContent=(imageIndex+1)+' / '+images.length;thumbs.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',String(i===imageIndex)));}
@@ -785,12 +785,20 @@ function renderStockCar(car){
  const subtitle=document.createElement('div');subtitle.className='stock-car-subtitle';subtitle.textContent=[car.year||'',car.engine?car.engine+' л':'',car.power||''].filter(Boolean).join(' · ');
  titleBox.append(title,subtitle);titleRow.append(titleBox);body.append(titleRow);
  const price=document.createElement('div');price.className='stock-car-price';price.textContent=rubles.format(Number(car.priceRub));body.append(price);
+ if(car.priceNote){
+  const note=document.createElement('p');note.className='stock-car-price-note';note.textContent=car.priceNote;body.append(note);
+ }
+ if(car.source==='telegram'&&car.sourceUrl){
+  const source=document.createElement('a');source.className='stock-car-source';source.href=car.sourceUrl;source.target='_blank';source.rel='noopener noreferrer';
+  source.textContent='Объявление из Telegram'+(car.postedAt?' · '+new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long'}).format(new Date(car.postedAt+'T12:00:00Z')):'');
+  body.append(source);
+ }
  const specs=document.createElement('div');specs.className='stock-car-specs';
  [['Год',car.year],['Двигатель',car.engine?car.engine+' л':''],['Мощность',car.power],['Топливо',car.fuel],['Коробка',car.transmission],['Привод',car.drive]].forEach(pair=>{const el=stockSpec(pair[0],pair[1]);if(el)specs.append(el);});
  body.append(specs);
  const actions=document.createElement('div');actions.className='stock-car-actions';
  const contact=document.createElement('a');contact.className='stock-car-contact';contact.href=personalBase+encodeURIComponent('Здравствуйте! Интересует автомобиль '+(car.title||[car.make,car.model].filter(Boolean).join(' '))+'. Подскажите, пожалуйста, подробности и актуальность цены.');contact.target='_blank';contact.rel='noopener';contact.textContent='Написать по автомобилю';
- const details=document.createElement('a');details.className='stock-car-details';details.href=channelUrl;details.target='_blank';details.rel='noopener';details.textContent='Подробнее ↗';
+ const details=document.createElement('a');details.className='stock-car-details';details.href=car.sourceUrl||channelUrl;details.target='_blank';details.rel='noopener noreferrer';details.textContent=car.sourceUrl?'Пост в Telegram ↗':'Подробнее ↗';
  actions.append(contact,details);body.append(actions);
  const creditLink=document.createElement('a');
  creditLink.className='stock-car-credit';
@@ -799,18 +807,41 @@ function renderStockCar(car){
  body.append(creditLink);
  card.append(gallery);if(images.length>1)card.append(thumbs);card.append(body);return card;
 }
-fetch('data/cars.json?v=20261027-stock-live',{cache:'no-store'})
- .then(response=>{if(!response.ok)throw new Error('Не удалось загрузить каталог');return response.json();})
- .then(items=>{
-  const available=(Array.isArray(items)?items:[]).filter(car=>car&&car.active===true&&car.status==='stock'&&Number.isFinite(Number(car.priceRub))&&Number(car.priceRub)>0);
-  window.__topcarsCatalog=available;
-  window.__topcarsRenderStockCar=renderStockCar;
-  window.dispatchEvent(new CustomEvent("topcars:catalog-ready",{detail:{items:available}}));
-  stockCount.textContent=available.length?'В наличии: '+available.length+' '+(available.length===1?'автомобиль':available.length<5?'автомобиля':'автомобилей'):'Сейчас нет подтверждённых объявлений в наличии';
-  if(!available.length){renderStockEmpty();return;}
-  stockGrid.innerHTML='';available.forEach(car=>stockGrid.append(renderStockCar(car)));
- })
- .catch(error=>{stockCount.textContent='Не удалось обновить список автомобилей';renderStockEmpty();console.error(error);});
+async function fetchStockFeed(url){
+ const response=await fetch(url,{cache:'no-store'});
+ if(!response.ok)throw new Error('HTTP '+response.status+' for '+url);
+ const items=await response.json();
+ if(!Array.isArray(items))throw new Error('Некорректный формат каталога: '+url);
+ return items.filter(car=>car&&car.active===true&&car.status==='stock'&&Number.isFinite(Number(car.priceRub))&&Number(car.priceRub)>0);
+}
+Promise.allSettled([
+ fetchStockFeed('data/cars.json'),
+ fetchStockFeed('data/telegram-cars.json')
+]).then(feeds=>{
+ const [manualResult,telegramResult]=feeds;
+ const manual=manualResult.status==='fulfilled'?manualResult.value:[];
+ const telegram=telegramResult.status==='fulfilled'?telegramResult.value:[];
+ const selected=new Map();
+ // Manual offers keep priority if the identical vehicle is also advertised in Telegram.
+ [...manual,...telegram].forEach(car=>{
+  const key=(String(car.make||'')+'|'+String(car.model||'')+'|'+String(car.year||'')+'|'+Number(car.priceRub)).toLocaleLowerCase('ru-RU');
+  if(!selected.has(key))selected.set(key,car);
+ });
+ const available=[...selected.values()];
+ window.__topcarsCatalog=available;
+ window.__topcarsRenderStockCar=renderStockCar;
+ window.dispatchEvent(new CustomEvent('topcars:catalog-ready',{detail:{items:available}}));
+ stockCount.textContent=available.length?'В наличии: '+available.length+' '+(available.length===1?'автомобиль':available.length%10>=2&&available.length%10<=4&&!(available.length%100>=12&&available.length%100<=14)?'автомобиля':'автомобилей'):'Сейчас нет подтверждённых объявлений в наличии';
+ stockGrid.replaceChildren();
+ if(!available.length){renderStockEmpty();return;}
+ available.forEach(car=>stockGrid.append(renderStockCar(car)));
+ const errorHint=document.getElementById('catalogSyncNote');
+ if(errorHint){
+  const feedBroken=telegramResult.status==='rejected';
+  errorHint.textContent=feedBroken?'Обновления из Telegram временно недоступны. Уточняйте наличие и цены перед покупкой.':
+   'Объявления Telegram обновляются автоматически; наличие и окончательная цена подтверждаются перед сделкой.';
+ }
+}).catch(error=>{stockCount.textContent='Не удалось обновить список автомобилей';renderStockEmpty();console.error(error);});
 const LEAD_API_URL='https://alex-topcars-lead-bot-mg47.onrender.com/website/lead';
 const requestForm=document.getElementById('requestForm');
 const formStatus=document.getElementById('formStatus');
