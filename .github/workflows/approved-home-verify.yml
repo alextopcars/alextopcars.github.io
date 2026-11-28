@@ -9,6 +9,7 @@ on:
       - feature/replace-hero-video-20261128b
       - feature/hero-premium-editorial-20261128
       - feature/continuous-video-hero-steps-20261128
+      - feature/three-block-video-real-logo-20261128
   workflow_dispatch:
 
 permissions:
@@ -25,6 +26,8 @@ jobs:
           node --check assets/light-motion.js
       - name: Check original video checksum
         run: echo "59cb37ade51bf98817ab18800306c4cf0a55fd214cad7542a2e83be51dfa4453  assets/home-hero-latest.mp4" | sha256sum --check --
+      - name: Verify approved source logo checksum
+        run: echo "4a5a999a15b5b606006f071ed940011de74cc87d812c7af8492303e1aac416c8  assets/alex-topcars-approved-logo.png" | sha256sum --check --
       - name: Check homepage and source data
         run: |
           python3 - <<'PY'
@@ -59,6 +62,18 @@ jobs:
           assert 'Личный подбор автомобилей в наличии и под заказ. Корея, Китай, Европа. Проверка предложений и сопровождение на каждом этапе.' in html
           assert 'Без случайных решений.' not in html
           assert 'без компромиссов' not in html
+          assert 'assets/three-block-brand.css' in html
+          brand_css=pathlib.Path('assets/three-block-brand.css').read_text(encoding='utf8')
+          assert 'Montserrat' in brand_css
+          assert '.approved-header .nav' in brand_css
+          assert '.opening-cinema > .approved-countries' in brand_css
+          assert pathlib.Path('assets/alex-topcars-approved-logo.png').is_file()
+          assert html.count('class="brand-approved"') == 2
+          assert 'ALEX.TOPCARS — ПРОВЕРЕННЫЕ АВТОМОБИЛИ' in html
+          assert 'brand-signature__name' not in html
+          credit=pathlib.Path('credit/index.html').read_text(encoding='utf8')
+          assert '../assets/alex-topcars-approved-logo.png' in credit
+          assert credit.count('class="brand-approved"')==2
           assert 'assets/continuous-cinema.css' in html
           assert pathlib.Path('assets/continuous-cinema.css').is_file()
           cinema=pathlib.Path('assets/continuous-cinema.css').read_text(encoding='utf8')
@@ -68,7 +83,10 @@ jobs:
           assert 'image-rendering:auto' in cinema
           assert html.count('id="heroBackgroundVideo"') == 1
           assert html.count('class="opening-cinema"') == 1
-          assert html.index('class="opening-cinema"') < html.index('id="home"') < html.index('id="how"') < html.index('<!-- /opening-cinema') < html.index('class="approved-countries"')
+          opening=html.split('<div class="opening-cinema">',1)[1].split('</div><!-- /opening-cinema',1)[0]
+          assert opening.index('id="home"') < opening.index('id="how"') < opening.index('class="approved-countries"')
+          assert opening.count('<section ') == 3
+          assert html.count('class="approved-country"') == 3
           assert 'assets/hero-editorial.css' in html
           assert pathlib.Path('assets/hero-editorial.css').is_file()
           editorial=pathlib.Path('assets/hero-editorial.css').read_text(encoding='utf8')
