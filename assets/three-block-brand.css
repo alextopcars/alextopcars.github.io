@@ -40,10 +40,10 @@
   display:flex;
   align-items:center;
   gap:clamp(12px,1.3vw,23px);
-  font-family:Manrope,Arial,sans-serif;
-  font-size:clamp(13px,.96vw,15px);
-  font-weight:750;
-  letter-spacing:.012em;
+  font-family:Montserrat,Manrope,Arial,sans-serif;
+  font-size:clamp(14px,1vw,16px);
+  font-weight:600;
+  letter-spacing:.018em;
   line-height:1.35;
   color:#182f25;
   white-space:nowrap;
@@ -62,13 +62,13 @@
   margin-left:auto;
 }
 .approved-header .phone-pill{
-  font-family:Manrope,Arial,sans-serif;
+  font-family:Montserrat,Manrope,Arial,sans-serif;
   font-size:13px;
   font-weight:800;
   padding:12px 13px;
 }
 .approved-header .header-chat{
-  font-family:Manrope,Arial,sans-serif;
+  font-family:Montserrat,Manrope,Arial,sans-serif;
   font-size:13px;
   font-weight:800;
   letter-spacing:0;
@@ -123,14 +123,14 @@
 }
 .opening-cinema .approved-country b{
   color:#fffdf6;
-  font-family:Manrope,Arial,sans-serif;
+  font-family:Montserrat,Manrope,Arial,sans-serif;
   font-size:17px;
   font-weight:800;
   line-height:1.3;
 }
 .opening-cinema .approved-country small{
   color:#f0d7ab;
-  font-family:Manrope,Arial,sans-serif;
+  font-family:Montserrat,Manrope,Arial,sans-serif;
   font-size:13px;
   line-height:1.45;
 }
@@ -140,7 +140,8 @@
 }
 @media(max-width:1500px){
   .approved-header .brand{width:292px;flex-basis:292px}
-  .approved-header .nav{font-size:13px;gap:12px}
+  .approved-header .nav{font-size:14px;gap:12px}
+  .approved-header .social-link{display:none}
   .approved-header .header-chat{font-size:12px;padding:13px}
   .approved-header .phone-pill{font-size:12px;padding:11px}
 }
