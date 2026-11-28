@@ -31,9 +31,6 @@ jobs:
           persist-credentials: true
       - name: Validate parser offline
         run: python3 -m unittest discover -s tests -p test_telegram_catalog.py -v
-      - name: Audit public channel history (temporary diagnostic)
-        if: github.ref == 'refs/heads/feature/telegram-catalog-expanded-20261128'
-        run: python3 scripts/sync_telegram_catalog.py --audit
       - name: Fetch public channel posts and update verified listings
         run: python3 scripts/sync_telegram_catalog.py
       - name: Commit only when catalog data changes
@@ -46,7 +43,16 @@ jobs:
             echo "Catalog unchanged; no commit or Pages rebuild."
           else
             git commit -m "data(catalog): sync verified listings from @alex_topcars"
+            # Another update may race us on this branch: retry, never force-push.
+          pushed=false
+          for attempt in 1 2 3 4; do
             git fetch origin "${GITHUB_REF_NAME}"
-          git rebase "origin/${GITHUB_REF_NAME}"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+            git rebase "origin/${GITHUB_REF_NAME}"
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              pushed=true
+              break
+            fi
+            sleep 2
+          done
+          test "$pushed" = true
           fi
