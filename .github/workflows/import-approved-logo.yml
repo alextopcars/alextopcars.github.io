@@ -1,0 +1,36 @@
+name: Import exact approved logo
+on:
+  push:
+    branches:
+      - feature/three-block-video-real-logo-20261128
+    paths:
+      - .github/workflows/import-approved-logo.yml
+
+permissions:
+  contents: write
+
+jobs:
+  import-logo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Fetch and verify exact cropped approved logo
+        env:
+          LOGO_URL: "https://at.adobe.com/mWWWOkcFWaEWJKch"
+          EXPECTED_SHA256: "4a5a999a15b5b606006f071ed940011de74cc87d812c7af8492303e1aac416c8"
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error --retry 2 --max-time 120 --output assets/alex-topcars-approved-logo.png "$LOGO_URL"
+          file assets/alex-topcars-approved-logo.png
+          test "$(wc -c < assets/alex-topcars-approved-logo.png)" -gt 100000
+          printf '%s  %s\n' "$EXPECTED_SHA256" "assets/alex-topcars-approved-logo.png" | sha256sum --check --
+      - name: Commit approved logo to isolated branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/alex-topcars-approved-logo.png
+          git diff --cached --quiet || git commit -m "assets(brand): add approved ALEX.TOPCARS logo"
+          git push origin HEAD:feature/three-block-video-real-logo-20261128
