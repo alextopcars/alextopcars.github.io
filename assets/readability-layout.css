@@ -34,7 +34,7 @@ body{font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
 #catalog .approved-catalog__top h3{font-size:clamp(24px,2.4vw,34px);line-height:1.15;letter-spacing:-.035em;font-weight:800;margin:0;color:#192e23}
 #catalog .approved-catalog__top p{font-size:14px;margin:6px 0 16px}
 #catalog .approved-catalog__count{font-size:14px}
-#catalog .approved-catalog__filters{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(140px,.85fr);gap:12px}
+#catalog .approved-catalog__filters{grid-template-columns:repeat(5,minmax(0,1fr)) minmax(140px,.85fr);gap:12px}
 #catalog .approved-filter{padding:12px 14px;min-height:64px}
 #catalog .approved-filter label{font-size:12px;font-weight:650}
 #catalog .approved-filter select{font-size:15px;line-height:1.3;font-weight:700;min-height:29px}
