@@ -23,8 +23,8 @@ import urllib.request
 CHANNEL = "alex_topcars"
 BASE = f"https://t.me/s/{CHANNEL}"
 OUT = Path("data/telegram-cars.json")
-MAX_PAGES = 4
-MAX_AGE_DAYS = 30
+MAX_PAGES = 12
+MAX_AGE_DAYS = 90
 MAX_ITEMS = 60
 MAX_PHOTOS = 3
 IMAGE_DIR = Path("images/telegram")
@@ -277,8 +277,6 @@ def get_messages() -> list[dict]:
         if before is not None and next_before >= before:
             break
         before = next_before
-        if len(parsed) < 5:
-            break
     return posts
 
 
@@ -372,6 +370,7 @@ def cache_images(rows: list[dict]) -> None:
 def main() -> int:
     arg = argparse.ArgumentParser()
     arg.add_argument("--dry-run", action="store_true", help="check remote feed without updating JSON")
+    arg.add_argument("--audit", action="store_true", help="diagnose titles, dates and status for fetched posts, no writes")
     args = arg.parse_args()
     today = dt.datetime.now(dt.timezone.utc).date()
     existing: list[dict] = []
@@ -381,6 +380,12 @@ def main() -> int:
             raise RuntimeError("Existing Telegram feed must be a JSON array")
         existing = saved
     fetched = get_messages()
+    if args.audit:
+        print(f'AUDIT: {len(fetched)} public posts found')
+        for m in fetched:
+            short = ' '.join((m.get('text') or '').split())[:145]
+            print(m['post'], m.get('date',''), repr(short))
+        return 0
     rows = merge_existing(existing, fetched, today)
     if not args.dry_run:
         cache_images(rows)
