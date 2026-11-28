@@ -179,19 +179,20 @@ def extract_price(lines: list[str]) -> int | None:
     for line in lines:
         if "₽" not in line and not re.search(r"руб", line, re.I):
             continue
-        if not re.search(r"(?:стоимость|цен[аыу]|₽|руб)", line, re.I):
-            continue
-        if "₽" in line and not re.search(r"(?:стоимость|цен[аыу]|под\s+ключ|руб)", line, re.I):
+        if re.search(r"(?:доп(?:ы|олнительные)|опции|подар[окка])\s+(?:на|стоимостью)\s*[\d .,]+(?:₽|руб)", line, re.I):
+            continue  # Price of accessories is NOT the car's sale price.
+        # A first-line model offer can state the price directly, while other
+        # lines must specifically describe the vehicle's sale price.
+        if not re.search(r"(?:стоимость|цен[аыу]|под\s+ключ|всего\s+[\d .,]+(?:₽|руб))", line, re.I):
             continue
         m = PRICE_VALUE.search(line)
         if not m:
             continue
         digits = re.sub(r"\D", "", m.group(1))
-        if not digits:
-            continue
-        price = int(digits)
-        if 200000 <= price <= 100000000:
-            return price
+        if digits:
+            price = int(digits)
+            if 200000 <= price <= 100000000:
+                return price
     return None
 
 
@@ -201,7 +202,7 @@ def extract_year(lines: list[str]) -> int | None:
         if match:
             return int(match.group(1))
         if re.search(r"(?:год\s+и\s+пробег|главное\s+об\s+авто|год\s+выпуска)", line, re.I):
-            m = re.search(r"(?<!\d)((?:19|20)\d{2})\s*(?:г\.?\b|год\b)", line, re.I)
+            m = re.search(r"(?<!\d)((?:19|20)\d{2})\s*(?:г(?:\.|\b)|год\b)", line, re.I)
             if m:
                 return int(m.group(1))
     # Do not infer a production year from a model range or a sales headline.
@@ -209,24 +210,38 @@ def extract_year(lines: list[str]) -> int | None:
 
 
 def build_car(message: dict, today: dt.date) -> dict | None:
-    source = message.get("post", "")
-    match = POST_PATTERN.fullmatch(source)
+    match = POST_PATTERN.fullmatch(message.get("post", ""))
     if not match:
         return None
-    content = message.get("text", "").replace("\xa0", " ").strip()
-    if not content or SOLD_PATTERN.search(content) or ORDER_PATTERN.search(content):
+    content = (message.get("text") or "").replace("\xa0", " ").strip()
+    if not content or SOLD_PATTERN.search(content):
         return None
     lines = [re.sub(r"\s+", " ", line).strip(" \t\u200b") for line in content.splitlines()]
     lines = [line for line in lines if line]
-    # The channel's promotional footer says "Большой выбор автомобилей в наличии".
-    # That does NOT establish that the specific vehicle in this post is in stock.
-    specific_stock = bool(re.search(r"\bавтомобиль\s+в\s+наличии\b|#вналичии\b", content, re.I))
-    heading_stock = bool(re.search(r"\bв\s+наличии\b", "\n".join(lines[:3]), re.I))
-    if not (specific_stock or heading_stock):
+    title = extract_title(lines)
+    if not title:
         return None
-    title, price, year = extract_title(lines), extract_price(lines), extract_year(lines)
-    if not title or price is None or year is None:
+
+    # Channel footer regularly says "Большой выбор автомобилей в наличии и
+    # под заказ". This is an advertisement for the dealer, NOT a car status.
+    head = "\n".join(lines[:4])
+    explicit_stock = bool(HEADER_STOCK.search(head) or re.search(r"\bавтомобиль\s+в\s+наличии\b", content, re.I))
+    explicit_order = bool(SPECIFIC_ORDER.search(content))
+    price = extract_price(lines)
+    year = extract_year(lines)
+
+    # A model mentioned in an editorial video is not automatically for sale.
+    # An explicit car-specific offer, stock/order statement, or a supported
+    # sale price combined with a CTA is needed.
+    intent = explicit_stock or explicit_order or bool(
+        SALE_INTENT.search(head) or
+        (price is not None and SALE_INTENT.search(content))
+    )
+    if not intent:
         return None
+    if DELIVERY_OR_SHOWCASE.search(head) and not explicit_stock and not explicit_order:
+        return None
+
     date_value = message.get("date") or ""
     if not date_value:
         return None
@@ -237,32 +252,51 @@ def build_car(message: dict, today: dt.date) -> dict | None:
     age = (today - posted).days
     if age < -1 or age >= MAX_AGE_DAYS:
         return None
-    brand_parts = title.split()
-    if len(brand_parts) < 2:
+
+    brand_match = BRAND_PATTERN.match(title)
+    if not brand_match:
         return None
-    make = brand_parts[0]
-    if len(brand_parts) >= 3 and " ".join(brand_parts[:2]) in BRAND_ALIASES:
-        make = " ".join(brand_parts[:2])
-        model = " ".join(brand_parts[2:])
+    make = brand_match.group(0)
+    if make.lower().replace(" ", "-") in ("mercedes-benz", "mercedesbenz"):
+        make = "Mercedes-Benz"
+    elif make.upper() == "BMW":
+        make = "BMW"
+    elif make.lower() == "kia":
+        make = "Kia"
+    elif make.lower() == "уаз":
+        make = "УАЗ"
     else:
-        model = " ".join(brand_parts[1:])
+        make = make[0].upper() + make[1:].lower()
+    model = title[brand_match.end():].strip(" -")
     if not model:
         return None
-    engine = ""
-    engine_match = re.search(r"двигатель\s*[:：]?\s*(\d[.,]\d)", content, re.I)
-    if engine_match:
-        engine = engine_match.group(1).replace(",", ".")
+
+    engine_match = re.search(
+        r"двигатель\s*[:：]?\s*(?:(?:дизель|бензин|гибрид|бензиновый)\s*)?(\d[.,]\d)", content, re.I)
     power_match = re.search(r"\(?\s*(\d{2,4})\s*л\.?\s*с\.?\s*\)?", content, re.I)
-    transmission = "Автомат" if re.search(r"коробка\s*[:：]?\s*автомат", content, re.I) else ""
-    drive = "Передний" if re.search(r"привод\s*[:：]?\s*передний", content, re.I) else ("Полный" if re.search(r"привод\s*[:：]?\s*полный", content, re.I) else "")
-    outside = bool(re.search(r"(?:из\s+Китая|в\s+Китае|в\s+Бишкеке|из\s+Кореи|в\s+Корее|из\s+Европы)", content, re.I))
-    arrival = "под ключ до Белгорода" if re.search(r"стоимость\s+под\s*🔑\s+до\s+Белгорода", content, re.I) else ""
-    note = "Заявлено в Telegram: в наличии за рубежом" if outside else "Заявлено в Telegram: в наличии"
-    if arrival:
-        note += "; цена " + arrival
-    note += ". Уточняйте стоимость и доступность перед оплатой."
+    transmission_match = re.search(r"(?:коробка|КПП)\s*[:：]?\s*(автомат|механика|вариатор|робот)", content, re.I)
+    drive_match = re.search(r"привод\s*[:：]?\s*(передний|задний|полный)", content, re.I)
+    outside = bool(re.search(r"(?:из\s+Китая|в\s+Китае|в\s+Бишкеке|из\s+Кореи|в\s+Корее|из\s+Европы)", head, re.I))
+    arrival = bool(re.search(r"стоимость\s+под\s*🔑\s+до\s+Белгорода", content, re.I))
+
+    if explicit_order:
+        status = "order"
+        availability_label = "Под заказ"
+    elif explicit_stock and age < 15:
+        status = "stock"
+        availability_label = "В наличии за рубежом (по посту)" if outside else "В наличии (по посту)"
+    else:
+        # Older stock declarations and unspecified offers must not be presented
+        # as definitely available in Belgorod today.
+        status = "offer"
+        availability_label = "Наличие уточняется"
+
+    price_note = "Цена не указана в публикации — уточняйте перед заказом." if price is None else (
+        "Цена по публикации" + (" под ключ до Белгорода" if arrival else "") +
+        ". Подтвердите стоимость и наличие перед оплатой."
+    )
     return {
-        "sourceId": source,
+        "sourceId": message["post"],
         "sourceUrl": f"https://t.me/{CHANNEL}/{match.group(1)}",
         "source": "telegram",
         "postedAt": posted.isoformat(),
@@ -271,16 +305,16 @@ def build_car(message: dict, today: dt.date) -> dict | None:
         "model": model,
         "year": year,
         "priceRub": price,
-        "priceNote": note,
-        "availabilityLabel": "В наличии за рубежом" if outside else "В наличии (по публикации)",
-        "engine": engine,
+        "priceNote": price_note,
+        "availabilityLabel": availability_label,
+        "engine": engine_match.group(1).replace(",", ".") if engine_match else "",
         "power": f"{power_match.group(1)} л.с." if power_match else "",
-        "transmission": transmission,
-        "drive": drive,
+        "transmission": transmission_match.group(1).capitalize() if transmission_match else "",
+        "drive": drive_match.group(1).capitalize() if drive_match else "",
         "images": (message.get("photos") or [])[:6],
         "imageAlt": f"{title}, фото из публикации Telegram",
         "active": True,
-        "status": "stock",
+        "status": status,
     }
 
 
