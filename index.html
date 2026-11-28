@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#10130f">
+<meta name="theme-color" content="#092d20">
 <meta name="description" content="ALEX.TOPCARS — личный подбор, покупка и доставка автомобилей из Кореи, Китая и Европы. Автовыкуп, Trade-in и комиссионная продажа.">
 <link rel="canonical" href="https://alextopcars.github.io/">
 <meta property="og:url" content="https://alextopcars.github.io/">
@@ -457,6 +457,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 <link rel="stylesheet" href="assets/continuous-cinema.css?v=20261128-continuous" />
 <link rel="stylesheet" href="assets/three-block-brand.css?v=20261128a" />
 <link rel="stylesheet" href="assets/stock-video-transition.css?v=20261128b" />
+<link rel="stylesheet" href="assets/forest-header.css?v=20261128d" />
 <meta property="og:image" content="https://alextopcars.github.io/assets/approved-car-scene.jpg">
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -523,13 +524,13 @@ button,a{-webkit-tap-highlight-color:transparent}
 
 <header class="header approved-header">
   <div class="container header-inner">
-    <a class="brand" href="#home" aria-label="ALEX.TOPCARS — главная"><img class="brand-approved" src="assets/alex-topcars-approved-transparent-light.png" alt="ALEX.TOPCARS — ПРОВЕРЕННЫЕ АВТОМОБИЛИ" width="1316" height="251" decoding="async"></a>
+    <a class="brand" href="#home" aria-label="ALEX.TOPCARS — главная"><img class="brand-approved" src="assets/alex-topcars-approved-transparent-dark.png" alt="ALEX.TOPCARS — ПРОВЕРЕННЫЕ АВТОМОБИЛИ" width="1316" height="251" decoding="async" fetchpriority="high"></a>
     <nav class="nav" id="mainNav" aria-label="Главное меню">
       <a class="active" href="#quick-catalog">Каталог</a>
       <a href="#import">Под заказ</a>
       <a href="#services">Услуги</a>
       <a href="/credit/">Автокредит</a>
-      <a href="#how">О компании</a>
+      <a href="#how">Как я работаю</a>
       <a href="#contacts">Контакты</a>
     </nav>
     <div class="header-contacts">
@@ -723,8 +724,23 @@ button,a{-webkit-tap-highlight-color:transparent}
 <script>
 const menuToggle=document.getElementById('menuToggle');
 const mainNav=document.getElementById('mainNav');
-menuToggle.addEventListener('click',()=>{const open=mainNav.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open));menuToggle.textContent=open?'×':'☰';});
-mainNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mainNav.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.textContent='☰';}));
+function setMobileMenu(open){
+ mainNav.classList.toggle('open',open);
+ menuToggle.setAttribute('aria-expanded',String(open));
+ menuToggle.setAttribute('aria-label',open?'Закрыть меню':'Открыть меню');
+ menuToggle.textContent=open?'×':'☰';
+}
+menuToggle.addEventListener('click',()=>setMobileMenu(!mainNav.classList.contains('open')));
+mainNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMobileMenu(false)));
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&mainNav.classList.contains('open')){
+  setMobileMenu(false);
+  menuToggle.focus();
+ }
+});
+document.addEventListener('pointerdown',event=>{
+ if(mainNav.classList.contains('open')&&!mainNav.contains(event.target)&&!menuToggle.contains(event.target))setMobileMenu(false);
+});
 document.getElementById('year').textContent=new Date().getFullYear();
 const stockGrid=document.getElementById('stockGrid');
 const stockCount=document.getElementById('stockCount');
