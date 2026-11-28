@@ -5,6 +5,7 @@ on:
       - feature/approved-exact-homepage
       - feature/hero-video-cleanup
       - feature/replace-home-video-20261128
+      - feature/ux-readability-privacy-20261128
   workflow_dispatch:
 
 permissions:
@@ -57,11 +58,29 @@ jobs:
           assert 'min-height:100svh' in hero_css
           assert 'video' in hero_css
           assert 'assets/home-hero-2026.mp4' in html
+          assert 'poster="assets/approved-car-scene.jpg"' not in html
+          assert 'assets/readability-layout.css' in html
+          assert pathlib.Path('assets/readability-layout.css').exists()
+          assert pathlib.Path('consent.html').exists()
+          assert 'type="checkbox" value="yes" required' in html
+          assert 'personalDataConsent:true' in html
+          assert 'consentVersion:' in html
+          assert html.index('id="home"') < html.index('id="how"') < html.index('id="catalog"')
+          assert html.index('id="catalog"') < html.index('id="quick-catalog"') < html.index('id="stockGrid"')
+          assert html.count('id="approvedSearch"') == 1
+          assert 'id="filterCountry"' not in html
+          assert 'id="filterStatus"' not in html
+          readability=pathlib.Path('assets/readability-layout.css').read_text(encoding='utf8')
+          assert '.services h2' in readability and 'color:#fff!important' in readability
+          assert '.dkp-promo h2' in readability
           assert '9168244b-4c75-4088-b193-9aaa2b565063.mp4' not in html
           assert pathlib.Path('assets/home-hero-2026.mp4').is_file()
           assert not pathlib.Path('assets/hero-motion.mp4').exists()
           privacy=pathlib.Path('privacy.html').read_text(encoding='utf8')
           assert 'по HTTPS' in privacy
           assert 'не содержит собственного сервера' not in privacy
+          assert 'Реквизиты' not in html
+          assert 'наименование' in privacy
+          assert 'consent.html' in privacy
           print("Homepage, real catalog, video and privacy checks passed")
           PY
