@@ -171,6 +171,16 @@ Volkswagen Tiguan
         self.assertIsNone(car["priceRub"])
         self.assertIn(car["status"],("offer","stock"))
 
+    def test_inline_telegram_media_caption_mileage(self):
+        inline=("На продажу из наличия поступает: AUDI A6 "
+                "•год производства: 2021г •пробег: 58.000км "
+                "•двигатель: 2.0(252л.с) •коробка: автомат "
+                "Стоимость: 4.450.000₽")
+        car=sync.build_car(message(418,inline),TODAY)
+        self.assertIsNotNone(car)
+        self.assertEqual(car["mileageKm"],58000)
+        self.assertEqual(car["title"],"AUDI A6")
+
     def test_repost_is_one_vehicle_even_if_price_changes(self):
         raw=MONZA.replace("•пробег: 19.000км", "•пробег: 19.000км")
         one=message(180,raw,"2026-11-18T10:00:00+00:00")
