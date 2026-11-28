@@ -284,7 +284,7 @@ def build_car(message: dict, today: dt.date) -> dict | None:
     power_match = re.search(r"\(?\s*(\d{2,4})\s*л\.?\s*с\.?\s*\)?", content, re.I)
     transmission_match = re.search(r"(?:коробка|КПП)\s*[:：]?\s*(автомат|механика|вариатор|робот)", content, re.I)
     drive_match = re.search(r"привод\s*[:：]?\s*(передний|задний|полный)", content, re.I)
-    mileage_match = re.search(r"(?im)^\s*[•◾✅\-]*\s*пробег\s*[:：-]?\s*([\d .]+)\s*(?:км)?", content)
+    mileage_match = re.search(r"(?im)(?:^|[•◾✅\n])\s*пробег\s*[:：-]?\s*([\d .]+)\s*(?:км)?", content)
     mileage = int(re.sub(r"\D", "", mileage_match.group(1))) if mileage_match else None
     if mileage is not None and not (0 <= mileage <= 1000000):
         mileage = None
@@ -416,7 +416,7 @@ def merge_existing(existing: list[dict], fetched: list[dict], today: dt.date) ->
         normalized_make = re.sub(r"[-\s]", "", brand_match.group(0).casefold())
         model = title[brand_match.end():].strip(" -")
         year = extract_year(lines)
-        mileage_match = re.search(r"(?im)^\s*[•◾✅\-]*\s*пробег\s*[:：-]?\s*([\d .]+)\s*(?:км)?", caption)
+        mileage_match = re.search(r"(?im)(?:^|[•◾✅\n])\s*пробег\s*[:：-]?\s*([\d .]+)\s*(?:км)?", caption)
         mileage = int(re.sub(r"\D", "", mileage_match.group(1))) if mileage_match else None
         price = extract_price(lines)
         fp = (normalized_make, model.casefold(), year)
