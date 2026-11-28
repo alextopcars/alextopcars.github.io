@@ -83,8 +83,10 @@
     const selected=filterCars();
     if (resultsCount) resultsCount.textContent=String(cars.length);
     if (listingCount) listingCount.textContent=selected.length ? 'Найдено: '+selected.length+' '+carsWord(selected.length) : 'Нет предложений по выбранным параметрам';
+    const grouped=window.__topcarsRenderGroupedCatalog;
     const renderer=window.__topcarsRenderStockCar;
-    if (selected.length && typeof renderer === 'function') list.replaceChildren(...selected.map(car=>renderer(car)));
+    if (selected.length && typeof grouped === 'function') grouped(selected);
+    else if (selected.length && typeof renderer === 'function') list.replaceChildren(...selected.map(car=>renderer(car)));
     else showEmpty();
     if (searchNote) {
       searchNote.textContent=selected.length
