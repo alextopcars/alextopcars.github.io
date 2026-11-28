@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import html
 from html.parser import HTMLParser
 import json
@@ -24,6 +25,9 @@ OUT = Path("data/telegram-cars.json")
 MAX_PAGES = 4
 MAX_AGE_DAYS = 30
 MAX_ITEMS = 60
+MAX_PHOTOS = 3
+IMAGE_DIR = Path("images/telegram")
+MAX_IMAGE_BYTES = 3_000_000
 USER_AGENT = "Mozilla/5.0 (compatible; AlexTopCarsCatalogSync/1.0; public Telegram preview)"
 POST_PATTERN = re.compile(r"^alex_topcars/([1-9]\d*)$")
 PHOTO_URL_PATTERN = re.compile(r"""url\(\s*['"]?(https?://[^)'"]+)""")
@@ -300,6 +304,61 @@ def merge_existing(existing: list[dict], fetched: list[dict], today: dt.date) ->
     return sorted(merged.values(), key=lambda c: (c["postedAt"], int(c["sourceId"].split("/")[1])), reverse=True)[:MAX_ITEMS]
 
 
+def cache_images(rows: list[dict]) -> None:
+    """Persist up to 3 Telegram JPEG thumbnails locally so expiring CDN links do not break cards.
+
+    No remote/other-host content is accepted; each download is size and format checked.
+    A media error degrades to the original public URL, never invents a picture.
+    """
+    IMAGE_DIR.mkdir(parents=True, exist_ok=True)
+    in_use: set[str] = set()
+    for car in rows:
+        source_id = car.get("sourceId", "")
+        if not POST_PATTERN.fullmatch(source_id):
+            continue
+        post_id = source_id.split("/")[1]
+        images: list[str] = []
+        for i, url in enumerate((car.get("images") or [])[:MAX_PHOTOS]):
+            if url.startswith("/images/telegram/"):
+                if Path(url.lstrip("/")).exists():
+                    images.append(url)
+                    in_use.add(url)
+                continue
+            parsed = urllib.parse.urlparse(url)
+            host = (parsed.hostname or "").lower()
+            if parsed.scheme != "https" or not any(host == h or host.endswith("." + h) for h in IMAGE_HOSTS):
+                continue
+            digest = hashlib.sha256(url.encode("utf-8")).hexdigest()[:12]
+            name = f"{post_id}-{i}-{digest}.jpg"
+            destination = IMAGE_DIR / name
+            if destination.is_file() and destination.stat().st_size > 1000:
+                pass
+            else:
+                try:
+                    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "image/jpeg"})
+                    with urllib.request.urlopen(req, timeout=16) as response:
+                        mime = (response.headers.get("Content-Type") or "").lower().split(";")[0]
+                        raw = response.read(MAX_IMAGE_BYTES + 1)
+                    if mime not in ("image/jpeg", "image/jpg") or len(raw) > MAX_IMAGE_BYTES or len(raw) < 1000:
+                        raise ValueError(f"Unexpected image size/type: {mime}/{len(raw)}")
+                    if not raw.startswith(b"\xff\xd8\xff"):
+                        raise ValueError("Invalid JPEG image content")
+                    destination.write_bytes(raw)
+                except (OSError, ValueError) as exc:
+                    print(f"Photo {post_id}/{i} unavailable; using public URL as fallback: {exc}")
+                    images.append(url)
+                    continue
+            local = "/" + destination.as_posix()
+            images.append(local)
+            in_use.add(local)
+        car["images"] = images
+
+    # Delete stale auto-imported pictures as listings expire or posts are marked sold.
+    for file in IMAGE_DIR.iterdir():
+        if file.is_file() and file.name != ".gitkeep" and "/" + file.as_posix() not in in_use:
+            file.unlink()
+
+
 def main() -> int:
     arg = argparse.ArgumentParser()
     arg.add_argument("--dry-run", action="store_true", help="check remote feed without updating JSON")
@@ -313,6 +372,8 @@ def main() -> int:
         existing = saved
     fetched = get_messages()
     rows = merge_existing(existing, fetched, today)
+    if not args.dry_run:
+        cache_images(rows)
     print(f"Telegram: {len(fetched)} source posts; {len(rows)} confirmed listing(s); {len(existing)} previous listing(s).")
     for row in rows:
         print(f"  {row['sourceId']}: {row['title']} {row['year']}, {row['priceRub']} RUB")
