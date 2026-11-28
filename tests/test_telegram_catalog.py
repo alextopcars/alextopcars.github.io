@@ -171,6 +171,28 @@ Volkswagen Tiguan
         self.assertIsNone(car["priceRub"])
         self.assertIn(car["status"],("offer","stock"))
 
+    def test_repost_is_one_vehicle_even_if_price_changes(self):
+        raw=MONZA.replace("•пробег: 19.000км", "•пробег: 19.000км")
+        one=message(180,raw,"2026-11-18T10:00:00+00:00")
+        two=message(190,raw.replace("1.500.000₽","1.450.000₽"),DATE)
+        cars=sync.merge_existing([],[one,two],TODAY)
+        self.assertEqual(len(cars),1)
+        self.assertEqual(cars[0]["priceRub"],1450000)
+        self.assertEqual(cars[0]["mileageKm"],19000)
+
+    def test_explicit_sold_repost_removes_old_same_vehicle(self):
+        old=message(180,MONZA,"2026-11-18T10:00:00+00:00")
+        sold=message(191,MONZA+"\n#продано",DATE)
+        cars=sync.merge_existing([],[old,sold],TODAY)
+        self.assertEqual(cars,[])
+
+    def test_marketing_batch_and_delivered_car_not_sale_listing(self):
+        caption=("Новая партия авто уже в Белгороде! Автомобили в наличии "
+                 "— выбирай свой и забирай без ожидания поставки. "
+                 "Audi Q3 новому счастливому владельцу")
+        self.assertIsNone(sync.build_car(message(267,caption),TODAY))
+        self.assertIsNone(sync.extract_year(["год производства 2026-2027(модельный ряд)"]))
+
     def test_shared_unrelated_photo_is_removed(self):
         repeated="https://cdn4.telesco.pe/file/shared-preview"
         a=message(100,MONZA)
