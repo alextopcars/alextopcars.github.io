@@ -14,6 +14,7 @@ on:
       - feature/forest-header-brand-audit-20261128
       - feature/telegram-catalog-sync-20261128
       - feature/telegram-catalog-expanded-20261128
+      - feature/telegram-catalog-cache-fix-20261128
   workflow_dispatch:
 
 permissions:
@@ -158,6 +159,9 @@ jobs:
           assert 'video' in hero_css
           assert 'assets/home-hero-latest.mp4' in html
           assert 'poster="assets/approved-car-scene.jpg"' not in html
+          assert 'assets/readability-layout.css?v=20261128-tg-expanded19' in html
+          assert 'assets/approved-home.js?v=20261128-tg-expanded19' in html
+          assert 'data/telegram-cars.json?window=' in html
           assert 'assets/telegram-catalog.css' in html
           assert pathlib.Path('assets/telegram-catalog.css').exists()
           assert 'data/telegram-cars.json' in html
