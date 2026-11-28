@@ -16,6 +16,7 @@ on:
       - feature/telegram-catalog-expanded-20261128
       - feature/telegram-catalog-cache-fix-20261128
       - feature/clean-stock-status-labels-20261128
+      - feature/approved-original-buttons-forms-20261128
   workflow_dispatch:
 
 permissions:
@@ -163,6 +164,26 @@ jobs:
           assert 'assets/readability-layout.css?v=20261128-tg-expanded19' in html
           assert 'assets/approved-home.js?v=20261128-tg-expanded19' in html
           assert 'data/telegram-cars.json?window=' in html
+          # Original approved visual design: precise visual tokens; no business logic changed.
+          assert 'assets/approved-ui-refresh.css?v=20261128-original-v1' in html
+          original_ui=pathlib.Path('assets/approved-ui-refresh.css').read_text(encoding='utf8')
+          assert '#catalog .stock-car-contact' in original_ui
+          assert 'background:linear-gradient(145deg,#fffefa 0%,#f6efe3 100%)' in original_ui
+          assert '.opening-cinema .approved-features .approved-feature' in original_ui
+          assert '.opening-cinema .approved-feature__link' in original_ui
+          assert '#catalog .approved-catalog__panel' in original_ui
+          assert '#contacts .contact-form' in original_ui
+          assert '.approved-calc-dialog .calc-field input' in original_ui
+          assert 'prefers-reduced-motion' in original_ui
+          assert original_ui.count('{')==original_ui.count('}')
+          credit_style=pathlib.Path('assets/credit.css').read_text(encoding='utf8')
+          assert '.application,.bank-card' in credit_style
+          assert '.button.button-green' in credit_style
+          assert credit_style.count('{')==credit_style.count('}')
+          assert 'id="personalDataConsent"' in html
+          assert 'type="checkbox" value="yes" required' in html
+          assert 'data-open-calculator' in html
+          assert 'id="requestForm"' in html
           assert 'assets/telegram-catalog.css' in html
           assert pathlib.Path('assets/telegram-catalog.css').exists()
           assert 'data/telegram-cars.json' in html
