@@ -15,6 +15,7 @@ on:
       - feature/telegram-catalog-sync-20261128
       - feature/telegram-catalog-expanded-20261128
       - feature/telegram-catalog-cache-fix-20261128
+      - feature/clean-stock-status-labels-20261128
   workflow_dispatch:
 
 permissions:
@@ -171,6 +172,9 @@ jobs:
           assert 'id="catalogSyncNote"' in html
           imported=json.loads(pathlib.Path('data/telegram-cars.json').read_text(encoding='utf8'))
           assert isinstance(imported,list)
+          assert all('(по посту)' not in car.get('availabilityLabel','') for car in imported)
+          assert '(по посту)' not in pathlib.Path('scripts/sync_telegram_catalog.py').read_text(encoding='utf8')
+          assert '(по посту)' not in pathlib.Path('docs/telegram-catalog.md').read_text(encoding='utf8')
           for car in imported:
               assert car.get('source')=='telegram'
               assert car.get('sourceId','').startswith('alex_topcars/')
