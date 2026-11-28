@@ -6,6 +6,7 @@ on:
       - feature/hero-video-cleanup
       - feature/replace-home-video-20261128
       - feature/ux-readability-privacy-20261128
+      - feature/replace-hero-video-20261128b
   workflow_dispatch:
 
 permissions:
@@ -21,7 +22,7 @@ jobs:
           node --check assets/approved-home.js
           node --check assets/light-motion.js
       - name: Check original video checksum
-        run: echo "cfdacc44ed37f5f27fc8addaad1f902cffdb21416144ac494d8ad69d4b40c866  assets/home-hero-2026.mp4" | sha256sum --check --
+        run: echo "59cb37ade51bf98817ab18800306c4cf0a55fd214cad7542a2e83be51dfa4453  assets/home-hero-latest.mp4" | sha256sum --check --
       - name: Check homepage and source data
         run: |
           python3 - <<'PY'
@@ -57,7 +58,7 @@ jobs:
           assert 'content:none!important' in hero_css, "Hero overlays still enabled"
           assert 'min-height:100svh' in hero_css
           assert 'video' in hero_css
-          assert 'assets/home-hero-2026.mp4' in html
+          assert 'assets/home-hero-latest.mp4' in html
           assert 'poster="assets/approved-car-scene.jpg"' not in html
           assert 'assets/readability-layout.css' in html
           assert pathlib.Path('assets/readability-layout.css').exists()
@@ -74,7 +75,8 @@ jobs:
           assert '.services h2' in readability and 'color:#fff!important' in readability
           assert '.dkp-promo h2' in readability
           assert '9168244b-4c75-4088-b193-9aaa2b565063.mp4' not in html
-          assert pathlib.Path('assets/home-hero-2026.mp4').is_file()
+          assert pathlib.Path('assets/home-hero-latest.mp4').is_file()
+          assert not pathlib.Path('assets/home-hero-2026.mp4').exists()
           assert not pathlib.Path('assets/hero-motion.mp4').exists()
           privacy=pathlib.Path('privacy.html').read_text(encoding='utf8')
           assert 'по HTTPS' in privacy
