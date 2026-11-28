@@ -165,10 +165,14 @@ def build_car(message: dict, today: dt.date) -> dict | None:
     content = message.get("text", "").replace("\xa0", " ").strip()
     if not content or SOLD_PATTERN.search(content) or ORDER_PATTERN.search(content):
         return None
-    if not AVAILABLE_PATTERN.search(content):
-        return None
     lines = [re.sub(r"\s+", " ", line).strip(" \t\u200b") for line in content.splitlines()]
     lines = [line for line in lines if line]
+    # The channel's promotional footer says "Большой выбор автомобилей в наличии".
+    # That does NOT establish that the specific vehicle in this post is in stock.
+    specific_stock = bool(re.search(r"\bавтомобиль\s+в\s+наличии\b|#вналичии\b", content, re.I))
+    heading_stock = bool(re.search(r"\bв\s+наличии\b", "\n".join(lines[:3]), re.I))
+    if not (specific_stock or heading_stock):
+        return None
     title, price, year = extract_title(lines), extract_price(lines), extract_year(lines)
     if not title or price is None or year is None:
         return None
@@ -180,7 +184,7 @@ def build_car(message: dict, today: dt.date) -> dict | None:
     except ValueError:
         return None
     age = (today - posted).days
-    if age < -1 or age > MAX_AGE_DAYS:
+    if age < -1 or age >= MAX_AGE_DAYS:
         return None
     brand_parts = title.split()
     if len(brand_parts) < 2:
@@ -287,7 +291,7 @@ def merge_existing(existing: list[dict], fetched: list[dict], today: dt.date) ->
             age = (today - dt.date.fromisoformat(car["postedAt"])).days
         except (ValueError, KeyError, TypeError):
             continue
-        if 0 <= age <= MAX_AGE_DAYS:
+        if 0 <= age < MAX_AGE_DAYS:
             merged[source_id] = car
     for message in fetched:
         car = build_car(message, today)
