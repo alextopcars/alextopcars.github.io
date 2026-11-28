@@ -1,0 +1,40 @@
+name: Import new cinematic hero video (one time)
+on:
+  push:
+    branches:
+      - feature/replace-hero-quality-20261129
+    paths:
+      - .github/workflows/import-hero-20261129.yml
+
+permissions:
+  contents: write
+
+jobs:
+  import-video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Download exact portrait/desktop videos and verify integrity
+        env:
+          VIDEO_PORTRAIT_URL: "https://at.adobe.com/9kWRcoIv1ZH3zCMn"
+          VIDEO_DESKTOP_URL: "https://at.adobe.com/X8qNjvvSsQNOMWiF"
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error --retry 2 --max-time 120 --output assets/alex-topcars-hero-portrait-20261129.mp4 "$VIDEO_PORTRAIT_URL"
+          curl --fail --location --silent --show-error --retry 2 --max-time 120 --output assets/alex-topcars-hero-desktop-20261129.mp4 "$VIDEO_DESKTOP_URL"
+          file assets/alex-topcars-hero-*-20261129.mp4
+          test "$(wc -c < assets/alex-topcars-hero-portrait-20261129.mp4)" -gt 600000
+          test "$(wc -c < assets/alex-topcars-hero-desktop-20261129.mp4)" -gt 2000000
+          echo "81b8c4cd8a7eabc0c8e8e208c46ee87963b7d072c547efd138db9c131b99a2f3  assets/alex-topcars-hero-portrait-20261129.mp4" | sha256sum --check --
+          echo "af9f24bbbc5856a46d3b81893c9c59b08a59dfc76a96c0edde3ef094ad4afa92  assets/alex-topcars-hero-desktop-20261129.mp4" | sha256sum --check --
+      - name: Commit verified video assets to feature branch only
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/alex-topcars-hero-portrait-20261129.mp4 assets/alex-topcars-hero-desktop-20261129.mp4
+          git diff --cached --quiet || git commit -m "assets(site): upload user-supplied Porsche video without mobile video re-encode"
+          git push origin HEAD:feature/replace-hero-quality-20261129
