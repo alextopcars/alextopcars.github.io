@@ -8,6 +8,7 @@ Only explicit stock offers with year + stated RUB price enter the catalog.
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import datetime as dt
 import hashlib
 import html
@@ -301,7 +302,16 @@ def merge_existing(existing: list[dict], fetched: list[dict], today: dt.date) ->
         car = build_car(message, today)
         if car:
             merged[car["sourceId"]] = car
-    return sorted(merged.values(), key=lambda c: (c["postedAt"], int(c["sourceId"].split("/")[1])), reverse=True)[:MAX_ITEMS]
+    cars = sorted(merged.values(), key=lambda c: (c["postedAt"], int(c["sourceId"].split("/")[1])), reverse=True)[:MAX_ITEMS]
+    # Telegram may repeat one unrelated preview thumbnail on multiple posts.
+    # Shared external photo URLs are ambiguous; never present them as a car's photo.
+    photo_counts = Counter(url for c in cars for url in (c.get("images") or []) if url.startswith("https://"))
+    for car in cars:
+        car["images"] = [
+            url for url in (car.get("images") or [])
+            if not url.startswith("https://") or photo_counts[url] == 1
+        ]
+    return cars
 
 
 def cache_images(rows: list[dict]) -> None:
