@@ -4,6 +4,7 @@ on:
     branches:
       - feature/approved-exact-homepage
       - feature/hero-video-cleanup
+      - feature/replace-home-video-20261128
   workflow_dispatch:
 
 permissions:
@@ -18,6 +19,8 @@ jobs:
         run: |
           node --check assets/approved-home.js
           node --check assets/light-motion.js
+      - name: Check original video checksum
+        run: echo "cfdacc44ed37f5f27fc8addaad1f902cffdb21416144ac494d8ad69d4b40c866  assets/home-hero-2026.mp4" | sha256sum --check --
       - name: Check homepage and source data
         run: |
           python3 - <<'PY'
@@ -53,6 +56,10 @@ jobs:
           assert 'content:none!important' in hero_css, "Hero overlays still enabled"
           assert 'min-height:100svh' in hero_css
           assert 'video' in hero_css
+          assert 'assets/home-hero-2026.mp4' in html
+          assert '9168244b-4c75-4088-b193-9aaa2b565063.mp4' not in html
+          assert pathlib.Path('assets/home-hero-2026.mp4').is_file()
+          assert not pathlib.Path('assets/hero-motion.mp4').exists()
           privacy=pathlib.Path('privacy.html').read_text(encoding='utf8')
           assert 'по HTTPS' in privacy
           assert 'не содержит собственного сервера' not in privacy
