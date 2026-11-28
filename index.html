@@ -624,33 +624,34 @@ button,a{-webkit-tap-highlight-color:transparent}
 <section class="section catalog" id="catalog">
  <div class="container">
   <div class="section-head">
-   <div><div class="kicker">Актуальные предложения</div><h2>Автомобили<br>в наличии</h2></div>
-   <p>Публикую здесь только автомобили с подтверждённым наличием и ценой. На каждой карточке — фотографии, характеристики и две понятные кнопки: написать мне по автомобилю или открыть подробности в Telegram-канале.</p>
+   <div><div class="kicker">Актуальные предложения</div><h2>Автомобили<br>в наличии и под заказ</h2></div>
+   <p>Здесь собраны предложения из моего каталога и Telegram: в наличии, под заказ и варианты, по которым нужно уточнить актуальность. На карточке — данные из публикации и ссылка на исходный пост.</p>
   </div>
   <div class="approved-catalog approved-catalog--merged" id="quick-catalog">
   <div class="container">
     <div class="approved-catalog__panel">
       <div class="approved-catalog__top">
-        <div><h3>Поиск по каталогу</h3><p>Фильтры для автомобилей с подтверждённым наличием</p></div>
-        <div class="approved-catalog__count">В наличии: <strong id="approvedCarCount" aria-live="polite">…</strong></div>
+        <div><h3>Поиск по каталогу</h3><p>В наличии, под заказ и предложения из Telegram</p></div>
+        <div class="approved-catalog__count">Предложений: <strong id="approvedCarCount" aria-live="polite">…</strong></div>
       </div>
       <form class="approved-catalog__filters" id="approvedSearch" role="search">
         <div class="approved-filter"><label for="filterBrand">Марка</label><select id="filterBrand" aria-label="Марка"><option value="">Любая</option></select></div>
         <div class="approved-filter"><label for="filterModel">Модель</label><select id="filterModel" aria-label="Модель"><option value="">Любая</option></select></div>
         <div class="approved-filter"><label for="filterYear">Год</label><select id="filterYear" aria-label="Год"><option value="">Любой</option></select></div>
         <div class="approved-filter"><label for="filterPrice">Цена</label><select id="filterPrice" aria-label="Бюджет"><option value="">Любая</option><option value="under2">До 2 млн ₽</option><option value="under3">До 3 млн ₽</option><option value="under5">До 5 млн ₽</option><option value="over5">От 5 млн ₽</option></select></div>
+        <div class="approved-filter"><label for="filterStatus">Тип предложения</label><select id="filterStatus" aria-label="Статус автомобиля"><option value="">Все</option><option value="stock">В наличии</option><option value="order">Под заказ</option><option value="offer">Уточнить</option></select></div>
         <button class="approved-find" type="submit"><span aria-hidden="true">⌕</span> Найти</button>
       </form>
     </div>
     <p class="approved-search-note" id="approvedSearchNote">Проверяем актуальный каталог…</p>
   </div>
 </div>
-  <div class="inventory-bar"><span class="inventory-live-dot" aria-hidden="true"></span><span id="stockCount">Проверяю актуальное наличие…</span><a href="https://t.me/alex_topcars" target="_blank" rel="noopener" class="inventory-channel-link">Подробнее в Telegram <span>↗</span></a></div>
+  <div class="inventory-bar"><span class="inventory-live-dot" aria-hidden="true"></span><span id="stockCount">Проверяю объявления…</span><a href="https://t.me/alex_topcars" target="_blank" rel="noopener" class="inventory-channel-link">Подробнее в Telegram <span>↗</span></a></div>
   <div class="stock-grid" id="stockGrid" aria-live="polite">
    <div class="stock-empty"><div class="stock-empty-mark">AT</div><div class="kicker">Актуальное наличие</div><h3>Уточните доступные автомобили лично</h3><p>Я не публикую демонстрационные объявления как реальные продажи. Напишите мне — отправлю актуальные варианты, фотографии и цены.</p><div class="stock-empty-actions"><a class="btn btn-gold" href="https://t.me/+79192826666?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D1%80%D0%B8%D1%88%D0%BB%D0%B8%D1%82%D0%B5%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0%2C%20%D0%B0%D0%BA%D1%82%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%81%D0%BF%D0%B8%D1%81%D0%BE%D0%BA%20%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%BE%D0%B1%D0%B8%D0%BB%D0%B5%D0%B9%20%D0%B2%20%D0%BD%D0%B0%D0%BB%D0%B8%D1%87%D0%B8%D0%B8%20%D1%81%20%D1%86%D0%B5%D0%BD%D0%B0%D0%BC%D0%B8." target="_blank" rel="noopener">Запросить список в личных сообщениях <span class="btn-arrow">↗</span></a><a class="btn btn-outline-dark" href="https://t.me/alex_topcars" target="_blank" rel="noopener">Подробнее в Telegram</a></div></div>
   </div>
-  <p class="catalog-footnote">Здесь объединены автомобили из моего каталога и объявления канала <a href="https://t.me/alex_topcars" target="_blank" rel="noopener noreferrer">@alex_topcars</a>. Объявления из Telegram — по данным публикаций; цена, наличие и расположение автомобиля уточняются перед оплатой.</p>
-  <p class="catalog-sync-note" id="catalogSyncNote" role="status">Объявления Telegram обновляются автоматически; наличие и окончательная цена подтверждаются перед сделкой.</p>
+  <p class="catalog-footnote">Объявления автоматически импортируются из <a href="https://t.me/alex_topcars" target="_blank" rel="noopener noreferrer">@alex_topcars</a>. Статус на карточке отражает текст публикации, а не проверку склада в реальном времени. Старые объявления показываются как «Наличие уточняется». Цены, доступность и условия покупки подтверждаются лично.</p>
+  <p class="catalog-sync-note" id="catalogSyncNote" role="status">Предложения Telegram обновляются автоматически; цену и наличие необходимо подтвердить перед покупкой.</p>
  </div>
 </section>
 <section class="section services" id="services">
@@ -794,7 +795,10 @@ function renderStockCar(car){
  const title=document.createElement('h3');title.className='stock-car-title';title.textContent=car.title||[car.make,car.model].filter(Boolean).join(' ');
  const subtitle=document.createElement('div');subtitle.className='stock-car-subtitle';subtitle.textContent=[car.year||'',car.engine?car.engine+' л':'',car.power||''].filter(Boolean).join(' · ');
  titleBox.append(title,subtitle);titleRow.append(titleBox);body.append(titleRow);
- const price=document.createElement('div');price.className='stock-car-price';price.textContent=rubles.format(Number(car.priceRub));body.append(price);
+ const price=document.createElement('div');price.className='stock-car-price';
+ const listedPrice=car.priceRub!==null&&car.priceRub!==undefined&&Number.isFinite(Number(car.priceRub))&&Number(car.priceRub)>0?Number(car.priceRub):null;
+ price.textContent=listedPrice===null?'Цена по запросу':rubles.format(listedPrice);
+ body.append(price);
  if(car.priceNote){
   const note=document.createElement('p');note.className='stock-car-price-note';note.textContent=car.priceNote;body.append(note);
  }
@@ -812,9 +816,11 @@ function renderStockCar(car){
  actions.append(contact,details);body.append(actions);
  const creditLink=document.createElement('a');
  creditLink.className='stock-car-credit';
- creditLink.href='/credit/?car='+encodeURIComponent(car.title||[car.make,car.model].filter(Boolean).join(' '))+'&price='+encodeURIComponent(String(Number(car.priceRub)));
- creditLink.textContent='Рассчитать покупку в кредит ↗';
- body.append(creditLink);
+ if(listedPrice!==null){
+  creditLink.href='/credit/?car='+encodeURIComponent(car.title||[car.make,car.model].filter(Boolean).join(' '))+'&price='+encodeURIComponent(String(listedPrice));
+  creditLink.textContent='Рассчитать покупку в кредит ↗';
+  body.append(creditLink);
+ }
  card.append(gallery);if(images.length>1)card.append(thumbs);card.append(body);return card;
 }
 async function fetchStockFeed(url){
@@ -822,7 +828,8 @@ async function fetchStockFeed(url){
  if(!response.ok)throw new Error('HTTP '+response.status+' for '+url);
  const items=await response.json();
  if(!Array.isArray(items))throw new Error('Некорректный формат каталога: '+url);
- return items.filter(car=>car&&car.active===true&&car.status==='stock'&&Number.isFinite(Number(car.priceRub))&&Number(car.priceRub)>0);
+ return items.filter(car=>car&&car.active===true&&['stock','order','offer'].includes(car.status)&&car.title&&
+  (car.priceRub===null||car.priceRub===undefined||(Number.isFinite(Number(car.priceRub))&&Number(car.priceRub)>0)));
 }
 Promise.allSettled([
  fetchStockFeed('data/cars.json'),
@@ -841,7 +848,7 @@ Promise.allSettled([
  window.__topcarsCatalog=available;
  window.__topcarsRenderStockCar=renderStockCar;
  window.dispatchEvent(new CustomEvent('topcars:catalog-ready',{detail:{items:available}}));
- stockCount.textContent=available.length?'В наличии: '+available.length+' '+(available.length===1?'автомобиль':available.length%10>=2&&available.length%10<=4&&!(available.length%100>=12&&available.length%100<=14)?'автомобиля':'автомобилей'):'Сейчас нет подтверждённых объявлений в наличии';
+ stockCount.textContent=available.length?'Предложений: '+available.length:'Сейчас нет объявлений для отображения';
  stockGrid.replaceChildren();
  if(!available.length){renderStockEmpty();return;}
  available.forEach(car=>stockGrid.append(renderStockCar(car)));
@@ -849,7 +856,7 @@ Promise.allSettled([
  if(errorHint){
   const feedBroken=telegramResult.status==='rejected';
   errorHint.textContent=feedBroken?'Обновления из Telegram временно недоступны. Уточняйте наличие и цены перед покупкой.':
-   'Объявления Telegram обновляются автоматически; наличие и окончательная цена подтверждаются перед сделкой.';
+   'Предложения Telegram обновляются автоматически; цену и наличие необходимо подтвердить перед покупкой.';
  }
 }).catch(error=>{stockCount.textContent='Не удалось обновить список автомобилей';renderStockEmpty();console.error(error);});
 const LEAD_API_URL='https://alex-topcars-lead-bot-mg47.onrender.com/website/lead';
