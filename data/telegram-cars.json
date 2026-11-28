@@ -48,5 +48,30 @@
     "imageAlt": "Chevrolet Monza, фото из публикации Telegram",
     "active": true,
     "status": "stock"
+  },
+  {
+    "sourceId": "alex_topcars/309",
+    "sourceUrl": "https://t.me/alex_topcars/309",
+    "source": "telegram",
+    "postedAt": "2026-11-02",
+    "title": "BMW 320Li",
+    "make": "BMW",
+    "model": "320Li",
+    "year": 2023,
+    "priceRub": 3645000,
+    "priceNote": "Заявлено в Telegram: в наличии за рубежом; цена под ключ до Белгорода. Уточняйте стоимость и доступность перед оплатой.",
+    "availabilityLabel": "В наличии за рубежом",
+    "engine": "2.0",
+    "power": "156 л.с.",
+    "transmission": "Автомат",
+    "drive": "",
+    "images": [
+      "/images/telegram/309-0-13132cd8c991.jpg",
+      "/images/telegram/309-1-dd24b3b55630.jpg",
+      "/images/telegram/309-2-28998ea0c3f8.jpg"
+    ],
+    "imageAlt": "BMW 320Li, фото из публикации Telegram",
+    "active": true,
+    "status": "stock"
   }
 ]
