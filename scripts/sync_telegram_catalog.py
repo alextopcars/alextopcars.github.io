@@ -153,6 +153,9 @@ def extract_title(lines: list[str]) -> str | None:
         if not match:
             continue
         lead = line[:match.start()].strip().lower()
+        # Do not extract car titles from long promotional sentences or delivery reports.
+        if len(lead) > 35 or re.search(r"(?:партия|владельц|клиент|поздрав)", lead, re.I):
+            continue
         if lead and not (
             re.search(r"^(?:на\s+продажу\b|в\s+наличии\b|новая\b|новый\b|"
                       r"обновленн(?:ая|ый)\b|обновлённ(?:ая|ый)\b|"
@@ -198,6 +201,8 @@ def extract_price(lines: list[str]) -> int | None:
 
 def extract_year(lines: list[str]) -> int | None:
     for line in lines:
+        if re.search(r"(?<!\d)(?:19|20)\d{2}\s*[-–]\s*(?:19|20)\d{2}\s*\(?модельный\s+ряд", line, re.I):
+            continue  # Model-year range does not certify the actual production year.
         match = YEAR_PATTERN.search(line)
         if match:
             return int(match.group(1))
@@ -268,6 +273,9 @@ def build_car(message: dict, today: dt.date) -> dict | None:
     else:
         make = make[0].upper() + make[1:].lower()
     model = title[brand_match.end():].strip(" -")
+    if year and re.search(rf"\s{year}$", model):
+        model = re.sub(rf"\s{year}$", "", model).strip()
+        title = title[:brand_match.end()] + " " + model
     if not model:
         return None
 
