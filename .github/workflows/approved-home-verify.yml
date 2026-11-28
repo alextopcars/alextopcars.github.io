@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - feature/approved-exact-homepage
+      - feature/hero-video-cleanup
   workflow_dispatch:
 
 permissions:
@@ -41,5 +42,19 @@ jobs:
           assert isinstance(cars,list)
           assert "42 автомобиля" not in html and "500+" not in html
           assert "alex-topcars-lead-bot-mg47.onrender.com" in html
-          print("Homepage, links and real catalog checks passed")
+          assert "approved-hero__video" in html, "Full-screen background video missing"
+          assert "heroBackgroundVideo" in p.ids
+          assert "motion-feature" not in html, "Removed video block still in homepage"
+          assert "Авто в России" not in html, "Russian country tile not removed"
+          assert html.count('class="approved-country"') == 3
+          assert 'assets/fullscreen-hero.css' in html
+          assert pathlib.Path('assets/fullscreen-hero.css').exists()
+          hero_css=pathlib.Path('assets/fullscreen-hero.css').read_text(encoding='utf8')
+          assert 'content:none!important' in hero_css, "Hero overlays still enabled"
+          assert 'min-height:100svh' in hero_css
+          assert 'video' in hero_css
+          privacy=pathlib.Path('privacy.html').read_text(encoding='utf8')
+          assert 'по HTTPS' in privacy
+          assert 'не содержит собственного сервера' not in privacy
+          print("Homepage, real catalog, video and privacy checks passed")
           PY
