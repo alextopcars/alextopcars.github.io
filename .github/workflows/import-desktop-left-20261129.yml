@@ -1,0 +1,36 @@
+name: Import extended-left desktop hero (one time)
+on:
+  push:
+    branches:
+      - feature/extend-desktop-hero-left-20261129
+    paths:
+      - .github/workflows/import-desktop-left-20261129.yml
+
+permissions:
+  contents: write
+
+jobs:
+  import-video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Fetch and verify the desktop-only extended-left video
+        env:
+          VIDEO_URL: "https://at.adobe.com/cWzp43jtfxdezQil"
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error --retry 2 --max-time 150 --output assets/alex-topcars-hero-desktop-left-20261129.mp4 "$VIDEO_URL"
+          file assets/alex-topcars-hero-desktop-left-20261129.mp4
+          test "$(wc -c < assets/alex-topcars-hero-desktop-left-20261129.mp4)" -gt 2000000
+          echo "73282d2b24463a65cb8d0c46131c28cf5f7135968895d2c5d0e81b8cc75807b2  assets/alex-topcars-hero-desktop-left-20261129.mp4" | sha256sum --check --
+      - name: Commit only the verified desktop video to feature branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/alex-topcars-hero-desktop-left-20261129.mp4
+          git diff --cached --quiet || git commit -m "assets(site): extend desktop Porsche hero image to the left"
+          git push origin HEAD:feature/extend-desktop-hero-left-20261129
