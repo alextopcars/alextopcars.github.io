@@ -41,6 +41,8 @@ jobs:
           if git diff --cached --quiet; then
             echo "Catalog unchanged; no commit or Pages rebuild."
           else
-            git commit -m "data(catalog): sync verified listings from @alex_topcars [skip ci]"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
+            git commit -m "data(catalog): sync verified listings from @alex_topcars"
+            git fetch origin "${GITHUB_REF_NAME}"
+          git rebase "origin/${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
