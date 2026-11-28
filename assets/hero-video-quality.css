@@ -60,3 +60,63 @@
 @media(prefers-reduced-motion:reduce){
   .opening-cinema > #heroBackgroundVideo{transition:none!important}
 }
+
+/* Accessible playback controls; the cinematic film still fills the viewport. */
+.opening-cinema > .approved-hero .approved-video-controls {
+  position:absolute;
+  right:clamp(12px,2.4vw,36px);
+  bottom:clamp(14px,2.4vw,36px);
+  z-index:12;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  flex-wrap:wrap;
+  gap:9px;
+  max-width:calc(100% - 24px);
+}
+.opening-cinema > .approved-hero .approved-video-controls button {
+  position:static;
+  appearance:none;
+  -webkit-appearance:none;
+  min-height:44px;
+  padding:10px 15px;
+  border:1px solid rgba(255,255,255,.55);
+  border-radius:999px;
+  background:rgba(6,25,17,.76);
+  color:#fff;
+  font:600 12px/1.2 Manrope,Arial,sans-serif;
+  letter-spacing:.01em;
+  cursor:pointer;
+  backdrop-filter:blur(4px);
+  -webkit-backdrop-filter:blur(4px);
+  transition:background .16s ease,border-color .16s ease;
+}
+.opening-cinema > .approved-hero .approved-video-controls button:hover {
+  background:rgba(7,40,26,.94);
+  border-color:#fff;
+}
+.opening-cinema > .approved-hero .approved-video-controls button:focus-visible {
+  outline:3px solid #f3d99a;
+  outline-offset:3px;
+}
+.opening-cinema > .approved-hero .approved-video-controls button[hidden] {
+  display:none;
+}
+#heroBackgroundVideo:fullscreen {
+  width:100vw!important;
+  height:100vh!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  background:#000!important;
+}
+@media (max-width:560px) {
+  .opening-cinema > .approved-hero .approved-video-controls {
+    right:12px;
+    bottom:12px;
+    gap:6px;
+  }
+  .opening-cinema > .approved-hero .approved-video-controls button {
+    padding:9px 11px;
+    font-size:11px;
+  }
+}
