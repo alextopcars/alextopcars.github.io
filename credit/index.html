@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6f0">
+  <meta name="description" content="Автокредит на автомобиль в наличии и под заказ: расчёт суммы кредита, предварительная заявка в alex.topcars и переход к официальной анкете банка.">
+  <link rel="canonical" href="https://alextopcars.github.io/credit/">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <title>Автокредит на автомобиль — ALEX.TOPCARS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/credit.css?v=20261128" />
+</head>
+<body>
+<header class="site-header">
+  <div class="shell header-layout">
+    <a class="brand" href="../" aria-label="alex.topcars — на главную"><span>ALEX<span class="brand-dot">.</span><strong>TOPCARS</strong></span><small>ПРОВЕРЕННЫЕ АВТОМОБИЛИ</small></a>
+    <nav aria-label="Навигация"><a href="../#catalog">Каталог</a><a href="../#how">Как я работаю</a><a href="../#contacts">Контакты</a></nav>
+    <a class="header-phone" href="tel:+79192826666">+7 919 282 66 66</a>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="shell hero-grid">
+    <div>
+      <span class="overline">ALEX.TOPCARS · ВОЗМОЖНОСТИ ПОКУПКИ</span>
+      <h1>Автомобиль <em>в кредит.</em> Без лишней сложности.</h1>
+      <p class="lead">Подберите ориентировочную сумму кредита, оставьте запрос на помощь или перейдите напрямую к онлайн-заявке банка.</p>
+      <div class="hero-actions"><a class="button button-green" href="#creditForm">Оставить заявку <span aria-hidden="true">↗</span></a><a class="button button-light" href="#banks">Подать в банк</a></div>
+      <div class="hero-notes"><span>Новые и с пробегом</span><span>Личная консультация</span><span>Решение за банком</span></div>
+    </div>
+    <aside class="hero-aside" aria-label="Важно">
+      <span class="hero-aside-number">01 / ФИНАНСИРОВАНИЕ</span>
+      <h2>Одна цель.<br>Два пути.</h2>
+      <p><strong>На сайте alex.topcars</strong> вы оставляете предварительную заявку. <strong>На сайте банка</strong> заполняете официальную кредитную анкету.</p>
+      <p class="aside-fine">alex.topcars не выдаёт кредиты и не обещает одобрение.</p>
+    </aside>
+  </div>
+</section>
+<section class="form-section" id="creditForm" aria-labelledby="calcHeading">
+  <div class="shell">
+    <div class="section-top"><div><span class="overline">РАССЧИТАТЬ И ОТПРАВИТЬ</span><h2 id="calcHeading">Предварительная заявка</h2></div><p>Заполните основные параметры автомобиля. Не нужны паспорт, доход, СНИЛС и фотографии документов.</p></div>
+    <div class="application-grid">
+      <form class="application" id="creditApplication" aria-describedby="creditConsentHelp">
+        <h3>Параметры покупки</h3>
+        <div class="fields">
+          <div class="field full"><label for="carName">Какой автомобиль рассматриваете</label><input id="carName" name="carName" maxlength="120" placeholder="Например, BMW X5 2022"></div>
+          <div class="field"><label for="carPrice">Стоимость автомобиля, ₽</label><input id="carPrice" name="carPrice" type="number" inputmode="numeric" min="100000" max="100000000" step="1000" value="3500000" required></div>
+          <div class="field"><label for="downPayment">Первоначальный взнос, ₽</label><input id="downPayment" name="downPayment" type="number" inputmode="numeric" min="0" max="100000000" step="1000" value="1000000" required></div>
+          <div class="field"><label for="termMonths">Желаемый срок кредита</label><select id="termMonths" name="termMonths" required><option value="12">1 год</option><option value="24">2 года</option><option value="36">3 года</option><option value="48">4 года</option><option value="60" selected>5 лет</option><option value="72">6 лет</option><option value="84">7 лет</option></select></div>
+          <div class="field"><label for="annualRate">Ставка банка, % годовых <span class="field-optional">(если известна)</span></label><input id="annualRate" name="annualRate" type="number" inputmode="decimal" min="0" max="100" step="0.1" placeholder="Например, 19.9"></div>
+        </div>
+        <div class="form-divider"></div>
+        <h3>Контакт для ответа</h3>
+        <div class="fields">
+          <div class="field"><label for="creditName">Ваше имя</label><input id="creditName" name="creditName" autocomplete="name" maxlength="100" required placeholder="Как к вам обращаться"></div>
+          <div class="field"><label for="creditContact">Телефон или Telegram</label><input id="creditContact" name="creditContact" autocomplete="tel" maxlength="100" required placeholder="+7 900 000 00 00 или @username"></div>
+        </div>
+        <div class="honeypot" aria-hidden="true"><label for="creditWebsite">Оставьте поле пустым</label><input id="creditWebsite" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <div class="consent" id="creditConsentHelp"><label for="creditConsent"><input id="creditConsent" name="consent" type="checkbox" required value="yes"><span>Даю согласие на обработку контактных данных и параметров покупки <strong>только для ответа на мой запрос об автокредите</strong>. Прочитал(а) <a href="consent.html" target="_blank" rel="noopener">условия согласия</a> и <a href="../privacy.html" target="_blank" rel="noopener">политику обработки данных</a>.</span></label></div>
+        <button class="button button-green submit" id="creditSubmit" type="submit">Отправить предварительную заявку <span aria-hidden="true">↗</span></button>
+        <div id="creditStatus" role="status" aria-live="polite" class="status" hidden></div>
+        <p class="fineprint">Это не заявка в банк. Я получу ваш запрос для консультации. Без отдельного согласия ваши данные не отправляются кредитору. Рекламные рассылки не подключаются.</p>
+      </form>
+      <aside class="summary" aria-label="Предварительный расчёт">
+        <span class="overline">РАСЧЁТ · БЕЗ ОБЯЗАТЕЛЬСТВ</span>
+        <h3>Ваш ориентир</h3>
+        <div class="summary-block"><span>Сумма кредита</span><strong id="loanAmount" aria-live="polite">—</strong></div>
+        <div class="summary-block"><span>Примерный ежемесячный платёж</span><strong id="monthlyPayment" aria-live="polite">Укажите ставку банка</strong></div>
+        <div class="summary-error" id="calcError" role="status" hidden>Первоначальный взнос не может превышать стоимость автомобиля.</div>
+        <p>Платёж рассчитывается по аннуитетной формуле только после ввода предполагаемой ставки. В расчёт не входят страховки, комиссии и другие возможные расходы.</p>
+        <p class="summary-note">Окончательная ставка, полная стоимость кредита, сумма и решение определяются исключительно банком после рассмотрения заявки.</p>
+        <a class="summary-link" href="#banks">Перейти к онлайн-заявке банка <span aria-hidden="true">↗</span></a>
+      </aside>
+    </div>
+  </div>
+</section>
+<section class="banks-section" id="banks" aria-labelledby="banksHeading">
+  <div class="shell">
+    <div class="section-top"><div><span class="overline">ОФИЦИАЛЬНЫЕ БАНКОВСКИЕ ФОРМЫ</span><h2 id="banksHeading">Подать заявку в банк</h2></div><p>Выберите банк и перейдите на его официальный защищённый сайт. Паспортные и финансовые сведения вводятся там, а не на alex.topcars.</p></div>
+    <div class="banks-grid">
+      <article class="bank-card"><span class="bank-mark">Т</span><div><h3>Т-Банк</h3><p>Автокредит на новый автомобиль или с пробегом. Заявка и решение — на сайте банка.</p></div><a href="https://www.tbank.ru/loans/auto-loan/" target="_blank" rel="noopener noreferrer" class="button button-green">Подать заявку в Т-Банк <span aria-hidden="true">↗</span></a></article>
+      <article class="bank-card"><span class="bank-mark bank-mark-gold">С</span><div><h3>СберБанк</h3><p>Официальная страница автокредита Сбера. Банк самостоятельно оформляет и рассматривает обращение.</p></div><a href="https://www.sberbank.ru/ru/person/credits/money/avtokredit" target="_blank" rel="noopener noreferrer" class="button button-green">Подать заявку в Сбер <span aria-hidden="true">↗</span></a></article>
+    </div>
+    <p class="bank-disclosure">Это ссылки на общедоступные предложения банков, а не утверждение о партнёрстве с alex.topcars. Условия и доступность продуктов проверяйте у банка. Кредит может подходить не для каждой сделки, особенно при покупке автомобиля под заказ за пределами РФ.</p>
+  </div>
+</section>
+<section class="next-steps"><div class="shell"><span class="overline">КАК ЭТО РАБОТАЕТ</span><h2>Три простых шага</h2><div class="steps"><div><span>01</span><h3>Выбираете автомобиль</h3><p>В наличии или под заказ. Уточняем итоговую стоимость.</p></div><div><span>02</span><h3>Оставляете запрос или обращаетесь в банк</h3><p>Для консультации используйте форму сайта, для кредита — официальную анкету банка.</p></div><div><span>03</span><h3>Согласовываем покупку</h3><p>После решения банка обсуждаем автомобиль, порядок расчётов и документы.</p></div></div></div></section>
+</main>
+<footer><div class="shell footer-row"><a href="../" class="footer-brand">ALEX<span>.</span>TOPCARS</a><div><a href="../privacy.html">Политика данных</a><a href="consent.html">Согласие</a><a href="tel:+79192826666">+7 919 282 66 66</a><a href="https://t.me/alex_topcars" target="_blank" rel="noopener">Telegram</a></div></div></footer>
+<script src="../assets/credit.js?v=20261128" defer></script>
+</body></html>
