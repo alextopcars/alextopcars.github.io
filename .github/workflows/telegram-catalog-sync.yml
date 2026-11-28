@@ -6,6 +6,7 @@ on:
   push:
     branches:
       - feature/telegram-catalog-sync-20261128
+      - feature/telegram-catalog-expanded-20261128
     paths:
       - .github/workflows/telegram-catalog-sync.yml
       - scripts/sync_telegram_catalog.py
@@ -21,7 +22,7 @@ concurrency:
 
 jobs:
   sync:
-    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feature/telegram-catalog-sync-20261128'
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feature/telegram-catalog-sync-20261128' || github.ref == 'refs/heads/feature/telegram-catalog-expanded-20261128'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -30,6 +31,9 @@ jobs:
           persist-credentials: true
       - name: Validate parser offline
         run: python3 -m unittest discover -s tests -p test_telegram_catalog.py -v
+      - name: Audit public channel history (temporary diagnostic)
+        if: github.ref == 'refs/heads/feature/telegram-catalog-expanded-20261128'
+        run: python3 scripts/sync_telegram_catalog.py --audit
       - name: Fetch public channel posts and update verified listings
         run: python3 scripts/sync_telegram_catalog.py
       - name: Commit only when catalog data changes
