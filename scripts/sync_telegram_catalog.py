@@ -397,7 +397,7 @@ def merge_existing(existing: list[dict], fetched: list[dict], today: dt.date) ->
     # Reposting the same vehicle with a changed price should not produce two
     # cards. When mileage is known, it is part of the stable vehicle identity.
     def key(car: dict) -> tuple:
-        base = (str(car.get("make", "")).casefold(), str(car.get("model", "")).casefold(), car.get("year"))
+        base = (re.sub(r"[-\s]", "", str(car.get("make", "")).casefold()), str(car.get("model", "")).casefold(), car.get("year"))
         mileage = car.get("mileageKm")
         return base + (("mileage", mileage) if mileage is not None else ("price", car.get("priceRub")),)
 
@@ -410,18 +410,22 @@ def merge_existing(existing: list[dict], fetched: list[dict], today: dt.date) ->
         title = extract_title(lines)
         if not title:
             continue
-        sample = dict(message)
-        # Reconstruct a temporary stock-like caption to derive standard fields.
-        sample["text"] = caption.replace("#продано", "").replace("ПРОДАН", "").replace("Продан", "")
-        test = build_car(sample, today)
-        if test is None:
+        brand_match = BRAND_PATTERN.match(title)
+        if not brand_match:
             continue
-        fingerprint = key(test)
+        normalized_make = re.sub(r"[-\s]", "", brand_match.group(0).casefold())
+        model = title[brand_match.end():].strip(" -")
+        year = extract_year(lines)
+        mileage_match = re.search(r"(?im)^\s*[•◾✅\-]*\s*пробег\s*[:：-]?\s*([\d .]+)\s*(?:км)?", caption)
+        mileage = int(re.sub(r"\D", "", mileage_match.group(1))) if mileage_match else None
+        price = extract_price(lines)
+        fp = (normalized_make, model.casefold(), year)
+        fp += (("mileage", mileage) if mileage is not None else ("price", price),)
         try:
             sold_date = dt.datetime.fromisoformat(message["date"].replace("Z", "+00:00")).date()
         except (ValueError, KeyError):
             continue
-        sold[fingerprint] = max(sold_date, sold.get(fingerprint, sold_date))
+        sold[fp] = max(sold_date, sold.get(fp, sold_date))
 
     cars: list[dict] = []
     observed_keys: set[tuple] = set()
