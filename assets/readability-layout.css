@@ -120,3 +120,22 @@ body{font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
   .form-consent__label{font-size:14px}
   .form-consent__hint{font-size:12px}
 }
+/* Credit entry from actual stock cards */
+.stock-car-credit{
+  display:block;
+  margin:13px 0 0;
+  padding:13px 17px;
+  border-radius:11px;
+  border:1px solid #c9dbc6;
+  background:#e9f2e7;
+  color:#15563e;
+  font-size:14px;
+  font-weight:800;
+  text-align:center;
+  text-decoration:none;
+  transition:background .22s;
+}
+.stock-car-credit:hover{background:#dcead8}
+.stock-car-credit:focus-visible{outline:2px solid #ad834c;outline-offset:3px}
+.approved-feature--credit p{font-size:13px;line-height:1.55}
+@media(max-width:560px){.stock-car-credit{font-size:13px}}
