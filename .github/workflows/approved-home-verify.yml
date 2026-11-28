@@ -11,6 +11,7 @@ on:
       - feature/continuous-video-hero-steps-20261128
       - feature/three-block-video-real-logo-20261128
       - feature/hero-video-through-stock-clean-header-20261128
+      - feature/forest-header-brand-audit-20261128
   workflow_dispatch:
 
 permissions:
@@ -83,13 +84,30 @@ jobs:
           assert pathlib.Path('assets/alex-topcars-approved-logo.png').is_file()
           assert pathlib.Path('assets/alex-topcars-approved-transparent-light.png').is_file()
           assert pathlib.Path('assets/alex-topcars-approved-transparent-dark.png').is_file()
-          assert html.count('src="assets/alex-topcars-approved-transparent-light.png"')==1
-          assert html.count('src="assets/alex-topcars-approved-transparent-dark.png"')==1
+          assert html.count('src="assets/alex-topcars-approved-transparent-light.png"')==0
+          assert html.count('src="assets/alex-topcars-approved-transparent-dark.png"')==2
+          assert 'assets/forest-header.css' in html
+          forest=pathlib.Path('assets/forest-header.css').read_text(encoding='utf8')
+          assert 'rgba(5,34,25,.985)' in forest
+          assert '.approved-header:not(.is-scrolled)::after' in forest
+          assert 'max-height:88px' in forest
+          assert '#f8f5ea' in forest
+          assert 'image-rendering:auto' in forest
+          assert 'background:transparent!important' in forest
+          assert 'scroll-margin-top:114px' in forest
+          assert '<meta name="theme-color" content="#092d20">' in html
+          assert '<a href="#how">Как я работаю</a>' in html
+          assert '<a href="#how">О компании</a>' not in html
+          assert "menuToggle.setAttribute('aria-label'" in html
+          assert "event.key==='Escape'" in html
+          assert 'menuToggle.focus();' in html
           assert html.count('class="brand-approved"') == 2
           assert 'ALEX.TOPCARS — ПРОВЕРЕННЫЕ АВТОМОБИЛИ' in html
           assert 'brand-signature__name' not in html
           credit=pathlib.Path('credit/index.html').read_text(encoding='utf8')
-          assert '../assets/alex-topcars-approved-transparent-light.png' in credit
+          assert credit.count('../assets/alex-topcars-approved-transparent-dark.png') == 2
+          assert '../assets/alex-topcars-approved-transparent-light.png' not in credit
+          assert 'linear-gradient(112deg,rgba(5,34,25,.985)' in pathlib.Path('assets/credit.css').read_text(encoding='utf8')
           assert '../assets/alex-topcars-approved-transparent-dark.png' in credit
           check=pathlib.Path('check/index.html').read_text(encoding='utf8')
           contract=pathlib.Path('dogovor-kupli-prodazhi-avtomobilya.html').read_text(encoding='utf8')
