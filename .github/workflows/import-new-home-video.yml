@@ -1,0 +1,36 @@
+name: Import new homepage video (one time)
+on:
+  push:
+    branches:
+      - feature/replace-hero-video-20261128b
+    paths:
+      - .github/workflows/import-new-home-video.yml
+
+permissions:
+  contents: write
+
+jobs:
+  import-video:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Fetch and verify exact user video
+        env:
+          VIDEO_URL: "https://at.adobe.com/TcjXYe0QILmGtgYg"
+          EXPECTED_SHA256: "59cb37ade51bf98817ab18800306c4cf0a55fd214cad7542a2e83be51dfa4453"
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error --retry 2 --max-time 150 --output assets/home-hero-latest.mp4 "$VIDEO_URL"
+          file assets/home-hero-latest.mp4
+          test "$(wc -c < assets/home-hero-latest.mp4)" -gt 1000000
+          printf '%s  %s\n' "$EXPECTED_SHA256" "assets/home-hero-latest.mp4" | sha256sum --check --
+      - name: Save file to feature branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/home-hero-latest.mp4
+          git diff --cached --quiet || git commit -m "assets(site): upload newest user-provided homepage video"
+          git push origin HEAD:feature/replace-hero-video-20261128b
