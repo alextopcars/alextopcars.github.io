@@ -1,0 +1,74 @@
+name: Online credit application checks
+on:
+  push:
+    branches:
+      - feature/online-autocredit-20261128
+      - main
+    paths:
+      - credit/**
+      - assets/credit.js
+      - assets/credit.css
+      - index.html
+      - privacy.html
+      - sitemap.xml
+      - .github/workflows/credit-verify.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate JavaScript syntax
+        run: |
+          node --check assets/credit.js
+          node --check assets/approved-home.js
+      - name: Verify safe credit application and working navigation
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          class Scan(HTMLParser):
+              def __init__(self):
+                  super().__init__();self.ids=set();self.links=set();self.inputs={};self.forms=[]
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if a.get('id'): self.ids.add(a['id'])
+                  if tag=='a':self.links.add(a.get('href'))
+                  if tag=='input':self.inputs[a.get('id')]=a
+                  if tag=='form':self.forms.append(a)
+          home=Path('index.html').read_text(encoding='utf8')
+          credit=Path('credit/index.html').read_text(encoding='utf8')
+          js=Path('assets/credit.js').read_text(encoding='utf8')
+          privacy=Path('privacy.html').read_text(encoding='utf8')
+          consent=Path('credit/consent.html').read_text(encoding='utf8')
+          a=Scan();a.feed(home)
+          c=Scan();c.feed(credit)
+          assert '/credit/' in a.links
+          assert 'stock-car-credit' in home
+          for i in ['creditApplication','carPrice','downPayment','termMonths','annualRate','creditName','creditContact','creditConsent','creditStatus','loanAmount','monthlyPayment']:
+              assert i in c.ids, i
+          assert c.inputs['creditConsent'].get('type')=='checkbox'
+          assert 'required' in c.inputs['creditConsent']
+          assert 'https://www.tbank.ru/loans/auto-loan/' in c.links
+          assert 'https://www.sberbank.ru/ru/person/credits/money/avtokredit' in c.links
+          assert 'consent.html' in c.links
+          assert '../privacy.html' in c.links
+          assert 'alex-topcars-lead-bot-mg47.onrender.com/website/lead' in js
+          assert 'direction:\'Подбор автомобиля\'' in js
+          assert 'personalDataConsent:true' in js
+          assert 'consentVersion' in js
+          assert 'Не удалось подтвердить отправку заявки' in js
+          assert 'паспорт' in credit.lower()
+          assert 'не передаётся непосредственно в банк' in privacy
+          assert 'не отправляется напрямую в банки' in consent
+          assert '<form' in credit
+          assert Path('assets/credit.css').exists()
+          root=ET.parse('sitemap.xml').getroot()
+          assert any((e.text or '').strip()=='https://alextopcars.github.io/credit/' for e in root.iter() if e.tag.endswith('loc'))
+          print('Credit page, form, bank links, consent, privacy and sitemap verified')
+          PY
