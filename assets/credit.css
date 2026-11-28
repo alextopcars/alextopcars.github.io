@@ -106,3 +106,13 @@ footer .footer-brand{display:block;width:292px;max-width:100%}
 footer .brand-approved{display:block;width:100%;height:auto;object-fit:contain;background:#000;border-radius:8px}
 @media(max-width:900px){.site-header .brand{width:250px;flex-basis:250px}}
 @media(max-width:640px){.site-header .brand{width:195px;flex-basis:195px}.site-header .brand-approved{border-radius:6px}.footer-brand{width:220px}}
+
+/* Transparent original-wordmark adaptations; no black panel. */
+.site-header .brand-approved,
+footer .brand-approved{
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  filter:none!important;
+}
