@@ -8,6 +8,7 @@ on:
       - feature/ux-readability-privacy-20261128
       - feature/replace-hero-video-20261128b
       - feature/hero-premium-editorial-20261128
+      - feature/continuous-video-hero-steps-20261128
   workflow_dispatch:
 
 permissions:
@@ -53,9 +54,21 @@ jobs:
           assert "motion-feature" not in html, "Removed video block still in homepage"
           assert "Авто в России" not in html, "Russian country tile not removed"
           assert html.count('class="approved-country"') == 3
-          assert 'Ваш автомобиль.' in html
-          assert 'Без случайных решений.' in html
+          assert 'Хороший автомобиль' in html
+          assert 'начинается с правильного выбора.' in html
+          assert 'Личный подбор автомобилей в наличии и под заказ. Корея, Китай, Европа. Проверка предложений и сопровождение на каждом этапе.' in html
+          assert 'Без случайных решений.' not in html
           assert 'без компромиссов' not in html
+          assert 'assets/continuous-cinema.css' in html
+          assert pathlib.Path('assets/continuous-cinema.css').is_file()
+          cinema=pathlib.Path('assets/continuous-cinema.css').read_text(encoding='utf8')
+          assert 'position:sticky' in cinema
+          assert 'margin-top:-100svh' in cinema
+          assert 'object-fit:cover' in cinema
+          assert 'image-rendering:auto' in cinema
+          assert html.count('id="heroBackgroundVideo"') == 1
+          assert html.count('class="opening-cinema"') == 1
+          assert html.index('class="opening-cinema"') < html.index('id="home"') < html.index('id="how"') < html.index('<!-- /opening-cinema') < html.index('class="approved-countries"')
           assert 'assets/hero-editorial.css' in html
           assert pathlib.Path('assets/hero-editorial.css').is_file()
           editorial=pathlib.Path('assets/hero-editorial.css').read_text(encoding='utf8')
