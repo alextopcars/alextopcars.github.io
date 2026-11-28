@@ -60,6 +60,45 @@
       if (document.hidden) hero.pause();
       else if (!userPaused && !reducedMotion) hero.play().catch(setToggle);
     });
+    // Optional native fullscreen playback: preserve the original source instead
+    // of enlarging a low-resolution canvas or applying a blur/sharpen filter.
+    if (videoToggle && (hero.requestFullscreen || hero.webkitEnterFullscreen)) {
+      const controls = document.createElement('div');
+      controls.className = 'approved-video-controls';
+      videoToggle.parentNode.insertBefore(controls, videoToggle);
+      controls.appendChild(videoToggle);
+
+      const fullscreenButton = document.createElement('button');
+      fullscreenButton.type = 'button';
+      fullscreenButton.className = 'approved-video-fullscreen';
+      fullscreenButton.setAttribute('aria-controls', hero.id);
+      fullscreenButton.textContent = 'На весь экран ⛶';
+      controls.appendChild(fullscreenButton);
+
+      const syncFullscreen = () => {
+        const active = document.fullscreenElement === hero || Boolean(hero.webkitDisplayingFullscreen);
+        fullscreenButton.textContent = active ? 'Свернуть ↙' : 'На весь экран ⛶';
+        fullscreenButton.setAttribute('aria-label', active ? 'Выйти из полноэкранного режима' : 'Открыть видео на весь экран');
+        fullscreenButton.setAttribute('aria-pressed', String(active));
+        hero.controls = active;
+      };
+      fullscreenButton.addEventListener('click', () => {
+        if (document.fullscreenElement === hero) {
+          document.exitFullscreen?.().catch(() => {});
+        } else if (hero.requestFullscreen) {
+          hero.requestFullscreen().then(() => {
+            if (hero.paused && !userPaused) hero.play().catch(() => {});
+          }).catch(() => {});
+        } else if (hero.webkitEnterFullscreen) {
+          hero.webkitEnterFullscreen();
+        }
+      });
+      document.addEventListener('fullscreenchange', syncFullscreen);
+      hero.addEventListener('webkitbeginfullscreen', syncFullscreen);
+      hero.addEventListener('webkitendfullscreen', syncFullscreen);
+      hero.addEventListener('error', () => { fullscreenButton.hidden = true; });
+      syncFullscreen();
+    }
     setToggle();
   }
 
