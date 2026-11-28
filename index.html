@@ -460,6 +460,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 <link rel="stylesheet" href="assets/forest-header.css?v=20261128d" />
 <link rel="stylesheet" href="assets/telegram-catalog.css?v=20261128" />
 <link rel="stylesheet" href="assets/approved-ui-refresh.css?v=20261128-original-v1" />
+<link rel="stylesheet" href="assets/catalog-groups.css?v=20261129-v1" />
 <meta property="og:image" content="https://alextopcars.github.io/assets/approved-car-scene.jpg">
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -625,8 +626,8 @@ button,a{-webkit-tap-highlight-color:transparent}
 <section class="section catalog" id="catalog">
  <div class="container">
   <div class="section-head">
-   <div><div class="kicker">Актуальные предложения</div><h2>Автомобили<br>в наличии и под заказ</h2></div>
-   <p>Здесь собраны предложения из моего каталога и Telegram: в наличии, под заказ и варианты, по которым нужно уточнить актуальность. На карточке — данные из публикации и ссылка на исходный пост.</p>
+   <div><div class="kicker">Каталог alex.topcars</div><h2>Автомобили<br>под заказ и в наличии</h2></div>
+   <p>Сначала автомобили под заказ и за рубежом, затем автомобили в наличии. Предложения с неподтверждённым наличием выделены отдельно. Данные и фотографии — из каталога и Telegram.</p>
   </div>
   <div class="approved-catalog approved-catalog--merged" id="quick-catalog">
   <div class="container">
@@ -648,7 +649,7 @@ button,a{-webkit-tap-highlight-color:transparent}
   </div>
 </div>
   <div class="inventory-bar"><span class="inventory-live-dot" aria-hidden="true"></span><span id="stockCount">Проверяю объявления…</span><a href="https://t.me/alex_topcars" target="_blank" rel="noopener" class="inventory-channel-link">Подробнее в Telegram <span>↗</span></a></div>
-  <div class="stock-grid" id="stockGrid" aria-live="polite">
+  <div class="catalog-groups" id="stockGrid" aria-live="polite">
    <div class="stock-empty"><div class="stock-empty-mark">AT</div><div class="kicker">Актуальное наличие</div><h3>Уточните доступные автомобили лично</h3><p>Я не публикую демонстрационные объявления как реальные продажи. Напишите мне — отправлю актуальные варианты, фотографии и цены.</p><div class="stock-empty-actions"><a class="btn btn-gold" href="https://t.me/+79192826666?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D1%80%D0%B8%D1%88%D0%BB%D0%B8%D1%82%D0%B5%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0%2C%20%D0%B0%D0%BA%D1%82%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%81%D0%BF%D0%B8%D1%81%D0%BE%D0%BA%20%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%BE%D0%B1%D0%B8%D0%BB%D0%B5%D0%B9%20%D0%B2%20%D0%BD%D0%B0%D0%BB%D0%B8%D1%87%D0%B8%D0%B8%20%D1%81%20%D1%86%D0%B5%D0%BD%D0%B0%D0%BC%D0%B8." target="_blank" rel="noopener">Запросить список в личных сообщениях <span class="btn-arrow">↗</span></a><a class="btn btn-outline-dark" href="https://t.me/alex_topcars" target="_blank" rel="noopener">Подробнее в Telegram</a></div></div>
   </div>
   <p class="catalog-footnote">Объявления автоматически импортируются из <a href="https://t.me/alex_topcars" target="_blank" rel="noopener noreferrer">@alex_topcars</a>. Статус на карточке отражает текст публикации, а не проверку склада в реальном времени. Старые объявления показываются как «Наличие уточняется». Цены, доступность и условия покупки подтверждаются лично.</p>
@@ -824,6 +825,41 @@ function renderStockCar(car){
  }
  card.append(gallery);if(images.length>1)card.append(thumbs);card.append(body);return card;
 }
+/* Keep the order explicit even when Telegram changes its posting order. */
+function renderGroupedCatalog(items){
+ stockGrid.replaceChildren();
+ if(!items.length){renderStockEmpty();return;}
+ const grouping=window.TopcarsCatalogGrouping;
+ const groups=grouping?grouping.group(items):[
+  {id:'abroad',label:'01 / АВТОМОБИЛИ ЗА РУБЕЖОМ',title:'Под заказ и за рубежом',detail:'Автомобили под заказ и предложения за рубежом. Доступность уточняется.',
+   items:items.filter(c=>c.status==='order'||(c.status==='stock'&&/за\s+рубежом/i.test(c.availabilityLabel||'')))},
+  {id:'stock',label:'02 / ДОСТУПНЫЕ ПРЕДЛОЖЕНИЯ',title:'Автомобили в наличии',detail:'Наличие подтверждается перед сделкой.',
+   items:items.filter(c=>c.status==='stock'&&!/за\s+рубежом/i.test(c.availabilityLabel||''))},
+  {id:'verify',label:'03 / ДОПОЛНИТЕЛЬНЫЙ ПОДБОР',title:'Наличие уточняется',detail:'Окончательные условия нужно уточнить.',
+   items:items.filter(c=>c.status!=='stock'&&c.status!=='order')}
+ ];
+ groups.forEach((group)=>{
+  if(!group.items.length)return;
+  const section=document.createElement('section');
+  section.className='catalog-group catalog-group--'+group.id;
+  section.id='catalog-group-'+group.id;
+  section.setAttribute('aria-labelledby','catalog-group-title-'+group.id);
+  const heading=document.createElement('div');heading.className='catalog-group__heading';
+  const content=document.createElement('div');content.className='catalog-group__heading-copy';
+  const label=document.createElement('span');label.className='catalog-group__eyebrow';label.textContent=group.label;
+  const title=document.createElement('h3');title.id='catalog-group-title-'+group.id;title.textContent=group.title;
+  const description=document.createElement('p');description.textContent=group.detail;
+  content.append(label,title,description);
+  const count=document.createElement('span');count.className='catalog-group__count';count.textContent=group.items.length+' '+(group.items.length%10===1&&group.items.length%100!==11?'автомобиль':group.items.length%10>=2&&group.items.length%10<=4&&(group.items.length%100<12||group.items.length%100>14)?'автомобиля':'автомобилей');
+  heading.append(content,count);
+  const cards=document.createElement('div');cards.className='stock-grid catalog-group__grid';
+  group.items.forEach(car=>cards.append(renderStockCar(car)));
+  section.append(heading,cards);
+  stockGrid.append(section);
+ });
+}
+window.__topcarsRenderGroupedCatalog=renderGroupedCatalog;
+
 async function fetchStockFeed(url){
  const response=await fetch(url,{cache:'no-store'});
  if(!response.ok)throw new Error('HTTP '+response.status+' for '+url);
@@ -851,9 +887,7 @@ Promise.allSettled([
  window.__topcarsRenderStockCar=renderStockCar;
  window.dispatchEvent(new CustomEvent('topcars:catalog-ready',{detail:{items:available}}));
  stockCount.textContent=available.length?'Предложений: '+available.length:'Сейчас нет объявлений для отображения';
- stockGrid.replaceChildren();
- if(!available.length){renderStockEmpty();return;}
- available.forEach(car=>stockGrid.append(renderStockCar(car)));
+ renderGroupedCatalog(available);
  const errorHint=document.getElementById('catalogSyncNote');
  if(errorHint){
   const feedBroken=telegramResult.status==='rejected';
@@ -915,6 +949,7 @@ requestForm.addEventListener('submit',async event=>{
 });
 </script>
 <script src="assets/light-motion.js?v=20261128" defer></script>
+<script src="assets/catalog-groups.js?v=20261129-v1" defer></script>
 <script src="assets/approved-home.js?v=20261128-tg-expanded19" defer></script>
 </body>
 </html>
