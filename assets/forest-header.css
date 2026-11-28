@@ -38,7 +38,7 @@ html{scroll-padding-top:116px}
   height:112px;
   background:linear-gradient(180deg,rgba(7,42,29,.54) 0%,rgba(7,42,29,.22) 46%,rgba(7,42,29,0) 100%);
   pointer-events:none;
-  z-index:-1;
+  z-index:0;
 }
 .approved-header.is-scrolled::after{content:none;display:none}
 .approved-header .container{
