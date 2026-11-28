@@ -91,6 +91,10 @@ jobs:
           credit=pathlib.Path('credit/index.html').read_text(encoding='utf8')
           assert '../assets/alex-topcars-approved-transparent-light.png' in credit
           assert '../assets/alex-topcars-approved-transparent-dark.png' in credit
+          check=pathlib.Path('check/index.html').read_text(encoding='utf8')
+          contract=pathlib.Path('dogovor-kupli-prodazhi-avtomobilya.html').read_text(encoding='utf8')
+          assert '/assets/alex-topcars-approved-transparent-dark.png' in check
+          assert '/assets/alex-topcars-approved-transparent-dark.png' in contract
           assert credit.count('class="brand-approved"')==2
           assert 'assets/continuous-cinema.css' in html
           assert pathlib.Path('assets/continuous-cinema.css').is_file()
