@@ -27,7 +27,7 @@
   }
   function populate() {
     const brands = [...new Set(cars.map(c => String(c.make || c.brand || '').trim()).filter(Boolean))].sort((a,b) => a.localeCompare(b,'ru'));
-    const years = [...new Set(cars.map(c => Number(c.year)).filter(Number.isInteger))].sort((a,b) => b-a);
+    const years = [...new Set(cars.map(c => c.year==null ? null : Number(c.year)).filter(y=>Number.isInteger(y)&&y>=1950&&y<=2100))].sort((a,b) => b-a);
     if (inputs.brand) {
       inputs.brand.replaceChildren(new Option('Любая', ''));
       brands.forEach(b => addOption(inputs.brand,b,b));
@@ -59,13 +59,14 @@
       if (b && String(car.make || car.brand) !== b) return false;
       if (m && String(car.model) !== m) return false;
       if (y && Number(car.year) !== Number(y)) return false;
-      const price = Number(car.priceRub);
+      const price = car.priceRub==null ? null : Number(car.priceRub);
+      if (p && (price===null || !Number.isFinite(price) || price<=0)) return false;
       if (p === 'under2' && price > 2000000) return false;
       if (p === 'under3' && price > 3000000) return false;
       if (p === 'under5' && price > 5000000) return false;
       if (p === 'over5' && price < 5000000) return false;
       if (c && String(car.country || car.origin || '').toLowerCase() !== c) return false;
-      if (s && s !== 'stock') return false;
+      if (s && String(car.status) !== s) return false;
       return true;
     });
   }
@@ -93,7 +94,9 @@
     if (scroll) document.getElementById('catalog')?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
   }
   function init(items) {
-    cars=(Array.isArray(items)?items:[]).filter(car=>car && car.active===true && car.status==='stock' && Number(car.priceRub)>0);
+    cars=(Array.isArray(items)?items:[]).filter(car=>car && car.active===true &&
+      ['stock','order','offer'].includes(car.status) && car.title &&
+      (car.priceRub==null || (Number.isFinite(Number(car.priceRub)) && Number(car.priceRub)>0)));
     ready=true;populate();search(false);
   }
   if (inputs.brand) inputs.brand.addEventListener('change',updateModels);
