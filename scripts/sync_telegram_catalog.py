@@ -1,0 +1,332 @@
+#!/usr/bin/env python3
+"""Read publicly visible @alex_topcars posts into a *separate* verified stock feed.
+
+No Telegram token, paid API, AI, scraping browser, credentials or customer data.
+Fail closed: a broken/unavailable public channel NEVER erases the previous feed.
+Only explicit stock offers with year + stated RUB price enter the catalog.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import html
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+import re
+import sys
+import urllib.parse
+import urllib.request
+
+CHANNEL = "alex_topcars"
+BASE = f"https://t.me/s/{CHANNEL}"
+OUT = Path("data/telegram-cars.json")
+MAX_PAGES = 4
+MAX_AGE_DAYS = 30
+MAX_ITEMS = 60
+USER_AGENT = "Mozilla/5.0 (compatible; AlexTopCarsCatalogSync/1.0; public Telegram preview)"
+POST_PATTERN = re.compile(r"^alex_topcars/([1-9]\d*)$")
+PHOTO_URL_PATTERN = re.compile(r"""url\(\s*['"]?(https?://[^)'"]+)""")
+PRICE_VALUE = re.compile(r"(?<!\d)(\d[\d \u00a0.,]{3,19}\d)\s*(?:₽|руб(?:\.|лей)?)", re.I)
+YEAR_PATTERN = re.compile(r"(?:год(?:\s+(?:выпуска|производства))?|г\.?\s*в\.?)\s*[:：-]?\s*((?:19|20)\d{2})", re.I)
+SOLD_PATTERN = re.compile(r"(?:#продано|#продан|(?:^|[\s.,!?])продан[аоы]?(?:$|[\s.,!?])|снят[аоы]?\s+с\s+продажи|#снято)", re.I | re.M)
+AVAILABLE_PATTERN = re.compile(r"(?:автомобиль\s+в\s+наличии|в\s+наличии\b|#вналичии)", re.I)
+ORDER_PATTERN = re.compile(r"(?:автомобиль\s+под\s+заказ|#подзаказ|#под_заказ)", re.I)
+PREFIX_PATTERN = re.compile(r"^(?:на\s+продажу\b.*?(?:поступает|предлагается)|в\s+наличии\b.*?:)\s*:?\s*$", re.I)
+TITLE_PATTERN = re.compile(r"^(?=[A-Za-z])(?=.*[A-Za-z])([A-Za-z][A-Za-z0-9 +.\/()-]{3,70})$")
+SKIP_TITLE = re.compile(r"^(?:Trade.?in|Telegram|Direct|Instagram|Price|НДС|http|www|ALEX\.TOPCARS)", re.I)
+BRAND_ALIASES = {"Mercedes-Benz": "Mercedes-Benz", "Land Rover": "Land Rover", "Rolls-Royce": "Rolls-Royce"}
+IMAGE_HOSTS = ("telesco.pe", "telegram.org", "telegram-cdn.org")
+
+
+class PublicChannelParser(HTMLParser):
+    """Parse Telegram's public /s/ channel message HTML, with original post ids."""
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.messages: list[dict] = []
+        self.current: dict | None = None
+        self.depth = 0
+        self.text_depth: int | None = None
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        a = dict(attrs)
+        cls = set((a.get("class") or "").split())
+        if self.current is None:
+            if tag == "div" and "tgme_widget_message" in cls:
+                post_ref = a.get("data-post") or ""
+                if POST_PATTERN.fullmatch(post_ref):
+                    self.current = {"post": post_ref, "text_fragments": [], "photos": [], "date": ""}
+                    self.depth = 1
+                    self.text_depth = None
+            return
+        if tag == "div":
+            self.depth += 1
+            if "tgme_widget_message_text" in cls:
+                self.text_depth = self.depth
+            if "tgme_widget_message_photo_wrap" in cls:
+                self._photo(a.get("style") or "")
+        if "tgme_widget_message_photo_wrap" in cls or tag in ("a", "video"):
+            self._photo(a.get("style") or "")
+        if tag == "img":
+            self._photo(a.get("src") or "")
+        if tag == "time" and a.get("datetime"):
+            self.current["date"] = a["datetime"]
+        if tag == "br" and self.text_depth is not None:
+            self.current["text_fragments"].append("\n")
+        if tag in ("p", "div") and self.text_depth is not None and tag != "div":
+            self.current["text_fragments"].append("\n")
+
+    def handle_endtag(self, tag: str) -> None:
+        if self.current is None:
+            return
+        if tag == "div":
+            if self.text_depth is not None and self.depth == self.text_depth:
+                self.text_depth = None
+            self.depth -= 1
+            if self.depth == 0:
+                msg = self.current
+                msg["text"] = re.sub(r"\n{3,}", "\n\n", "".join(msg.pop("text_fragments")).strip())
+                self.messages.append(msg)
+                self.current = None
+                self.text_depth = None
+        elif tag in ("p",) and self.text_depth is not None:
+            self.current["text_fragments"].append("\n")
+
+    def handle_data(self, data: str) -> None:
+        if self.current is not None and self.text_depth is not None:
+            self.current["text_fragments"].append(data)
+
+    def _photo(self, raw: str) -> None:
+        if self.current is None:
+            return
+        match = PHOTO_URL_PATTERN.search(raw)
+        value = match.group(1) if match else raw
+        value = html.unescape(value.replace("\\/", "/"))
+        if not value.startswith("https://"):
+            return
+        parsed = urllib.parse.urlparse(value)
+        host = (parsed.hostname or "").lower()
+        if not any(host == h or host.endswith("." + h) for h in IMAGE_HOSTS):
+            return
+        if value not in self.current["photos"]:
+            self.current["photos"].append(value)
+
+
+def extract_title(lines: list[str]) -> str | None:
+    for i, line in enumerate(lines[:11]):
+        if PREFIX_PATTERN.match(line):
+            for nxt in lines[i + 1:i + 4]:
+                if TITLE_PATTERN.fullmatch(nxt) and not SKIP_TITLE.match(nxt):
+                    return nxt.strip()
+        if line.startswith("#вналичии"):
+            piece = line.replace("#вналичии", "").strip(" -: ")
+            if TITLE_PATTERN.fullmatch(piece):
+                return piece
+    for line in lines[:9]:
+        if TITLE_PATTERN.fullmatch(line) and not SKIP_TITLE.match(line):
+            if not re.search(r"\b(?:стоимость|цена|привод|двигатель|комплектация|гарантия|год|кредит|новый)\b", line, re.I):
+                return line.strip()
+    return None
+
+
+def extract_price(lines: list[str]) -> int | None:
+    for line in lines:
+        if "₽" not in line and not re.search(r"руб", line, re.I):
+            continue
+        if not re.search(r"(?:стоимость|цен[аыу]|₽|руб)", line, re.I):
+            continue
+        if "₽" in line and not re.search(r"(?:стоимость|цен[аыу]|под\s+ключ|руб)", line, re.I):
+            continue
+        m = PRICE_VALUE.search(line)
+        if not m:
+            continue
+        digits = re.sub(r"\D", "", m.group(1))
+        if not digits:
+            continue
+        price = int(digits)
+        if 200000 <= price <= 100000000:
+            return price
+    return None
+
+
+def extract_year(lines: list[str]) -> int | None:
+    for line in lines:
+        match = YEAR_PATTERN.search(line)
+        if match:
+            return int(match.group(1))
+    return None
+
+
+def build_car(message: dict, today: dt.date) -> dict | None:
+    source = message.get("post", "")
+    match = POST_PATTERN.fullmatch(source)
+    if not match:
+        return None
+    content = message.get("text", "").replace("\xa0", " ").strip()
+    if not content or SOLD_PATTERN.search(content) or ORDER_PATTERN.search(content):
+        return None
+    if not AVAILABLE_PATTERN.search(content):
+        return None
+    lines = [re.sub(r"\s+", " ", line).strip(" \t\u200b") for line in content.splitlines()]
+    lines = [line for line in lines if line]
+    title, price, year = extract_title(lines), extract_price(lines), extract_year(lines)
+    if not title or price is None or year is None:
+        return None
+    date_value = message.get("date") or ""
+    if not date_value:
+        return None
+    try:
+        posted = dt.datetime.fromisoformat(date_value.replace("Z", "+00:00")).date()
+    except ValueError:
+        return None
+    age = (today - posted).days
+    if age < -1 or age > MAX_AGE_DAYS:
+        return None
+    brand_parts = title.split()
+    if len(brand_parts) < 2:
+        return None
+    make = brand_parts[0]
+    if len(brand_parts) >= 3 and " ".join(brand_parts[:2]) in BRAND_ALIASES:
+        make = " ".join(brand_parts[:2])
+        model = " ".join(brand_parts[2:])
+    else:
+        model = " ".join(brand_parts[1:])
+    if not model:
+        return None
+    engine = ""
+    engine_match = re.search(r"двигатель\s*[:：]?\s*(\d[.,]\d)", content, re.I)
+    if engine_match:
+        engine = engine_match.group(1).replace(",", ".")
+    power_match = re.search(r"\(?\s*(\d{2,4})\s*л\.?\s*с\.?\s*\)?", content, re.I)
+    transmission = "Автомат" if re.search(r"коробка\s*[:：]?\s*автомат", content, re.I) else ""
+    drive = "Передний" if re.search(r"привод\s*[:：]?\s*передний", content, re.I) else ("Полный" if re.search(r"привод\s*[:：]?\s*полный", content, re.I) else "")
+    outside = bool(re.search(r"(?:из\s+Китая|в\s+Китае|в\s+Бишкеке|из\s+Кореи|в\s+Корее|из\s+Европы)", content, re.I))
+    arrival = "под ключ до Белгорода" if re.search(r"стоимость\s+под\s*🔑\s+до\s+Белгорода", content, re.I) else ""
+    note = "Заявлено в Telegram: в наличии за рубежом" if outside else "Заявлено в Telegram: в наличии"
+    if arrival:
+        note += "; цена " + arrival
+    note += ". Уточняйте стоимость и доступность перед оплатой."
+    return {
+        "sourceId": source,
+        "sourceUrl": f"https://t.me/{CHANNEL}/{match.group(1)}",
+        "source": "telegram",
+        "postedAt": posted.isoformat(),
+        "title": title,
+        "make": make,
+        "model": model,
+        "year": year,
+        "priceRub": price,
+        "priceNote": note,
+        "availabilityLabel": "В наличии за рубежом" if outside else "В наличии (по публикации)",
+        "engine": engine,
+        "power": f"{power_match.group(1)} л.с." if power_match else "",
+        "transmission": transmission,
+        "drive": drive,
+        "images": (message.get("photos") or [])[:6],
+        "imageAlt": f"{title}, фото из публикации Telegram",
+        "active": True,
+        "status": "stock",
+    }
+
+
+def fetch_page(url: str) -> str:
+    req = urllib.request.Request(url, headers={
+        "User-Agent": USER_AGENT,
+        "Accept": "text/html,application/xhtml+xml",
+        "Accept-Language": "ru,en;q=0.8",
+    })
+    with urllib.request.urlopen(req, timeout=22) as response:
+        if response.status != 200:
+            raise RuntimeError(f"Telegram page returned HTTP {response.status}")
+        body = response.read(4_000_000)
+    if len(body) < 1000:
+        raise RuntimeError("Telegram HTML unexpectedly small")
+    return body.decode("utf-8", errors="replace")
+
+
+def get_messages() -> list[dict]:
+    seen: set[str] = set()
+    posts: list[dict] = []
+    before: int | None = None
+    for page_index in range(MAX_PAGES):
+        url = BASE + (f"?before={before}" if before else "")
+        parser = PublicChannelParser()
+        parser.feed(fetch_page(url))
+        parsed = parser.messages
+        if not parsed:
+            if page_index == 0:
+                raise RuntimeError("No verifiable Telegram post IDs; preserving existing feed")
+            break
+        for message in parsed:
+            if message["post"] not in seen:
+                posts.append(message)
+                seen.add(message["post"])
+        ids = sorted(int(m["post"].split("/")[1]) for m in parsed)
+        if not ids:
+            break
+        next_before = ids[0]
+        if before is not None and next_before >= before:
+            break
+        before = next_before
+        if len(parsed) < 5:
+            break
+    return posts
+
+
+def merge_existing(existing: list[dict], fetched: list[dict], today: dt.date) -> list[dict]:
+    """Retain posts omitted from a sliding HTML window, but not stale items or edited removals."""
+    observed = {m["post"] for m in fetched}
+    merged: dict[str, dict] = {}
+    for car in existing:
+        if not isinstance(car, dict) or car.get("source") != "telegram":
+            continue
+        source_id = car.get("sourceId", "")
+        if not POST_PATTERN.fullmatch(source_id) or source_id in observed:
+            continue
+        try:
+            age = (today - dt.date.fromisoformat(car["postedAt"])).days
+        except (ValueError, KeyError, TypeError):
+            continue
+        if 0 <= age <= MAX_AGE_DAYS:
+            merged[source_id] = car
+    for message in fetched:
+        car = build_car(message, today)
+        if car:
+            merged[car["sourceId"]] = car
+    return sorted(merged.values(), key=lambda c: (c["postedAt"], int(c["sourceId"].split("/")[1])), reverse=True)[:MAX_ITEMS]
+
+
+def main() -> int:
+    arg = argparse.ArgumentParser()
+    arg.add_argument("--dry-run", action="store_true", help="check remote feed without updating JSON")
+    args = arg.parse_args()
+    today = dt.datetime.now(dt.timezone.utc).date()
+    existing: list[dict] = []
+    if OUT.is_file():
+        saved = json.loads(OUT.read_text(encoding="utf-8"))
+        if not isinstance(saved, list):
+            raise RuntimeError("Existing Telegram feed must be a JSON array")
+        existing = saved
+    fetched = get_messages()
+    rows = merge_existing(existing, fetched, today)
+    print(f"Telegram: {len(fetched)} source posts; {len(rows)} confirmed listing(s); {len(existing)} previous listing(s).")
+    for row in rows:
+        print(f"  {row['sourceId']}: {row['title']} {row['year']}, {row['priceRub']} RUB")
+    if args.dry_run:
+        return 0
+    content = json.dumps(rows, ensure_ascii=False, indent=2) + "\n"
+    if not OUT.exists() or OUT.read_text(encoding="utf-8") != content:
+        OUT.parent.mkdir(parents=True, exist_ok=True)
+        OUT.write_text(content, encoding="utf-8")
+        print("Updated", OUT)
+    else:
+        print("No changes to", OUT)
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except Exception as exc:
+        print(f"SYNC FAILED (catalog not overwritten): {exc}", file=sys.stderr)
+        sys.exit(1)
