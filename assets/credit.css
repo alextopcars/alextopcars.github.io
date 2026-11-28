@@ -116,3 +116,36 @@ footer .brand-approved{
   box-shadow:none!important;
   filter:none!important;
 }
+
+/* Consistent dark-green identity across main site and credit application. */
+.site-header{
+  background:linear-gradient(112deg,rgba(5,34,25,.985),rgba(9,53,37,.97));
+  border-bottom:1px solid rgba(232,198,134,.25);
+  box-shadow:0 10px 24px rgba(0,20,11,.13);
+}
+.site-header .brand{width:326px;flex:0 0 326px}
+.site-header .brand-approved{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:72px;
+  object-fit:contain;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+  image-rendering:auto;
+}
+.site-header nav a,.site-header .header-phone{color:#f9f6ec}
+.site-header nav a:hover,.site-header .header-phone:hover{color:#f4d49b}
+.site-header .header-phone{font-size:clamp(15px,1.3vw,19px);font-weight:750}
+@media(max-width:900px){.site-header .brand{width:254px;flex-basis:254px}}
+@media(max-width:640px){
+  .site-header .brand{width:183px;flex-basis:183px}
+  .site-header .brand-approved{max-height:58px}
+  .site-header .header-phone{font-size:12px}
+}
+@media(max-width:375px){
+  .site-header .brand{width:161px;flex-basis:161px}
+  .site-header .header-phone{font-size:11px}
+}
