@@ -808,7 +808,7 @@ function renderStockCar(car){
   body.append(source);
  }
  const specs=document.createElement('div');specs.className='stock-car-specs';
- [['Год',car.year],['Двигатель',car.engine?car.engine+' л':''],['Мощность',car.power],['Топливо',car.fuel],['Коробка',car.transmission],['Привод',car.drive]].forEach(pair=>{const el=stockSpec(pair[0],pair[1]);if(el)specs.append(el);});
+ [['Год',car.year],['Пробег',car.mileageKm!=null?new Intl.NumberFormat('ru-RU').format(car.mileageKm)+' км':''],['Двигатель',car.engine?car.engine+' л':''],['Мощность',car.power],['Топливо',car.fuel],['Коробка',car.transmission],['Привод',car.drive]].forEach(pair=>{const el=stockSpec(pair[0],pair[1]);if(el)specs.append(el);});
  body.append(specs);
  const actions=document.createElement('div');actions.className='stock-car-actions';
  const contact=document.createElement('a');contact.className='stock-car-contact';contact.href=personalBase+encodeURIComponent('Здравствуйте! Интересует автомобиль '+(car.title||[car.make,car.model].filter(Boolean).join(' '))+'. Подскажите, пожалуйста, подробности и актуальность цены.');contact.target='_blank';contact.rel='noopener';contact.textContent='Написать по автомобилю';
@@ -841,7 +841,8 @@ Promise.allSettled([
  const selected=new Map();
  // Manual offers keep priority if the identical vehicle is also advertised in Telegram.
  [...manual,...telegram].forEach(car=>{
-  const key=(String(car.make||'')+'|'+String(car.model||'')+'|'+String(car.year||'')+'|'+Number(car.priceRub)).toLocaleLowerCase('ru-RU');
+  const key=(String(car.make||'').replace(/[-\\s]/g,'')+'|'+String(car.model||'')+'|'+String(car.year||'')+'|'+
+   (car.mileageKm!=null?'mileage:'+String(car.mileageKm):'price:'+String(car.priceRub))).toLocaleLowerCase('ru-RU');
   if(!selected.has(key))selected.set(key,car);
  });
  const available=[...selected.values()];
