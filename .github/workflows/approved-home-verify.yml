@@ -13,6 +13,7 @@ on:
       - feature/hero-video-through-stock-clean-header-20261128
       - feature/forest-header-brand-audit-20261128
       - feature/telegram-catalog-sync-20261128
+      - feature/telegram-catalog-expanded-20261128
   workflow_dispatch:
 
 permissions:
@@ -170,9 +171,9 @@ jobs:
               assert car.get('source')=='telegram'
               assert car.get('sourceId','').startswith('alex_topcars/')
               assert car.get('sourceUrl','').startswith('https://t.me/alex_topcars/')
-              assert car.get('status')=='stock' and car.get('active') is True
-              assert int(car.get('priceRub',0))>=200000
-              assert car.get('title') and car.get('year')
+              assert car.get('status') in ('stock','order','offer') and car.get('active') is True
+              assert car.get('priceRub') is None or (isinstance(car.get('priceRub'), int) and car.get('priceRub')>=200000)
+              assert car.get('title') and car.get('make') and car.get('model')
               for img in car.get('images',[]):
                   assert img.startswith('/images/telegram/')
                   assert pathlib.Path(img.lstrip('/')).is_file()
@@ -190,7 +191,14 @@ jobs:
           assert html.index('id="catalog"') < html.index('id="quick-catalog"') < html.index('id="stockGrid"')
           assert html.count('id="approvedSearch"') == 1
           assert 'id="filterCountry"' not in html
-          assert 'id="filterStatus"' not in html
+          assert 'id="filterStatus"' in html
+          assert '<option value="order">Под заказ</option>' in html
+          assert 'Цена по запросу' in html
+          search=pathlib.Path('assets/approved-home.js').read_text(encoding='utf8')
+          assert "['stock','order','offer']" in search
+          assert "String(car.status) !== s" in search
+          assert "car.priceRub==null" in search
+          assert pathlib.Path('docs/telegram-catalog.md').is_file()
           readability=pathlib.Path('assets/readability-layout.css').read_text(encoding='utf8')
           assert '.services h2' in readability and 'color:#fff!important' in readability
           assert '.dkp-promo h2' in readability
