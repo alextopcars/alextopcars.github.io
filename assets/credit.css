@@ -98,3 +98,11 @@ footer{padding:28px 0;background:#11281e;color:#fff}
 @media(max-width:880px){.header-layout{min-height:75px}.site-header nav{display:none}.header-phone{margin-left:auto}.hero{padding:70px 0}.hero-grid,.application-grid{grid-template-columns:1fr}.hero-aside{max-width:670px}.summary{position:static}.section-top{align-items:start}.banks-grid{grid-template-columns:1fr}.form-section,.banks-section{padding:68px 0}}
 @media(max-width:640px){.shell{width:calc(100% - 32px)}.header-layout{gap:8px}.brand{font-size:17px}.brand small{font-size:6px;letter-spacing:.2em}.header-phone{font-size:11px}.hero{padding:58px 0}.hero h1{font-size:clamp(37px,9vw,52px)}.lead{font-size:16px}.hero-actions{flex-direction:column;max-width:400px}.hero-aside{padding:24px}.hero-notes{font-size:11px}.section-top{flex-direction:column;gap:14px;margin-bottom:22px}.section-top h2{font-size:36px}.form-section,.banks-section,.next-steps{padding:56px 0}.application{padding:20px 16px}.fields{grid-template-columns:1fr;gap:15px}.field.full{grid-column:auto}.application h3{font-size:22px}.summary{padding:25px}.bank-card{padding:23px}.bank-card .button{width:100%}.steps{grid-template-columns:1fr}.next-steps h2{font-size:32px}.footer-row{align-items:start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}}
+
+/* Real approved logotype, identical to the homepage identity. */
+.site-header .brand{width:302px;flex:0 0 302px;min-width:0}
+.site-header .brand-approved{width:100%;height:auto;max-height:66px;display:block;object-fit:contain;background:#000;border-radius:8px;box-shadow:0 8px 19px rgba(8,12,10,.12)}
+footer .footer-brand{display:block;width:292px;max-width:100%}
+footer .brand-approved{display:block;width:100%;height:auto;object-fit:contain;background:#000;border-radius:8px}
+@media(max-width:900px){.site-header .brand{width:250px;flex-basis:250px}}
+@media(max-width:640px){.site-header .brand{width:195px;flex-basis:195px}.site-header .brand-approved{border-radius:6px}.footer-brand{width:220px}}
