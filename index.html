@@ -452,7 +452,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 <link rel="stylesheet" href="assets/light-motion.css?v=20261128" />
 <link rel="stylesheet" href="assets/approved-home.css?v=20261128b" />
 <link rel="stylesheet" href="assets/fullscreen-hero.css?v=20261128" />
-<link rel="stylesheet" href="assets/readability-layout.css?v=20261128c" />
+<link rel="stylesheet" href="assets/readability-layout.css?v=20261128-tg-expanded19" />
 <link rel="stylesheet" href="assets/hero-editorial.css?v=20261128-premium" />
 <link rel="stylesheet" href="assets/continuous-cinema.css?v=20261128-continuous" />
 <link rel="stylesheet" href="assets/three-block-brand.css?v=20261128a" />
@@ -833,7 +833,7 @@ async function fetchStockFeed(url){
 }
 Promise.allSettled([
  fetchStockFeed('data/cars.json'),
- fetchStockFeed('data/telegram-cars.json')
+ fetchStockFeed('data/telegram-cars.json?window='+Math.floor(Date.now()/600000))
 ]).then(feeds=>{
  const [manualResult,telegramResult]=feeds;
  const manual=manualResult.status==='fulfilled'?manualResult.value:[];
@@ -914,6 +914,6 @@ requestForm.addEventListener('submit',async event=>{
 });
 </script>
 <script src="assets/light-motion.js?v=20261128" defer></script>
-<script src="assets/approved-home.js?v=20261128b" defer></script>
+<script src="assets/approved-home.js?v=20261128-tg-expanded19" defer></script>
 </body>
 </html>
