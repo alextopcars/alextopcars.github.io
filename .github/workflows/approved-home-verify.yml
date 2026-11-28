@@ -12,6 +12,7 @@ on:
       - feature/three-block-video-real-logo-20261128
       - feature/hero-video-through-stock-clean-header-20261128
       - feature/forest-header-brand-audit-20261128
+      - feature/telegram-catalog-sync-20261128
   workflow_dispatch:
 
 permissions:
@@ -34,6 +35,18 @@ jobs:
         run: |
           echo "667c9fae438bc79195ffd3f7f5c2dbcc41dacc3fbf73d4f5da63cac95340a690  assets/alex-topcars-approved-transparent-light.png" | sha256sum --check --
           echo "6277d3b7b219700eaf211f6241fedaee997b3b92825bc6dc08ea5166f284c390  assets/alex-topcars-approved-transparent-dark.png" | sha256sum --check --
+      - name: Check Telegram scraper regressions
+        run: python3 -m unittest discover -s tests -p test_telegram_catalog.py -v
+      - name: Check homepage inline JavaScript syntax
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          html=pathlib.Path('index.html').read_text(encoding='utf8')
+          blocks=re.findall(r'<script(?:\s[^>]*)?>(.*?)</script>',html,re.S|re.I)
+          assert blocks
+          pathlib.Path('/tmp/alex-home-inline.js').write_text('\n'.join(blocks),encoding='utf8')
+          PY
+          node --check /tmp/alex-home-inline.js
       - name: Check homepage and source data
         run: |
           python3 - <<'PY'
@@ -144,6 +157,29 @@ jobs:
           assert 'video' in hero_css
           assert 'assets/home-hero-latest.mp4' in html
           assert 'poster="assets/approved-car-scene.jpg"' not in html
+          assert 'assets/telegram-catalog.css' in html
+          assert pathlib.Path('assets/telegram-catalog.css').exists()
+          assert 'data/telegram-cars.json' in html
+          assert 'Promise.allSettled' in html
+          assert 'car.sourceUrl||channelUrl' in html
+          assert "badge.textContent=car.availabilityLabel" in html
+          assert 'id="catalogSyncNote"' in html
+          imported=json.loads(pathlib.Path('data/telegram-cars.json').read_text(encoding='utf8'))
+          assert isinstance(imported,list)
+          for car in imported:
+              assert car.get('source')=='telegram'
+              assert car.get('sourceId','').startswith('alex_topcars/')
+              assert car.get('sourceUrl','').startswith('https://t.me/alex_topcars/')
+              assert car.get('status')=='stock' and car.get('active') is True
+              assert int(car.get('priceRub',0))>=200000
+              assert car.get('title') and car.get('year')
+              for img in car.get('images',[]):
+                  assert img.startswith('/images/telegram/')
+                  assert pathlib.Path(img.lstrip('/')).is_file()
+          assert len({c['sourceId'] for c in imported})==len(imported)
+          assert pathlib.Path('scripts/sync_telegram_catalog.py').is_file()
+          assert pathlib.Path('tests/test_telegram_catalog.py').is_file()
+          assert pathlib.Path('.github/workflows/telegram-catalog-sync.yml').is_file()
           assert 'assets/readability-layout.css' in html
           assert pathlib.Path('assets/readability-layout.css').exists()
           assert pathlib.Path('consent.html').exists()
