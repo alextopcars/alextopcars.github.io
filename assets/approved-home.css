@@ -27,8 +27,7 @@ body{background:var(--approved-cream)}
 .approved-hero{position:relative;overflow:hidden;isolation:isolate;min-height:410px;padding:103px 0 41px;background:linear-gradient(135deg,#fcfaf4 1%,#f6efe3 35%,#dfe4dd 79%,#eee5d9);color:#1b2820}
 .approved-hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 79% 4%,rgba(255,217,158,.43),transparent 30%),linear-gradient(90deg,#f9f6f0 0%,rgba(249,246,240,.98) 20%,rgba(249,246,240,.37) 52%,transparent 86%);z-index:1}
 .approved-hero::after{content:"";position:absolute;right:25%;bottom:-52px;width:550px;height:245px;border-radius:60% 70% 0 0;background:linear-gradient(20deg,rgba(161,170,155,.11),transparent);filter:blur(38px);pointer-events:none;z-index:1}
-.approved-hero__art{position:absolute;inset:0 16% 0 30%;background-image:url('./approved-car-scene.jpg');background-size:cover;background-position:center 55%;opacity:.94;mask-image:linear-gradient(90deg,transparent 0%,#000 26%,#000 91%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 26%,#000 91%,transparent 100%);filter:saturate(.91) brightness(1.13)}
-.approved-hero__art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(248,246,240,.18),transparent 25%,rgba(236,232,224,.22))}
+/* Old Porsche-on-mountains hero photo removed: the first screen uses only the approved video. */
 .approved-hero .container{width:min(1560px,calc(100% - 80px));position:relative;z-index:2;display:grid;grid-template-columns:53% 1fr;gap:18px}
 .approved-hero__copy{max-width:695px;padding-top:1px}
 .approved-location{display:flex;align-items:center;gap:12px;color:#946d3b;letter-spacing:.19em;font-size:11px;font-weight:850;margin-bottom:12px}
@@ -71,7 +70,7 @@ body{background:var(--approved-cream)}
 .approved-feature{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;min-height:170px;border-radius:17px;padding:20px 20px 15px;background:#eeeae2;color:#18241d;border:1px solid rgba(224,215,203,.66);transition:transform .3s ease,box-shadow .3s ease}
 .approved-feature:hover{transform:translateY(-3px);box-shadow:0 17px 26px rgba(39,44,31,.1)}
 .approved-feature::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(253,251,246,.98),rgba(248,246,239,.84) 48%,rgba(250,248,241,.14)),var(--feature-image,linear-gradient(125deg,#d9e3df,#cad3c2));background-size:cover;background-position:center right}
-.approved-feature--import{--feature-image:url('../porsche-hero.jpg')}
+.approved-feature--import{--feature-image:linear-gradient(125deg,#d9eae0,#c2d4c7)}
 .approved-feature--trade{--feature-image:url('../images/photo2026-10-2300-20-48.jpg')}
 .approved-feature--calc{--feature-image:linear-gradient(120deg,#e7e0d3,#837c70)}
 .approved-feature--credit{--feature-image:linear-gradient(145deg,#f7edd6,#d4bd83)}
