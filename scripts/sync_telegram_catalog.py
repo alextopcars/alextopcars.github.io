@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Read publicly visible @alex_topcars posts into a *separate* verified stock feed.
+"""Read publicly visible @alex_topcars posts into a *separate* carefully classified catalog feed.
 
 No Telegram token, paid API, AI, scraping browser, credentials or customer data.
 Fail closed: a broken/unavailable public channel NEVER erases the previous feed.
-Only explicit stock offers with year + stated RUB price enter the catalog.
+Only vehicle-specific sale offers enter the catalog; unknown prices/stock are labeled.
 """
 from __future__ import annotations
 
@@ -24,8 +24,8 @@ CHANNEL = "alex_topcars"
 BASE = f"https://t.me/s/{CHANNEL}"
 OUT = Path("data/telegram-cars.json")
 MAX_PAGES = 12
-MAX_AGE_DAYS = 30
-MAX_ITEMS = 60
+MAX_AGE_DAYS = 60
+MAX_ITEMS = 90
 MAX_PHOTOS = 3
 IMAGE_DIR = Path("images/telegram")
 MAX_IMAGE_BYTES = 3_000_000
@@ -117,20 +117,61 @@ class PublicChannelParser(HTMLParser):
             self.current["photos"].append(value)
 
 
+
+BRAND_PATTERN = re.compile(
+    r"(?i)\b(?:Mercedes[- ]?Benz|Rolls[- ]?Royce|Land Rover|Volkswagen|"
+    r"Mitsubishi|Chevrolet|Hyundai|Porsche|Lexus|Toyota|Honda|Nissan|"
+    r"Geely|Haval|Changan|Chery|Jetour|Mazda|Audi|BMW|Kia|KIA|"
+    r"Volvo|Ford|Skoda|Subaru|Infiniti|Renault|Peugeot|Opel|Mini|"
+    r"Zeekr|Voyah|Lixiang|Li Auto|BYD|Tank|Genesis|Dodge|Suzuki|"
+    r"Great Wall|GAC|Omoda|Exeed|Jaecoo|Hongqi|УАЗ|Лада|Lada)\b")
+SOLD_PATTERN = re.compile(
+    r"(?:#продано|#продан|(?:^|[\s.,!?])продан[аоы]?(?:$|[\s.,!?])|"
+    r"снят[аоы]?\s+с\s+продажи|#снято|под\s+задатком|под\s+бронью)", re.I | re.M)
+HEADER_STOCK = re.compile(
+    r"(?i)(?:в\s+наличии\b|из\s+наличия\b|уже\s+в\s+Белгороде\b|"
+    r"автомобил[ьи]\s+в\s+наличии\b|#вналичии\b)")
+SPECIFIC_ORDER = re.compile(
+    r"(?i)(?:автомобиль\s+под\s+заказ\b|#подзаказ\b|#под_заказ\b|"
+    r"под\s+заказ\s*[!✅])")
+PREFIX_FOR_SALE = re.compile(r"(?i)на\s+продажу\s+из\s+.+?поступает\s*:?")
+SALE_INTENT = re.compile(
+    r"(?i)(?:на\s+продажу\b|стоимость\b|цен[аыу]\s*[:：]|"
+    r"под\s+ключ\b|для\s+заказа\b|для\s+дополнительной\s+информации\b|"
+    r"рассмотрю\s+обмен\b|#вналичии\b|#подзаказ\b)")
+DELIVERY_OR_SHOWCASE = re.compile(
+    r"(?i)(?:\bпоздравляю\b|\bвыдал\b|(?:был|была)\s+доставлен[ао]?\s+"
+    r"(?:для\s+)?клиент[ауе]|\bзабронировал[иа]?\b|"
+    r"осмотрели\s+.+?\s+для\s+клиента|\bуже\s+у\s+клиента\b)")
+
+
 def extract_title(lines: list[str]) -> str | None:
-    for i, line in enumerate(lines[:11]):
-        if PREFIX_PATTERN.match(line):
-            for nxt in lines[i + 1:i + 4]:
-                if TITLE_PATTERN.fullmatch(nxt) and not SKIP_TITLE.match(nxt):
-                    return nxt.strip()
-        if line.startswith("#вналичии"):
-            piece = line.replace("#вналичии", "").strip(" -: ")
-            if TITLE_PATTERN.fullmatch(piece):
-                return piece
-    for line in lines[:9]:
-        if TITLE_PATTERN.fullmatch(line) and not SKIP_TITLE.match(line):
-            if not re.search(r"\b(?:стоимость|цена|привод|двигатель|комплектация|гарантия|год|кредит|новый)\b", line, re.I):
-                return line.strip()
+    """Require a recognizable automotive brand near the opening, not in promo footer."""
+    for line in lines[:11]:
+        line = re.sub(r"^[^A-Za-zА-Яа-яЁё]+", "", line).strip()
+        match = BRAND_PATTERN.search(line)
+        if not match:
+            continue
+        lead = line[:match.start()].strip().lower()
+        if lead and not (
+            re.search(r"^(?:на\s+продажу\b|в\s+наличии\b|новая\b|новый\b|"
+                      r"обновленн(?:ая|ый)\b|обновлённ(?:ая|ый)\b|"
+                      r"продам\b|продаётся\b|продается\b)", lead, re.I)
+        ):
+            continue
+        candidate = line[match.start():]
+        # Stop after the model designation, before pricing, prose and specifications.
+        candidate = re.split(r"\s*[—–•⚡✅🔥🔑]\s*|[!;]|[,:]\s*(?:\d|\w{5,})", candidate, maxsplit=1)[0]
+        candidate = re.split(
+            r"\s+(?:в\s+наличии\b|уже\s+в\b|год\b|пробег\b|"
+            r"под\s+ключ\b|новый\s+гибрид\b|абсолютно\s+новый\b|"
+            r"топ\s+продаж\b|за\s+всего\b|стоимость\b)",
+            candidate, maxsplit=1, flags=re.I)[0]
+        candidate = re.sub(r"\s+", " ", candidate).strip(" .:-\t")
+        # A model is mandatory; a bare brand is not an individual car offer.
+        brand_match = BRAND_PATTERN.match(candidate)
+        if brand_match and len(candidate[brand_match.end():].strip(" -")) >= 1 and len(candidate) <= 75:
+            return candidate
     return None
 
 
@@ -159,6 +200,11 @@ def extract_year(lines: list[str]) -> int | None:
         match = YEAR_PATTERN.search(line)
         if match:
             return int(match.group(1))
+        if re.search(r"(?:год\s+и\s+пробег|главное\s+об\s+авто|год\s+выпуска)", line, re.I):
+            m = re.search(r"(?<!\d)((?:19|20)\d{2})\s*(?:г\.?\b|год\b)", line, re.I)
+            if m:
+                return int(m.group(1))
+    # Do not infer a production year from a model range or a sales headline.
     return None
 
 
