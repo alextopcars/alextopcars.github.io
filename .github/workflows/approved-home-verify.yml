@@ -19,6 +19,7 @@ on:
       - feature/approved-original-buttons-forms-20261128
       - feature/ordered-catalog-groups-20261129
       - feature/replace-hero-quality-20261129
+      - feature/extend-desktop-hero-left-20261129
   workflow_dispatch:
 
 permissions:
@@ -38,7 +39,7 @@ jobs:
       - name: Check exact quality-preserving new video assets
         run: |
           echo "81b8c4cd8a7eabc0c8e8e208c46ee87963b7d072c547efd138db9c131b99a2f3  assets/alex-topcars-hero-portrait-20261129.mp4" | sha256sum --check --
-          echo "af9f24bbbc5856a46d3b81893c9c59b08a59dfc76a96c0edde3ef094ad4afa92  assets/alex-topcars-hero-desktop-20261129.mp4" | sha256sum --check --
+          echo "73282d2b24463a65cb8d0c46131c28cf5f7135968895d2c5d0e81b8cc75807b2  assets/alex-topcars-hero-desktop-left-20261129.mp4" | sha256sum --check --
       - name: Verify approved source logo checksum
         run: echo "4a5a999a15b5b606006f071ed940011de74cc87d812c7af8492303e1aac416c8  assets/alex-topcars-approved-logo.png" | sha256sum --check --
       - name: Verify the two transparent logo variants
@@ -159,7 +160,7 @@ jobs:
           assert 'white-space:normal' in editorial
           assert 'prefers-reduced-motion' in editorial
           assert 'assets/alex-topcars-hero-portrait-20261129.mp4' in html
-          assert 'assets/alex-topcars-hero-desktop-20261129.mp4' in html
+          assert 'assets/alex-topcars-hero-desktop-left-20261129.mp4' in html
           assert 'assets/hero-video-quality.css?v=20261129-v1' in html
           new_video_css=pathlib.Path('assets/hero-video-quality.css').read_text(encoding='utf8')
           assert '#heroBackgroundVideo' in new_video_css
@@ -179,7 +180,7 @@ jobs:
           assert 'min-height:100svh' in hero_css
           assert 'video' in hero_css
           assert 'assets/alex-topcars-hero-portrait-20261129.mp4' in html
-          assert 'assets/alex-topcars-hero-desktop-20261129.mp4' in html
+          assert 'assets/alex-topcars-hero-desktop-left-20261129.mp4' in html
           assert 'poster="assets/approved-car-scene.jpg"' not in html
           assert 'assets/readability-layout.css?v=20261128-tg-expanded19' in html
           assert 'assets/approved-home.js?v=20261128-tg-expanded19' in html
@@ -262,7 +263,9 @@ jobs:
           assert '.dkp-promo h2' in readability
           assert '9168244b-4c75-4088-b193-9aaa2b565063.mp4' not in html
           assert pathlib.Path('assets/alex-topcars-hero-portrait-20261129.mp4').is_file()
-          assert pathlib.Path('assets/alex-topcars-hero-desktop-20261129.mp4').is_file()
+          assert pathlib.Path('assets/alex-topcars-hero-desktop-left-20261129.mp4').is_file()
+          assert not pathlib.Path('assets/alex-topcars-hero-desktop-20261129.mp4').exists()
+          assert not pathlib.Path('.github/workflows/import-desktop-left-20261129.yml').exists()
           assert not pathlib.Path('assets/home-hero-2026.mp4').exists()
           assert not pathlib.Path('assets/hero-motion.mp4').exists()
           privacy=pathlib.Path('privacy.html').read_text(encoding='utf8')
