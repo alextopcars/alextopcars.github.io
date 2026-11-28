@@ -67,15 +67,22 @@ class TelegramCatalogTests(unittest.TestCase):
         self.assertEqual(car["priceRub"],2300000)
         self.assertEqual(car["year"],2020)
 
-    def test_no_order_only_or_missing_price(self):
-        self.assertIsNone(sync.build_car(message(11,ORDER_ONLY),TODAY))
-        self.assertIsNone(sync.build_car(message(12,MONZA.replace("1.500.000₽","по запросу")),TODAY))
+    def test_order_and_price_on_request(self):
+        order=sync.build_car(message(11,ORDER_ONLY),TODAY)
+        self.assertIsNotNone(order)
+        self.assertEqual(order["status"],"order")
+        self.assertIsNone(order["priceRub"])
+        self.assertEqual(order["title"],"Geely Galaxy M9")
+        no_price=sync.build_car(message(12,MONZA.replace("1.500.000₽","по запросу")),TODAY)
+        self.assertIsNotNone(no_price)
+        self.assertEqual(no_price["status"],"stock")
+        self.assertIsNone(no_price["priceRub"])
 
     def test_no_general_marketing_or_negative_status(self):
         self.assertIsNone(sync.build_car(message(14,"Как устроен подбор автомобилей в Корее?"),TODAY))
         self.assertIsNone(sync.build_car(message(16,MONZA+"\n#продано"),TODAY))
-        self.assertIsNone(sync.build_car(message(17,MONZA+" Автомобиль под заказ!"),TODAY))
-        self.assertIsNone(sync.build_car(message(18,MONZA.replace("Автомобиль в наличии полностью проверен", "Автомобиль в продаже")),TODAY))
+        self.assertEqual(sync.build_car(message(17,MONZA+" Автомобиль под заказ!"),TODAY)["status"],"order")
+        self.assertEqual(sync.build_car(message(18,MONZA.replace("Автомобиль в наличии полностью проверен", "Автомобиль в продаже")),TODAY)["status"],"offer")
 
     def test_age_and_invalid_messages(self):
         self.assertIsNone(sync.build_car(message(20,MONZA,"2026-09-25T10:00:00+00:00"),TODAY))
@@ -93,7 +100,76 @@ class TelegramCatalogTests(unittest.TestCase):
         self.assertEqual(parser.messages[0]["photos"],["https://cdn4.telesco.pe/file/ABC"])
         self.assertEqual(parser.messages[0]["date"],DATE)
         self.assertIsNotNone(sync.build_car(parser.messages[0],TODAY))
-        self.assertIsNone(sync.build_car(parser.messages[1],TODAY))
+        self.assertEqual(sync.build_car(parser.messages[1],TODAY)["status"],"order")
+
+    def test_actual_channel_geely_m7_without_year(self):
+        raw="""Geely Galaxy M7 — абсолютно новый гибрид в наличии в Белгороде !
+Современный кроссовер, который сочетает преимущества электромобиля.
+✅Запас хода на электричестве— 220 км
+✅Стоимость 3.550.000₽
+Документы к постановке на учет готовы!
+✅Рассмотрю обмен на ваш автомобиль."""
+        car=sync.build_car(message(448,raw),TODAY)
+        self.assertIsNotNone(car)
+        self.assertEqual(car["title"],"Geely Galaxy M7")
+        self.assertEqual(car["priceRub"],3550000)
+        self.assertEqual(car["status"],"stock")
+        self.assertIsNone(car["year"])
+
+    def test_actual_channel_gle_coupe_price_in_headline(self):
+        raw="""Mercedes Benz GLE Coupe — 13.000.000 ₽ под ключ! 🔑
+Главное об авто:
+⚡ Год и пробег: 2025 г. /3.000км
+⚡ Двигатель: 3.0л дизель (370 л.с.)
+Никаких скрытых доплат: доставка, таможня, СБКТС и УТИЛЬСБОР включены.
+📲 Запросить фото/видеообзор"""
+        car=sync.build_car(message(439,raw),TODAY)
+        self.assertIsNotNone(car)
+        self.assertEqual(car["status"],"offer")
+        self.assertEqual(car["priceRub"],13000000)
+        self.assertEqual(car["year"],2025)
+        self.assertEqual(car["make"],"Mercedes-Benz")
+
+    def test_actual_channel_sale_from_stock_and_stale_status(self):
+        raw="""На продажу из наличия поступает:
+Volkswagen Tiguan
+•год производства: 2012г
+•пробег: 177.000км
+•двигатель: дизель 2.0(170л.с)
+•коробка: автомат
+Стоимость : 1.450.000₽
+Большой выбор автомобилей в наличии и под заказ."""
+        recent=sync.build_car(message(393,raw),TODAY)
+        self.assertEqual(recent["priceRub"],1450000)
+        self.assertEqual(recent["status"],"stock")
+        old=sync.build_car(message(393,raw,"2026-10-28T15:00:00+00:00"),TODAY)
+        self.assertEqual(old["status"],"offer")
+        self.assertEqual(old["availabilityLabel"],"Наличие уточняется")
+
+    def test_accessory_price_is_not_vehicle_price(self):
+        raw="""🔷Mercedes-benz E-KLASSE 4MATIC
+•2024г
+✅Максимальная комплектация+допы на 500.000₽
+•весь кузов оклеен в матовую защитную пленку
+📩Подробности в личные сообщения"""
+        self.assertIsNone(sync.build_car(message(407,raw),TODAY))
+        self.assertIsNone(sync.extract_price(raw.splitlines()))
+
+    def test_no_editorial_or_delivered_cars(self):
+        self.assertIsNone(sync.build_car(message(200,"Этот Kia Seltos был доставлен из Китая для моего клиента под ключ! Поздравляю с покупкой.",DATE),TODAY))
+        self.assertIsNone(sync.build_car(message(201,"Вчера осмотрели Camry 85 для клиента, сегодня будем бронировать.",DATE),TODAY))
+
+    def test_brand_and_title_without_price_in_real_publication(self):
+        raw="""ОБНОВЛЕННАЯ TOYOTA CAMRY 85
+УЖЕ В БЕЛГОРОДЕ!
+•год производства 2026-2027(модельный ряд)
+✅Стоимость авто по запросу!
+Для дополнительной информации пишите/звоните."""
+        car=sync.build_car(message(408,raw),TODAY)
+        self.assertIsNotNone(car)
+        self.assertEqual(car["title"],"TOYOTA CAMRY 85")
+        self.assertIsNone(car["priceRub"])
+        self.assertIn(car["status"],("offer","stock"))
 
     def test_shared_unrelated_photo_is_removed(self):
         repeated="https://cdn4.telesco.pe/file/shared-preview"
@@ -114,7 +190,7 @@ class TelegramCatalogTests(unittest.TestCase):
         self.assertEqual([x["sourceId"] for x in updated],["alex_topcars/51"])
         prev=sync.build_car(message(60,MONZA,"2026-11-01T10:00:00+00:00"),TODAY)
         self.assertEqual(len(sync.merge_existing([prev],[],TODAY)),1)
-        self.assertEqual(len(sync.merge_existing([prev],[],TODAY+dt.timedelta(days=3))),0)
+        self.assertEqual(len(sync.merge_existing([prev],[],TODAY+dt.timedelta(days=33))),0)
 
 if __name__=="__main__":
     unittest.main(verbosity=2)
