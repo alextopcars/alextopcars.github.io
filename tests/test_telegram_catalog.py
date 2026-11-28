@@ -95,6 +95,18 @@ class TelegramCatalogTests(unittest.TestCase):
         self.assertIsNotNone(sync.build_car(parser.messages[0],TODAY))
         self.assertIsNone(sync.build_car(parser.messages[1],TODAY))
 
+    def test_shared_unrelated_photo_is_removed(self):
+        repeated="https://cdn4.telesco.pe/file/shared-preview"
+        a=message(100,MONZA)
+        a["photos"]=[repeated,"https://cdn4.telesco.pe/file/monza-real"]
+        b=message(101,AUDI)
+        b["photos"]=[repeated,"https://cdn4.telesco.pe/file/audi-real"]
+        rows=sync.merge_existing([],[a,b],TODAY)
+        self.assertEqual(len(rows),2)
+        self.assertTrue(all(repeated not in car["images"] for car in rows))
+        self.assertEqual({img for car in rows for img in car["images"]},
+                         {"https://cdn4.telesco.pe/file/monza-real","https://cdn4.telesco.pe/file/audi-real"})
+
     def test_merge_dedupe_edits_and_age_expiry(self):
         old=sync.build_car(message(50),TODAY)
         latest=[message(50,MONZA+" #продано"),message(51,AUDI),message(51,AUDI)]
