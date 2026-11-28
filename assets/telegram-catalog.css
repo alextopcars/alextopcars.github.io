@@ -1,0 +1,40 @@
+
+/* Listings received from public @alex_topcars posts; manual cars keep their design. */
+#catalog .stock-car-source{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  margin:2px 0 11px;
+  color:#195e41;
+  text-decoration:underline;
+  text-underline-offset:3px;
+  font:750 12px/1.5 Manrope,Arial,sans-serif;
+}
+#catalog .stock-car-source:hover{color:#b38440}
+#catalog .stock-car-price-note{
+  max-width:540px;
+  margin:2px 0 10px;
+  color:#687468;
+  font:500 12px/1.6 Manrope,Arial,sans-serif;
+}
+#catalog .catalog-sync-note{
+  margin:9px 0 0;
+  color:#496953;
+  font:650 12px/1.6 Manrope,Arial,sans-serif;
+}
+#catalog .catalog-footnote a{
+  color:#186d4c;
+  text-decoration:underline;
+  text-underline-offset:3px;
+  font-weight:750;
+}
+#catalog .stock-car-badge{
+  max-width:95%;
+  line-height:1.35;
+  white-space:normal;
+}
+@media(max-width:600px){
+  #catalog .stock-car-source,
+  #catalog .stock-car-price-note,
+  #catalog .catalog-sync-note{font-size:12px}
+}
