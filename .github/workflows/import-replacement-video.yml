@@ -1,0 +1,37 @@
+name: Import replacement homepage video
+on:
+  push:
+    branches:
+      - feature/replace-home-video-20261128
+    paths:
+      - .github/workflows/import-replacement-video.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import-video:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Download video and verify original SHA256
+        env:
+          VIDEO_URL: "https://at.adobe.com/PPnToLXNHapLBNZ7"
+          EXPECTED_SHA256: "cfdacc44ed37f5f27fc8addaad1f902cffdb21416144ac494d8ad69d4b40c866"
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error --retry 2 --max-time 150 --output assets/home-hero-2026.mp4 "$VIDEO_URL"
+          file assets/home-hero-2026.mp4
+          test "$(wc -c < assets/home-hero-2026.mp4)" -gt 3000000
+          printf '%s  %s\n' "$EXPECTED_SHA256" "assets/home-hero-2026.mp4" | sha256sum --check --
+      - name: Save video to website branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/home-hero-2026.mp4
+          git diff --cached --quiet || git commit -m "assets(site): add user-provided replacement homepage video"
+          git push origin HEAD:feature/replace-home-video-20261128
