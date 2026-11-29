@@ -196,10 +196,10 @@
     syncPlayback();
   });
 
-  if (toggle && !stack.querySelector('.approved-video-controls')) {
+  if (toggle && toggle.parentNode && !toggle.parentNode.classList.contains('approved-video-controls')) {
     const controls = document.createElement('div');
     controls.className = 'approved-video-controls';
-    stack.appendChild(controls);
+    toggle.parentNode.insertBefore(controls, toggle);
     controls.appendChild(toggle);
 
     const fullscreenButton = document.createElement('button');
