@@ -1,0 +1,40 @@
+name: Upload sharp Porsche video once
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/upload-sharp-hero-v4.yml
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Download loss-controlled sharp source and verify checksum
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --connect-timeout 20 --max-time 180 \
+            'https://d2ol7oe51mr4n9.cloudfront.net/user_3KwfF8rets4xLY61zvvK7G2MV43/43c05b1f-e472-4c9e-8282-4a204ae2572c.mp4' \
+            -o assets/alex-topcars-hero-desktop-sharp-v4.mp4
+          echo 'e0b9898e9fe15a42da11f10f209112e731a7f431ea4397e4efc61078308362e2  assets/alex-topcars-hero-desktop-sharp-v4.mp4' | sha256sum -c -
+      - name: Commit verified video
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/alex-topcars-hero-desktop-sharp-v4.mp4
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "media(hero): use sharp desktop video without background blur"
+          for attempt in 1 2 3 4; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 2
+          done
+          exit 1
