@@ -885,6 +885,9 @@ function renderStockCar(car){
  card.append(gallery);if(images.length>1)card.append(thumbs);card.append(body);return card;
 }
 /* Keep the order explicit even when Telegram changes its posting order. */
+const catalogPageSize=8;
+const catalogPageState={abroad:1,stock:1};
+window.__topcarsResetCatalogPages=()=>{catalogPageState.abroad=1;catalogPageState.stock=1;};
 function renderGroupedCatalog(items){
  stockGrid.replaceChildren();
  if(!items.length){renderStockEmpty();return;}
@@ -910,8 +913,21 @@ function renderGroupedCatalog(items){
   const count=document.createElement('span');count.className='catalog-group__count';count.textContent=group.items.length+' '+(group.items.length%10===1&&group.items.length%100!==11?'автомобиль':group.items.length%10>=2&&group.items.length%10<=4&&(group.items.length%100<12||group.items.length%100>14)?'автомобиля':'автомобилей');
   heading.append(content,count);
   const cards=document.createElement('div');cards.className='stock-grid catalog-group__grid';
-  group.items.forEach(car=>cards.append(renderStockCar(car)));
+  const pageCount=Math.max(1,Math.ceil(group.items.length/catalogPageSize));
+  const page=Math.min(Math.max(1,catalogPageState[group.id]||1),pageCount);
+  catalogPageState[group.id]=page;
+  const start=(page-1)*catalogPageSize;
+  group.items.slice(start,start+catalogPageSize).forEach(car=>cards.append(renderStockCar(car)));
   section.append(heading,cards);
+  if(pageCount>1){
+   const pagination=document.createElement('nav');pagination.className='catalog-pagination';pagination.setAttribute('aria-label','Страницы раздела '+group.title);
+   const previous=document.createElement('button');previous.type='button';previous.className='catalog-pagination__button';previous.textContent='← Назад';previous.disabled=page<=1;previous.setAttribute('aria-label','Предыдущая страница');
+   const status=document.createElement('span');status.className='catalog-pagination__status';status.textContent='Страница '+page+' из '+pageCount;
+   const next=document.createElement('button');next.type='button';next.className='catalog-pagination__button';next.textContent='Далее →';next.disabled=page>=pageCount;next.setAttribute('aria-label','Следующая страница');
+   previous.addEventListener('click',()=>{catalogPageState[group.id]=Math.max(1,page-1);renderGroupedCatalog(items);document.getElementById(section.id)?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});
+   next.addEventListener('click',()=>{catalogPageState[group.id]=Math.min(pageCount,page+1);renderGroupedCatalog(items);document.getElementById(section.id)?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});
+   pagination.append(previous,status,next);section.append(pagination);
+  }
   stockGrid.append(section);
  });
 }
