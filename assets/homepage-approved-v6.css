@@ -79,7 +79,7 @@ body{background:var(--at6-cream)!important;color:var(--at6-ink);font-family:Manr
   position:absolute!important;inset:0!important;z-index:0!important;
   display:block;width:100%!important;height:100%!important;max-height:none!important;
   overflow:hidden;pointer-events:none;
-  background:#0a281c url('approved-car-scene.jpg') 68% center/cover no-repeat!important;
+  background:#0a281c!important;
 }
 .opening-cinema>.cinema-video-stack .cinema-scene-video{
   position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
@@ -96,7 +96,7 @@ body{background:var(--at6-cream)!important;color:var(--at6-ink);font-family:Manr
   position:relative!important;z-index:2!important;
   margin-top:0!important;min-height:0!important;height:auto!important;
   padding:clamp(104px,9vw,128px) 0 clamp(36px,3vw,46px)!important;
-  background:linear-gradient(90deg,rgba(4,24,16,.76) 0%,rgba(4,24,16,.66) 40%,rgba(4,24,16,.10) 67%,rgba(4,24,16,0) 100%),url('approved-car-scene.jpg') right center/58% 100% no-repeat!important;color:#fffdf6!important;
+  background:linear-gradient(90deg,rgba(4,24,16,.58) 0%,rgba(4,24,16,.40) 46%,rgba(4,24,16,.08) 78%,transparent 100%)!important;color:#fffdf6!important;
 }
 .opening-cinema>.approved-hero .container{
   display:block!important;width:min(1360px,calc(100% - 76px))!important;
@@ -155,25 +155,32 @@ body{background:var(--at6-cream)!important;color:var(--at6-ink);font-family:Manr
   font:650 10px/1.2 Manrope,Arial,sans-serif;cursor:pointer;
 }
 
-/* Benefits strip between the video hero and country selection. */
+/* Benefits strip: translucent glass panel over the real video sequence. */
 .approved-benefits-strip{
-  position:relative;z-index:3;padding:16px 0 17px;
-  background:linear-gradient(180deg,#fbf8f0 0%,#f1eee5 100%);
-  border-top:1px solid rgba(240,216,174,.6);border-bottom:1px solid #e6dece;
+  position:relative;z-index:3;padding:14px 0 19px;
+  background:transparent!important;border:0!important;
 }
-.approved-benefits-strip .container{width:min(1360px,calc(100% - 70px))}
+.approved-benefits-strip .container{
+  width:min(1360px,calc(100% - 70px));
+  padding:12px 18px;border:1px solid rgba(226,194,139,.32);border-radius:18px;
+  background:rgba(6,29,20,.50);
+  box-shadow:0 12px 36px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.09);
+  -webkit-backdrop-filter:blur(16px) saturate(130%);
+  backdrop-filter:blur(16px) saturate(130%);
+}
 .approved-benefits-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center}
 .approved-benefit{
   min-height:53px;padding:4px clamp(12px,2vw,28px);
-  display:flex;align-items:center;gap:13px;border-right:1px solid #ddd5c5;
-  color:#21372a;font:750 12px/1.4 Manrope,Arial,sans-serif;
+  display:flex;align-items:center;gap:13px;border-right:1px solid rgba(238,216,178,.24);
+  color:#fff8e9;font:750 12px/1.4 Manrope,Arial,sans-serif;
+  text-shadow:0 1px 8px rgba(0,0,0,.20);
 }
 .approved-benefit:first-child{padding-left:0}
 .approved-benefit:last-child{border-right:0}
 .approved-benefit__icon{
   display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;
-  color:#a87c3d;background:linear-gradient(145deg,#fff8e8,#ead8b4);
-  border:1px solid #d5b77e;border-radius:13px;
+  color:#e7c486;background:rgba(221,184,121,.15);
+  border:1px solid rgba(223,190,133,.48);border-radius:13px;
 }
 .approved-benefit__icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 
@@ -213,8 +220,8 @@ body{background:var(--at6-cream)!important;color:var(--at6-ink);font-family:Manr
 .import-country-card p{margin:0;color:#d4dfd5;font:500 10px/1.45 Manrope,Arial,sans-serif}
 .import-country-card a{color:#e6c184;font:750 10px/1.3 Manrope,Arial,sans-serif;white-space:nowrap}
 .opening-cinema>.cinema-fade{
-  position:relative;z-index:3;display:block;height:74px!important;margin:0!important;
-  background:linear-gradient(180deg,#e9eee7 0%,#f4f1e8 52%,#f8f6f0 100%)!important;
+  position:relative;z-index:3;display:block;height:clamp(140px,16vw,210px)!important;margin:0!important;
+  background:linear-gradient(180deg,rgba(7,36,25,.80) 0%,rgba(13,49,34,.48) 22%,rgba(248,246,240,.10) 58%,rgba(248,246,240,.72) 84%,#f8f6f0 100%)!important;
   pointer-events:none;
 }
 
@@ -463,10 +470,10 @@ body{background:var(--at6-cream)!important;color:var(--at6-ink);font-family:Manr
   .opening-cinema>.approved-hero .approved-video-controls{right:12px!important;bottom:9px!important}
   .opening-cinema>.approved-hero .approved-video-controls button{min-height:30px;padding:6px 9px;font-size:9px}
   .opening-cinema::before{background:linear-gradient(180deg,rgba(4,24,16,.14),transparent 65%)}
-  .opening-cinema>.approved-hero{background:linear-gradient(180deg,rgba(4,24,16,.92) 0%,rgba(4,24,16,.82) 46%,rgba(4,24,16,.12) 100%),url('approved-car-scene.jpg') center bottom/100% 57% no-repeat!important}
+  .opening-cinema>.approved-hero{background:linear-gradient(180deg,rgba(4,24,16,.70) 0%,rgba(4,24,16,.46) 48%,rgba(4,24,16,.10) 100%)!important}
   .opening-cinema>.cinema-video-stack .cinema-scene-video{object-position:64% center!important}
-  .approved-benefits-strip{padding:12px 0}
-  .approved-benefits-strip .container{width:calc(100% - 24px)}
+  .approved-benefits-strip{padding:10px 0 15px}
+  .approved-benefits-strip .container{width:calc(100% - 24px);padding:9px 10px;border-radius:15px}
   .approved-benefit{min-height:45px;padding:5px 8px;gap:8px;font-size:9px}
   .approved-benefit__icon{width:31px;height:31px;flex-basis:31px;border-radius:10px}
   .approved-benefit__icon svg{width:18px;height:18px}
@@ -482,7 +489,7 @@ body{background:var(--at6-cream)!important;color:var(--at6-ink);font-family:Manr
   .import-country-card p{font-size:9px}
   .import-country-card a{font-size:9px}
   .opening-cinema>.import-ad.order-destinations{padding:25px 0 27px!important}
-  .opening-cinema>.cinema-fade{height:48px!important}
+  .opening-cinema>.cinema-fade{height:clamp(115px,30vw,145px)!important}
   #catalog.section.catalog{padding:32px 0 40px!important}
   #catalog>.container{width:calc(100% - 24px)!important}
   .catalog-layout{grid-template-columns:1fr;gap:17px}
