@@ -1,9 +1,4 @@
-/* New Porsche footage, 29 Nov 2026.
-   Portrait source preserves original H.264 frames (no re-encode).
-   Desktop 1920x1080 adaptation retains the sharp portrait area at 1:1-scale,
-   feathering it into soft moving peripheral imagery instead of zooming the
-   720px-wide original to desktop screen width. No added darkness.
-   One sticky video continues through the same five cinematic sections. */
+/* Existing Porsche footage and baseline styles. The four-scene, scroll-driven video stack is managed by cinema-scroll.css and cinema-scroll.js. */
 .opening-cinema{
   background:#10251c;
 }
