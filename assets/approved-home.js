@@ -85,6 +85,7 @@
     const selected=filterCars();
     if (resultsCount) resultsCount.textContent=String(cars.length);
     if (listingCount) listingCount.textContent=selected.length ? 'Найдено: '+selected.length+' '+carsWord(selected.length) : 'Нет предложений по выбранным параметрам';
+    window.__topcarsResetCatalogPages?.();
     const grouped=window.__topcarsRenderGroupedCatalog;
     const renderer=window.__topcarsRenderStockCar;
     if (selected.length && typeof grouped === 'function') grouped(selected);
@@ -109,16 +110,5 @@
   if (window.__topcarsCatalog) init(window.__topcarsCatalog);
   else if (resultsCount) resultsCount.textContent='…';
 
-  const dialog=document.getElementById('approvedCalculator');
-  if (dialog) {
-    const inputs=[...dialog.querySelectorAll('[data-calc-value]')];
-    const total=dialog.querySelector('[data-calc-total]');
-    const formatter=new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',maximumFractionDigits:0});
-    const calc=()=>{const val=inputs.reduce((sum,input)=>sum+(Math.max(0,Number(input.value)||0)),0);if(total)total.textContent=formatter.format(val)};
-    inputs.forEach(input=>input.addEventListener('input',calc));
-    calc();
-    document.querySelectorAll('[data-open-calculator]').forEach(btn=>btn.addEventListener('click',()=>dialog.showModal()));
-    dialog.querySelector('[data-close-calculator]')?.addEventListener('click',()=>dialog.close());
-    dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
-  }
+
 })();
