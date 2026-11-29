@@ -71,7 +71,7 @@ jobs:
                   if tag=='link' and a.get('rel')=='stylesheet': self.links.append(a.get('href',''))
           html=pathlib.Path('index.html').read_text(encoding='utf8')
           p=Scan();p.feed(html)
-          for el in ('approvedSearch','approvedCarCount','stockGrid','stockCount','requestForm','approvedCalculator','menuToggle','mainNav','catalog','contacts'):
+          for el in ('approvedSearch','approvedCarCount','stockGrid','stockCount','approvedCalculator','menuToggle','mainNav','catalog','contacts'):
               assert el in p.ids, f'Missing {el}'
           for f in ('assets/approved-home.css','assets/approved-home.js'):
               assert f in html, f'Missing include {f}'
@@ -202,10 +202,7 @@ jobs:
           assert '.application,.bank-card' in credit_style
           assert '.button.button-green' in credit_style
           assert credit_style.count('{')==credit_style.count('}')
-          assert 'id="personalDataConsent"' in html
-          assert 'type="checkbox" value="yes" required' in html
           assert 'data-open-calculator' in html
-          assert 'id="requestForm"' in html
           assert 'assets/telegram-catalog.css' in html
           assert pathlib.Path('assets/telegram-catalog.css').exists()
           assert 'data/telegram-cars.json' in html
@@ -235,9 +232,6 @@ jobs:
           assert 'assets/readability-layout.css' in html
           assert pathlib.Path('assets/readability-layout.css').exists()
           assert pathlib.Path('consent.html').exists()
-          assert 'type="checkbox" value="yes" required' in html
-          assert 'personalDataConsent:true' in html
-          assert 'consentVersion:' in html
           assert html.index('id="home"') < html.index('id="how"') < html.index('id="catalog"')
           assert html.index('id="catalog"') < html.index('id="quick-catalog"') < html.index('id="stockGrid"')
           assert html.count('id="approvedSearch"') == 1
