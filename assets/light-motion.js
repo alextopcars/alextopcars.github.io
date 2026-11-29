@@ -26,7 +26,7 @@
 
   const hero = document.getElementById('heroBackgroundVideo');
   const videoToggle = document.getElementById('heroVideoToggle');
-  if (hero) {
+  if (hero && !hero.hasAttribute('data-scroll-managed')) {
     hero.muted = true;
     let userPaused = reducedMotion;
     const setToggle = () => {
