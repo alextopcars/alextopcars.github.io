@@ -51,7 +51,7 @@ body{font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
 .approved-feature p{font-size:13px;line-height:1.55}
 .approved-bottom__item b{font-size:15px}
 .approved-bottom__item small{font-size:12px}
-/* Remove the old mountain Porsche background from the lower CTA as well. */
+/* Keep the lower CTA image-free; the section uses a clean green gradient. */
 .cta-band:before{background:linear-gradient(100deg,#15271b,#214332)!important;opacity:1}
 /* Keep dark sections dark, but restore strong contrast on all text. */
 .services{background:#0e1e17;color:#fff}
