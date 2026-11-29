@@ -1,0 +1,57 @@
+/* ALEX.TOPCARS — four-scene, scroll-driven cinema. No blur, no layout changes. */
+.opening-cinema>.cinema-video-stack{
+  position:sticky!important;
+  top:0!important;
+  z-index:0!important;
+  display:block;
+  width:100%!important;
+  height:100svh!important;
+  max-height:100svh!important;
+  overflow:hidden;
+  isolation:isolate;
+  background:#0d2119;
+  pointer-events:none;
+}
+.cinema-video-stack .cinema-scene-video{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  height:100%!important;
+  max-height:none!important;
+  object-fit:cover!important;
+  object-position:center center!important;
+  opacity:0;
+  filter:none!important;
+  transform:none!important;
+  backdrop-filter:none!important;
+  pointer-events:none!important;
+  background:#0d2119;
+  will-change:opacity;
+  backface-visibility:hidden;
+  transition:opacity .18s linear;
+}
+.cinema-video-stack .cinema-scene-video.is-active{opacity:1}
+.cinema-video-stack:fullscreen,
+.cinema-video-stack:-webkit-full-screen{
+  position:fixed!important;
+  inset:0!important;
+  z-index:2147483647!important;
+  width:100vw!important;
+  height:100vh!important;
+  max-height:100vh!important;
+  background:#000!important;
+}
+.cinema-video-stack:fullscreen .cinema-scene-video,
+.cinema-video-stack:-webkit-full-screen .cinema-scene-video{
+  object-fit:cover!important;
+  width:100vw!important;
+  height:100vh!important;
+}
+@media(max-width:760px){
+  .cinema-video-stack .cinema-scene-video{object-position:center center!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .cinema-video-stack .cinema-scene-video{transition:none!important}
+}
