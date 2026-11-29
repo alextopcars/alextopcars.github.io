@@ -465,7 +465,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 <link rel="stylesheet" href="assets/cinematic-glass-v2.css?v=20261129-glass-v3" />
 <link rel="stylesheet" href="assets/premium-home-v4.css?v=20261129-v4b" />
 <link rel="stylesheet" href="assets/home-premium-v5.css?v=20261129-v5b" />
-<link rel="stylesheet" href="assets/cinema-scroll.css?v=20261129-v3" />
+<link rel="stylesheet" href="assets/cinema-scroll.css?v=20261129-single-v1" />
 <link rel="stylesheet" href="assets/homepage-approved-v6.css?v=20261129-v5" />
 <meta property="og:image" content="https://alextopcars.github.io/assets/alex-topcars-approved-logo.png">
 <!-- Yandex.Metrika counter -->
@@ -556,22 +556,10 @@ button,a{-webkit-tap-highlight-color:transparent}
 <main>
 <div class="opening-cinema">
   <div class="cinema-video-stack" id="cinemaVideoStack" aria-hidden="true">
-    <video class="cinema-scene-video is-active" id="heroBackgroundVideo" data-scroll-managed="true" data-cinema-scene="0"
-      data-src-desktop="assets/alex-topcars-hero-desktop-bright-v2.mp4" data-src-mobile="assets/alex-topcars-hero-portrait-20261129.mp4"
-      data-start-desktop="0.35" data-end-desktop="3.2" data-start-mobile="0.1" data-end-mobile="2.8"
-      muted playsinline preload="none"></video>
-    <video class="cinema-scene-video" data-cinema-scene="1"
-      data-src-desktop="assets/alex-topcars-hero-desktop-fullhd-hq-v5.mp4" data-src-mobile="assets/alex-topcars-hero-portrait-20261129.mp4"
-      data-start-desktop="0.7" data-end-desktop="6.0" data-start-mobile="2.8" data-end-mobile="5.3"
-      muted playsinline preload="none"></video>
-    <video class="cinema-scene-video" data-cinema-scene="2"
-      data-src-desktop="assets/alex-topcars-hero-desktop-left-20261129.mp4" data-src-mobile="assets/alex-topcars-hero-portrait-20261129.mp4"
-      data-start-desktop="1.8" data-end-desktop="8.8" data-start-mobile="5.3" data-end-mobile="8.3"
-      muted playsinline preload="none"></video>
-    <video class="cinema-scene-video" data-cinema-scene="3"
-      data-src-desktop="assets/alex-topcars-hero-desktop-bright-v2.mp4" data-src-mobile="assets/alex-topcars-hero-portrait-20261129.mp4"
-      data-start-desktop="6.1" data-end-desktop="11.1" data-start-mobile="8.3" data-end-mobile="11.2"
-      muted playsinline preload="none"></video>
+    <video class="cinema-scene-video is-active" id="heroBackgroundVideo"
+      data-desktop-src="https://d2ol7oe51mr4n9.cloudfront.net/user_3KwfF8rets4xLY61zvvK7G2MV43/52280182-783b-4d8e-8907-10cfb9ab785e.mp4"
+      data-mobile-src="https://d2ol7oe51mr4n9.cloudfront.net/user_3KwfF8rets4xLY61zvvK7G2MV43/8eea3b03-efa8-4c60-aba2-11289800f6b9.mp4"
+      autoplay loop muted playsinline preload="auto"></video>
   </div>
 <section class="approved-hero" id="home">
   <div class="container">
@@ -585,7 +573,10 @@ button,a{-webkit-tap-highlight-color:transparent}
       </div>
     </div>
   </div>
-  <button class="approved-video-toggle" type="button" id="heroVideoToggle" aria-controls="cinemaVideoStack" aria-pressed="false">Пауза ⏸</button>
+  <div class="approved-video-controls">
+    <button class="approved-video-toggle" type="button" id="heroVideoToggle" aria-controls="heroBackgroundVideo" aria-pressed="false">Пауза ⏸</button>
+    <button class="approved-video-fullscreen" type="button" id="heroVideoFullscreen" aria-controls="heroBackgroundVideo">На весь экран ⛶</button>
+  </div>
 </section>
 <section class="approved-benefits-strip" aria-label="Преимущества ALEX.TOPCARS">
  <div class="container">
@@ -1006,7 +997,7 @@ Promise.allSettled([
 
 </script>
 <script src="assets/light-motion.js?v=20261129-fullscreen-v2" defer></script>
-<script src="assets/cinema-scroll.js?v=20261129-v3" defer></script>
+<script src="assets/single-hero-video.js?v=20261129-v1" defer></script>
 <script src="assets/catalog-groups.js?v=20261129-v4" defer></script>
 <script src="assets/approved-home.js?v=20261129-v5" defer></script>
 <script src="assets/auto-import-calculator.js?v=20261129-v4" defer></script>
