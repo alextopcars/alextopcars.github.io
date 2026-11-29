@@ -582,7 +582,7 @@ button,a{-webkit-tap-highlight-color:transparent}
  <div class="container">
   <div class="section-head">
    <div><div class="kicker">Каталог alex.topcars</div><h2>Автомобили<br>под заказ и в наличии</h2></div>
-   <p>Сначала автомобили под заказ и за рубежом, затем автомобили в наличии. Предложения с неподтверждённым наличием выделены отдельно. Данные и фотографии — из каталога и Telegram.</p>
+   <p>Автомобили под заказ и опубликованные предложения в наличии. Для отдельных машин актуальность наличия нужно уточнить перед покупкой. Данные и фотографии — из каталога и Telegram.</p>
   </div>
   <div class="approved-catalog approved-catalog--merged" id="quick-catalog">
   <div class="container">
@@ -596,7 +596,7 @@ button,a{-webkit-tap-highlight-color:transparent}
         <div class="approved-filter"><label for="filterModel">Модель</label><select id="filterModel" aria-label="Модель"><option value="">Любая</option></select></div>
         <div class="approved-filter"><label for="filterYear">Год</label><select id="filterYear" aria-label="Год"><option value="">Любой</option></select></div>
         <div class="approved-filter"><label for="filterPrice">Цена</label><select id="filterPrice" aria-label="Бюджет"><option value="">Любая</option><option value="under2">До 2 млн ₽</option><option value="under3">До 3 млн ₽</option><option value="under5">До 5 млн ₽</option><option value="over5">От 5 млн ₽</option></select></div>
-        <div class="approved-filter"><label for="filterStatus">Тип предложения</label><select id="filterStatus" aria-label="Статус автомобиля"><option value="">Все</option><option value="stock">В наличии</option><option value="order">Под заказ</option><option value="offer">Уточнить</option></select></div>
+        <div class="approved-filter"><label for="filterStatus">Тип предложения</label><select id="filterStatus" aria-label="Статус автомобиля"><option value="">Все</option><option value="stock">В наличии</option><option value="order">Под заказ</option></select></div>
         <button class="approved-find" type="submit"><span aria-hidden="true">⌕</span> Найти</button>
       </form>
     </div>
@@ -607,7 +607,7 @@ button,a{-webkit-tap-highlight-color:transparent}
   <div class="catalog-groups" id="stockGrid" aria-live="polite">
    <div class="stock-empty"><div class="stock-empty-mark">AT</div><div class="kicker">Актуальное наличие</div><h3>Уточните доступные автомобили лично</h3><p>Я не публикую демонстрационные объявления как реальные продажи. Напишите мне — отправлю актуальные варианты, фотографии и цены.</p><div class="stock-empty-actions"><a class="btn btn-gold" href="https://t.me/+79192826666?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D1%80%D0%B8%D1%88%D0%BB%D0%B8%D1%82%D0%B5%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0%2C%20%D0%B0%D0%BA%D1%82%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%81%D0%BF%D0%B8%D1%81%D0%BE%D0%BA%20%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%BE%D0%B1%D0%B8%D0%BB%D0%B5%D0%B9%20%D0%B2%20%D0%BD%D0%B0%D0%BB%D0%B8%D1%87%D0%B8%D0%B8%20%D1%81%20%D1%86%D0%B5%D0%BD%D0%B0%D0%BC%D0%B8." target="_blank" rel="noopener">Запросить список в личных сообщениях <span class="btn-arrow">↗</span></a><a class="btn btn-outline-dark" href="https://t.me/alex_topcars" target="_blank" rel="noopener">Подробнее в Telegram</a></div></div>
   </div>
-  <p class="catalog-footnote">Объявления автоматически импортируются из <a href="https://t.me/alex_topcars" target="_blank" rel="noopener noreferrer">@alex_topcars</a>. Статус на карточке отражает текст публикации, а не проверку склада в реальном времени. Старые объявления показываются как «Наличие уточняется». Цены, доступность и условия покупки подтверждаются лично.</p>
+  <p class="catalog-footnote">Объявления автоматически импортируются из <a href="https://t.me/alex_topcars" target="_blank" rel="noopener noreferrer">@alex_topcars</a>. Статус на карточке отражает текст публикации, а не проверку склада в реальном времени. Для части объявлений доступность нужно подтвердить до сделки. Цены, доступность и условия покупки подтверждаются лично.</p>
   <p class="catalog-sync-note" id="catalogSyncNote" role="status">Предложения Telegram обновляются автоматически; цену и наличие необходимо подтвердить перед покупкой.</p>
  </div>
 </section>
@@ -766,7 +766,7 @@ function renderStockCar(car){
  const images=(Array.isArray(car.images)?car.images:[]).filter(Boolean);
  let imageIndex=0;
  const img=document.createElement('img');img.className='stock-car-main-image';img.alt=car.imageAlt||car.title||'Автомобиль в наличии';img.loading='lazy';img.decoding='async';
- const badge=document.createElement('span');badge.className='stock-car-badge';badge.textContent=car.availabilityLabel||'В наличии';
+ const badge=document.createElement('span');badge.className='stock-car-badge';badge.textContent=car.status==='offer'?'Проверить наличие':(car.availabilityLabel||'Предложение');
  const counter=document.createElement('span');counter.className='stock-car-counter';
  const thumbs=document.createElement('div');thumbs.className='stock-car-thumbs';
  function setImage(index){if(!images.length)return;imageIndex=(index+images.length)%images.length;img.src=images[imageIndex];counter.textContent=(imageIndex+1)+' / '+images.length;thumbs.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',String(i===imageIndex)));}
@@ -825,10 +825,8 @@ function renderGroupedCatalog(items){
  const groups=grouping?grouping.group(items):[
   {id:'abroad',label:'01 / АВТОМОБИЛИ ЗА РУБЕЖОМ',title:'Под заказ и за рубежом',detail:'Автомобили под заказ и предложения за рубежом. Доступность уточняется.',
    items:items.filter(c=>c.status==='order'||(c.status==='stock'&&/за\s+рубежом/i.test(c.availabilityLabel||'')))},
-  {id:'stock',label:'02 / ДОСТУПНЫЕ ПРЕДЛОЖЕНИЯ',title:'Автомобили в наличии',detail:'Наличие подтверждается перед сделкой.',
-   items:items.filter(c=>c.status==='stock'&&!/за\s+рубежом/i.test(c.availabilityLabel||''))},
-  {id:'verify',label:'03 / ДОПОЛНИТЕЛЬНЫЙ ПОДБОР',title:'Наличие уточняется',detail:'Окончательные условия нужно уточнить.',
-   items:items.filter(c=>c.status!=='stock'&&c.status!=='order')}
+  {id:'stock',label:'02 / ПРЕДЛОЖЕНИЯ В КАТАЛОГЕ',title:'Автомобили в наличии',detail:'Для отдельных объявлений необходимо подтвердить наличие перед покупкой.',
+   items:items.filter(c=>(c.status==='stock'&&!/за\\s+рубежом/i.test(c.availabilityLabel||''))||c.status==='offer')}
  ];
  groups.forEach((group)=>{
   if(!group.items.length)return;
@@ -890,7 +888,7 @@ Promise.allSettled([
 
 </script>
 <script src="assets/light-motion.js?v=20261129-fullscreen-v2" defer></script>
-<script src="assets/catalog-groups.js?v=20261129-v1" defer></script>
-<script src="assets/approved-home.js?v=20261128-tg-expanded19" defer></script>
+<script src="assets/catalog-groups.js?v=20261129-v4" defer></script>
+<script src="assets/approved-home.js?v=20261129-v4" defer></script>
 </body>
 </html>
