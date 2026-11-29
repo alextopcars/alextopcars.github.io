@@ -19,8 +19,7 @@
   const num = (name) => Number(String($(name)?.value || '').replace(',', '.'));
   const text = (name) => String($(name)?.value || '').trim();
   const validNumber = (name) => Number.isFinite(num(name)) && num(name) > 0;
-  const targetCurrency = () => text('destination') === 'kg' ? 'KGS' : 'RUB';
-  const localCurrencyName = () => targetCurrency() === 'KGS' ? 'сомах' : 'рублях';
+  const targetCurrency = () => 'RUB';
   const botUrl = 'https://t.me/AlexTopCarsLeadBot?start=lead';
   const personalUrl = 'https://t.me/+79192826666?text=';
 
@@ -85,10 +84,6 @@
     return 73860;
   }
 
-  function customsFeeKg(valueKgs) {
-    return Math.min(250000, Math.max(500, valueKgs * .004));
-  }
-
   const powerBands = [
     117.68, 139.75, 161.81, 183.88, 205.94, 228, 250.07,
     272.13, 294.20, 316.26, 338.33, 367.75, Infinity
@@ -150,7 +145,7 @@
       'Автомобиль: ' + data.make + (data.model ? ' ' + data.model : ''),
       'Год выпуска: ' + data.year,
       'Страна покупки: ' + data.origin,
-      'Оформление: ' + (data.destination === 'kg' ? 'Кыргызстан' : 'Россия'),
+      'Оформление: Россия',
       'Цель: ' + (data.purpose === 'personal' ? 'личное использование' : 'коммерческий ввоз'),
       'Двигатель: ' + data.engine + (data.cc ? ', ' + data.cc + ' см³' : '') + ', ' + data.hp + ' л.с.',
       'Цена: ' + data.price + ' ' + data.currency,
@@ -166,7 +161,7 @@
     const make = text('make');
     const model = text('model');
     const year = num('year');
-    const destination = text('destination');
+    const destination = 'ru';
     const purpose = text('purpose');
     const engine = text('engine');
     const cc = num('cc');
@@ -184,7 +179,6 @@
     const required = [
       [make, 'Укажите марку автомобиля.'],
       [Number.isInteger(year) && year >= 1980 && year <= 2026, 'Укажите год выпуска от 1980 до 2026.'],
-      [destination === 'ru' || destination === 'kg', 'Выберите страну оформления.'],
       [purpose === 'personal' || purpose === 'commercial', 'Выберите цель ввоза.'],
       [engine === 'petrol' || engine === 'diesel' || engine === 'hybrid' || engine === 'electric', 'Выберите тип двигателя.'],
       [validNumber('hp'), 'Укажите мощность двигателя в л.с.'],
@@ -215,7 +209,7 @@
     const customsValue = priceLocal + freight;
     const valueEur = eurRate > 0 ? customsValue / eurRate : 0;
     const yearsText = age <= 3 ? 'до 3 лет' : age <= 5 ? 'более 3, но не более 5 лет' : 'более 5 лет';
-    const data = {make,model,year,destination,purpose,engine,cc,hp,price,currency,priceRate,eurRate,freight,target,origin};
+    const data = {make,model,year,purpose,engine,cc,hp,price,currency,priceRate,eurRate,freight,target,origin};
     resultLines.replaceChildren();
     let total = null;
     let complete = true;
@@ -232,7 +226,7 @@
     if (engine === 'hybrid' || engine === 'electric') {
       complete = false;
       status = 'Точный расчёт для гибрида или электромобиля требует проверки документов';
-      warnings.unshift('Для электромобиля нужна максимальная 30-минутная мощность; для гибрида — корректная сумма мощностей по ПТС/ЭПТС и классификация ТН ВЭД. Этот калькулятор не применяет к ним упрощённые коэффициенты ДВС. Для электромобилей в Кыргызстане в 2026 году действует отдельная квота по кодам 8703 80 000 3 и 8703 80 000 5; её остаток и применимость льготы проверяйте на сайте ГТС КР.');
+      warnings.unshift('Для электромобиля нужна максимальная 30-минутная мощность; для гибрида — корректная сумма мощностей по ПТС/ЭПТС и классификация ТН ВЭД. Калькулятор не применяет к ним упрощённые коэффициенты ДВС: требуется индивидуальная проверка документов и действующих правил.');
     } else if (purpose === 'personal') {
       const singleEur = unifiedPersonalRate(age, valueEur, cc);
       if (singleEur === null) {
@@ -258,25 +252,8 @@
             warnings.unshift('Для этого объёма/мощности в калькуляторе нет подтверждённого коэффициента утильсбора. Не подставляю условное значение.');
             total = customsValue + singleLocal + fee;
           }
-        } else {
-          const fee = customsFeeKg(customsValue);
-          addLine('Таможенный сбор КР (0,4%, минимум 500, максимум 250 000 сом)', fee, target);
-          total = customsValue + singleLocal + fee;
-          warnings.unshift('Для личного ввоза применена единая ставка ЕАЭС; отдельный НДС повторно не добавляется. Проверьте применимость режима личного пользования в ГТС КР.');
         }
       }
-    } else if (destination === 'kg') {
-      const dutyRate = age <= 3 ? .15 : .20;
-      const duty = customsValue * dutyRate;
-      const vat = (customsValue + duty) * .12;
-      const fee = customsFeeKg(customsValue);
-      addLine('Ориентир ввозной пошлины (' + (dutyRate * 100) + '%)', duty, target);
-      addLine('НДС КР (12% от стоимости и пошлины)', vat, target);
-      addLine('Таможенный сбор КР (0,4%, минимум 500, максимум 250 000 сом)', fee, target);
-      total = customsValue + duty + vat + fee;
-      complete = false;
-      status = 'Частичный предварительный расчёт — коммерческий ввоз в Кыргызстан';
-      warnings.unshift('Для коммерческого ввоза в КР использован базовый ориентир ГТС: 15% для нового и 20% для бывшего в эксплуатации легкового автомобиля. Фактическая ставка определяется кодом ТН ВЭД, типом двигателя, объёмом и датой выпуска; возможные акцизы/специальные меры требуют отдельной проверки.');
     } else {
       const fee = customsFeeRu(customsValue);
       addLine('Таможенный сбор за операции (ставки 2026)', fee, target);
@@ -314,7 +291,7 @@
 
   const personalRow = dialog.querySelector('[data-personal-eligibility-row]');
   function updateVisibility() {
-    if (personalRow) personalRow.hidden = !(text('destination') === 'ru' && text('purpose') === 'personal');
+    if (personalRow) personalRow.hidden = text('purpose') !== 'personal';
     setRateDefaults();
   }
 
@@ -344,12 +321,6 @@
   form.addEventListener('change', () => {
     updateVisibility();
     calculate(false);
-  });
-  $('destination')?.addEventListener('change', () => {
-    $('currency').value = text('destination') === 'kg' ? 'USD' : 'USD';
-    $('priceRate').value = '';
-    $('priceRate').dataset.auto = 'false';
-    setRateDefaults();
   });
   $('currency')?.addEventListener('change', setRateDefaults);
   updateVisibility();
