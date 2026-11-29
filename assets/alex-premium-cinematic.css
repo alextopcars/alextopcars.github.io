@@ -581,3 +581,15 @@ body[data-design-preview="true"]::after{
   html{scroll-behavior:auto!important}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+/* Preview-only logo: original ALEX.TOPCARS wordmark without the embedded descriptor. */
+.approved-header .brand .logo-crop,
+.footer .footer-brand-new .logo-crop{
+  aspect-ratio:1316/168!important;
+}
+.approved-header .brand .brand-approved,
+.footer .footer-brand-new .brand-approved{
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+}
