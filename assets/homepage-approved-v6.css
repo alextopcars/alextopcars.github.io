@@ -296,9 +296,7 @@ body{background:var(--at6-cream)!important;color:var(--at6-ink);font-family:Manr
 .catalog-calculator-card{
   position:sticky;top:100px;min-width:0;overflow:hidden;
   padding:27px 24px;border:1px solid rgba(197,171,126,.46);border-radius:22px;
-  background:
-    linear-gradient(118deg,rgba(242,240,224,.97) 0%,rgba(231,237,224,.94) 56%,rgba(220,230,218,.73) 100%),
-    url('approved-car-scene.jpg') right bottom/auto 74% no-repeat;
+  background:linear-gradient(118deg,rgba(242,240,224,.98) 0%,rgba(231,237,224,.96) 56%,rgba(220,230,218,.90) 100%);
   box-shadow:0 12px 30px rgba(16,49,29,.08);
 }
 .catalog-calculator-card::after{
