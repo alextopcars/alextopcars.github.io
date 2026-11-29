@@ -89,14 +89,14 @@ body{background:var(--at6-cream)!important;color:var(--at6-ink);font-family:Manr
 .opening-cinema::before{
   content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
   background:
-    linear-gradient(90deg,rgba(4,24,16,.96) 0%,rgba(5,29,20,.88) 33%,rgba(6,31,21,.44) 61%,rgba(5,25,17,.12) 100%),
-    linear-gradient(0deg,rgba(4,22,15,.36),transparent 40%);
+    linear-gradient(90deg,rgba(4,24,16,.22) 0%,rgba(5,29,20,.10) 48%,transparent 72%),
+    linear-gradient(0deg,rgba(4,22,15,.20),transparent 42%);
 }
 .opening-cinema>.approved-hero{
   position:relative!important;z-index:2!important;
   margin-top:0!important;min-height:0!important;height:auto!important;
   padding:clamp(104px,9vw,128px) 0 clamp(36px,3vw,46px)!important;
-  background:transparent!important;color:#fffdf6!important;
+  background:linear-gradient(90deg,rgba(4,24,16,.76) 0%,rgba(4,24,16,.66) 40%,rgba(4,24,16,.10) 67%,rgba(4,24,16,0) 100%),url('approved-car-scene.jpg') right center/58% 100% no-repeat!important;color:#fffdf6!important;
 }
 .opening-cinema>.approved-hero .container{
   display:block!important;width:min(1360px,calc(100% - 76px))!important;
@@ -182,9 +182,7 @@ body{background:var(--at6-cream)!important;color:var(--at6-ink);font-family:Manr
 .opening-cinema>.import-ad.order-destinations{
   position:relative!important;z-index:2!important;isolation:isolate;overflow:hidden;
   padding:34px 0 38px!important;margin:0!important;
-  background:
-    linear-gradient(105deg,rgba(5,37,25,.97),rgba(8,48,33,.93) 68%,rgba(7,36,25,.9)),
-    url('approved-car-scene.jpg') right 46%/cover no-repeat!important;
+  background:linear-gradient(105deg,rgba(5,37,25,.80),rgba(8,48,33,.74) 68%,rgba(7,36,25,.78))!important;
   color:#fff9ed!important;
 }
 .opening-cinema>.import-ad.order-destinations::before{content:none!important;display:none!important}
@@ -464,7 +462,8 @@ body{background:var(--at6-cream)!important;color:var(--at6-ink);font-family:Manr
   .opening-cinema>.approved-hero .approved-hero__actions .btn{width:100%;min-height:47px;font-size:12px!important}
   .opening-cinema>.approved-hero .approved-video-controls{right:12px!important;bottom:9px!important}
   .opening-cinema>.approved-hero .approved-video-controls button{min-height:30px;padding:6px 9px;font-size:9px}
-  .opening-cinema::before{background:linear-gradient(90deg,rgba(4,24,16,.93),rgba(5,29,20,.73) 60%,rgba(5,25,17,.34)),linear-gradient(0deg,rgba(4,22,15,.48),transparent 50%)}
+  .opening-cinema::before{background:linear-gradient(180deg,rgba(4,24,16,.14),transparent 65%)}
+  .opening-cinema>.approved-hero{background:linear-gradient(180deg,rgba(4,24,16,.92) 0%,rgba(4,24,16,.82) 46%,rgba(4,24,16,.12) 100%),url('approved-car-scene.jpg') center bottom/100% 57% no-repeat!important}
   .opening-cinema>.cinema-video-stack .cinema-scene-video{object-position:64% center!important}
   .approved-benefits-strip{padding:12px 0}
   .approved-benefits-strip .container{width:calc(100% - 24px)}
