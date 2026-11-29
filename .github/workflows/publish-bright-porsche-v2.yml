@@ -1,0 +1,47 @@
+name: Publish bright Porsche video v2
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/publish-bright-porsche-v2.yml
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Fetch and verify bright video
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p assets
+          curl --fail --location --retry 3 --connect-timeout 20 --max-time 180 \
+            'https://d2ol7oe51mr4n9.cloudfront.net/user_3KwfF8rets4xLY61zvvK7G2MV43/5add0d50-5aaa-47b2-b908-a7a38cc1cecd.mp4' \
+            --output assets/alex-topcars-hero-desktop-bright-v2.mp4
+          printf '%s  %s\n' \
+            '303d468b51caa15ea750e2a7d4ac0618433adc43bd9d1a2d6e2940f1b63fe7f5' \
+            'assets/alex-topcars-hero-desktop-bright-v2.mp4' | sha256sum --check
+          test "$(stat -c '%s' assets/alex-topcars-hero-desktop-bright-v2.mp4)" -gt 5000000
+      - name: Commit only the approved video asset
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/alex-topcars-hero-desktop-bright-v2.mp4
+          if git diff --cached --quiet; then
+            echo "Asset already published"
+            exit 0
+          fi
+          git commit -m "media(hero): bright edge-to-edge Porsche film without dark side shading"
+          for attempt in 1 2 3 4; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 2
+          done
+          exit 1
