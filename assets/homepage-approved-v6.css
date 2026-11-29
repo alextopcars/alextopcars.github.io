@@ -95,7 +95,7 @@ body{background:var(--at6-cream)!important;color:var(--at6-ink);font-family:Manr
 .opening-cinema>.approved-hero{
   position:relative!important;z-index:2!important;
   margin-top:0!important;min-height:0!important;height:auto!important;
-  padding:clamp(118px,12vw,154px) 0 clamp(48px,5vw,68px)!important;
+  padding:clamp(104px,9vw,128px) 0 clamp(36px,3vw,46px)!important;
   background:transparent!important;color:#fffdf6!important;
 }
 .opening-cinema>.approved-hero .container{
@@ -103,7 +103,7 @@ body{background:var(--at6-cream)!important;color:var(--at6-ink);font-family:Manr
   min-height:0!important;height:auto!important;
 }
 .opening-cinema>.approved-hero .approved-hero__copy{
-  width:min(700px,62%)!important;max-width:700px!important;
+  width:min(820px,74%)!important;max-width:820px!important;
   padding:0!important;border:0!important;border-radius:0!important;
   background:transparent!important;box-shadow:none!important;
   -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
@@ -115,14 +115,14 @@ body{background:var(--at6-cream)!important;color:var(--at6-ink);font-family:Manr
 }
 .opening-cinema>.approved-hero .approved-location::before{content:"";width:28px;height:1px;background:var(--at6-gold)}
 .opening-cinema>.approved-hero .approved-hero__copy h1{
-  max-width:760px;margin:0 0 22px!important;
-  color:#fffaf0!important;font:500 clamp(43px,5.1vw,72px)/1.08 "Playfair Display",Georgia,serif!important;
+  max-width:900px;margin:0 0 20px!important;
+  color:#fffaf0!important;font:500 clamp(42px,4vw,58px)/1.08 "Playfair Display",Georgia,serif!important;
   letter-spacing:-.045em!important;text-transform:none!important;text-wrap:balance;
   text-shadow:0 3px 20px rgba(0,0,0,.38);
 }
 .opening-cinema>.approved-hero .approved-hero__copy h1 span{
   display:inline!important;color:#e5bd7c!important;
-  font:italic 500 .91em/1.12 "Playfair Display",Georgia,serif!important;
+  font:italic 500 .92em/1.12 "Playfair Display",Georgia,serif!important;
   letter-spacing:-.04em!important;text-transform:none!important;white-space:normal!important;
 }
 .opening-cinema>.approved-hero .approved-hero__copy .approved-hero__sub{
