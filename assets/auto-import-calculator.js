@@ -295,7 +295,7 @@
     }
 
     if (total !== null) {
-      totalLabel.textContent = (complete ? 'Ориентировочная полная стоимость' : 'Известная часть расходов') + ': ' + fmt(total, target);
+      totalLabel.textContent = (complete ? 'Ориентировочная стоимость до выпуска с таможни' : 'Известная часть расходов') + ': ' + fmt(total, target);
       data.total = total;
     } else {
       totalLabel.textContent = 'Полный расчёт недоступен';
