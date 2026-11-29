@@ -205,6 +205,8 @@
         totalLabel.textContent = '—';
         warning.className = 'calc-result__warning calc-result__warning--danger';
         warning.textContent = failed[1];
+      } else {
+        result.hidden = true;
       }
       return null;
     }
