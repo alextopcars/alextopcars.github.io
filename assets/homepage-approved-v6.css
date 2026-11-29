@@ -69,22 +69,10 @@ body{background:var(--at6-cream)!important;color:var(--at6-ink);font-family:Manr
 }
 .approved-header .menu-toggle{display:none;color:#f8e6c6;border-color:#d7b16d;background:rgba(255,255,255,.06)}
 
-/* Cinematic opening: keep the existing four video scenes, but use them as a single
-   full-bleed intro canvas. The scroll controller still fades between scenes. */
+/* Static cinematic opening: a single forest-green canvas behind the hero and intro sections. */
 .opening-cinema{
   position:relative!important;isolation:isolate;overflow:hidden!important;
   background:var(--at6-forest-deep)!important;
-}
-.opening-cinema>.cinema-video-stack{
-  position:absolute!important;inset:0!important;z-index:0!important;
-  display:block;width:100%!important;height:100%!important;max-height:none!important;
-  overflow:hidden;pointer-events:none;
-  background:#0a281c!important;
-}
-.opening-cinema>.cinema-video-stack .cinema-scene-video{
-  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
-  max-width:none!important;max-height:none!important;object-fit:cover!important;
-  object-position:68% center!important;filter:none!important;transform:none!important;
 }
 .opening-cinema::before{
   content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
@@ -116,13 +104,13 @@ body{background:var(--at6-cream)!important;color:var(--at6-ink);font-family:Manr
 .opening-cinema>.approved-hero .approved-location::before{content:"";width:28px;height:1px;background:var(--at6-gold)}
 .opening-cinema>.approved-hero .approved-hero__copy h1{
   max-width:900px;margin:0 0 20px!important;
-  color:#fffaf0!important;font:500 clamp(42px,4vw,58px)/1.08 "Playfair Display",Georgia,serif!important;
+  color:#fffaf0!important;font:500 clamp(42px,4vw,58px)/1.08 "Cormorant Garamond",Georgia,serif!important;
   letter-spacing:-.045em!important;text-transform:none!important;text-wrap:balance;
   text-shadow:0 3px 20px rgba(0,0,0,.38);
 }
 .opening-cinema>.approved-hero .approved-hero__copy h1 span{
   display:inline!important;color:#e5bd7c!important;
-  font:italic 500 .92em/1.12 "Playfair Display",Georgia,serif!important;
+  font:italic 500 .92em/1.12 "Cormorant Garamond",Georgia,serif!important;
   letter-spacing:-.04em!important;text-transform:none!important;white-space:normal!important;
 }
 .opening-cinema>.approved-hero .approved-hero__copy .approved-hero__sub{
@@ -145,17 +133,7 @@ body{background:var(--at6-cream)!important;color:var(--at6-ink);font-family:Manr
   border:1px solid rgba(239,210,157,.78)!important;box-shadow:none!important;
 }
 .opening-cinema>.approved-hero .approved-hero__actions .btn:hover{transform:translateY(-2px)}
-.opening-cinema>.approved-hero .approved-video-controls{
-  position:absolute!important;right:clamp(18px,3vw,42px)!important;bottom:15px!important;
-  z-index:8;display:flex;gap:8px;align-items:center;
-}
-.opening-cinema>.approved-hero .approved-video-controls button{
-  min-height:34px;padding:7px 12px;border:1px solid rgba(244,222,183,.48);
-  border-radius:999px;background:rgba(5,30,20,.48);color:#fff8e9;
-  font:650 10px/1.2 Manrope,Arial,sans-serif;cursor:pointer;
-}
-
-/* Benefits strip: translucent glass panel over the real video sequence. */
+/* Benefits strip: translucent glass panel over the static forest-green intro. */
 .approved-benefits-strip{
   position:relative;z-index:3;padding:14px 0 19px;
   background:transparent!important;border:0!important;
@@ -199,7 +177,7 @@ body{background:var(--at6-cream)!important;color:var(--at6-ink);font-family:Manr
 .import-strip-heading .kicker{color:#dfba7c!important;font:800 10px/1.4 Manrope,Arial,sans-serif;letter-spacing:.2em}
 .import-strip-heading h2{
   margin:8px 0 0;color:#fff8e9!important;
-  font:500 clamp(27px,3vw,39px)/1.12 "Playfair Display",Georgia,serif!important;
+  font:500 clamp(27px,3vw,39px)/1.12 "Cormorant Garamond",Georgia,serif!important;
   letter-spacing:-.035em;
 }
 .import-strip-heading h2 em{color:#e6c184!important;font-style:italic}
@@ -239,7 +217,7 @@ body{background:var(--at6-cream)!important;color:var(--at6-ink);font-family:Manr
 #catalog .section-head{display:block;margin:0 0 18px!important}
 #catalog .section-head h2{
   margin:7px 0 8px;color:#163b2b!important;
-  font:500 clamp(31px,3.45vw,47px)/1.08 "Playfair Display",Georgia,serif!important;
+  font:500 clamp(31px,3.45vw,47px)/1.08 "Cormorant Garamond",Georgia,serif!important;
   letter-spacing:-.04em!important;
 }
 #catalog .section-head p{max-width:720px;margin:0;color:#657267;font:500 12px/1.55 Manrope,Arial,sans-serif}
@@ -306,7 +284,7 @@ body{background:var(--at6-cream)!important;color:var(--at6-ink);font-family:Manr
 }
 .catalog-calculator-card>*{position:relative;z-index:1}
 .catalog-calculator-card .calc-kicker{display:block;color:#a47b43;font:850 9px/1.4 Manrope,Arial,sans-serif;letter-spacing:.18em}
-.catalog-calculator-card h3{max-width:260px;margin:12px 0;color:#173a2a;font:500 clamp(25px,2.4vw,34px)/1.1 "Playfair Display",Georgia,serif}
+.catalog-calculator-card h3{max-width:260px;margin:12px 0;color:#173a2a;font:500 clamp(25px,2.4vw,34px)/1.1 "Cormorant Garamond",Georgia,serif}
 .catalog-calculator-card p{max-width:270px;margin:0 0 17px;color:#586b5c;font:550 11px/1.6 Manrope,Arial,sans-serif}
 .calc-destination-pills{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 16px}
 .calc-destination-pills span{padding:7px 10px;border:1px solid #d7d9c9;border-radius:999px;background:rgba(255,253,248,.8);color:#375641;font:750 10px/1.2 Manrope,Arial,sans-serif}
@@ -338,7 +316,7 @@ body{background:var(--at6-cream)!important;color:var(--at6-ink);font-family:Manr
   box-shadow:0 14px 35px rgba(14,42,26,.14);
 }
 .commission-feature .commission-kicker{grid-column:1;grid-row:1;color:#e2bf83;font:850 9px/1.4 Manrope,Arial,sans-serif;letter-spacing:.18em}
-.commission-feature h2{grid-column:1;grid-row:2;margin:7px 0 8px;color:#fff5e3;font:500 clamp(31px,3.2vw,45px)/1.08 "Playfair Display",Georgia,serif;letter-spacing:-.04em}
+.commission-feature h2{grid-column:1;grid-row:2;margin:7px 0 8px;color:#fff5e3;font:500 clamp(31px,3.2vw,45px)/1.08 "Cormorant Garamond",Georgia,serif;letter-spacing:-.04em}
 .commission-feature .commission-lead{grid-column:1;grid-row:3;margin:0;max-width:440px;color:#e4e9df;font:500 12px/1.6 Manrope,Arial,sans-serif}
 .commission-feature .commission-steps{
   grid-column:2;grid-row:1/5;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
@@ -362,7 +340,7 @@ body{background:var(--at6-cream)!important;color:var(--at6-ink);font-family:Manr
 }
 .site-process .container{width:min(1420px,calc(100% - 64px))}
 .site-process .kicker{color:#a67d43;font:850 9px/1.4 Manrope,Arial,sans-serif;letter-spacing:.18em}
-.site-process h2{margin:7px 0 20px;color:#183a2a;font:500 clamp(27px,3vw,38px)/1.1 "Playfair Display",Georgia,serif}
+.site-process h2{margin:7px 0 20px;color:#183a2a;font:500 clamp(27px,3vw,38px)/1.1 "Cormorant Garamond",Georgia,serif}
 .site-process .steps-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0}
 .site-process .step{
   min-height:0;padding:10px 22px!important;border:0!important;border-right:1px solid #ded7c9!important;
@@ -382,11 +360,11 @@ body{background:var(--at6-cream)!important;color:var(--at6-ink);font-family:Manr
   padding:26px 30px;border:1px solid #e5d9c4;border-radius:20px;
   background:linear-gradient(110deg,#fffdf8,#f0eee4);box-shadow:0 9px 24px rgba(20,48,31,.06);
 }
-.dkp-promo h2{color:#173b2b;font:500 clamp(25px,2.8vw,35px)/1.12 "Playfair Display",Georgia,serif}
+.dkp-promo h2{color:#173b2b;font:500 clamp(25px,2.8vw,35px)/1.12 "Cormorant Garamond",Georgia,serif}
 .dkp-promo p,.dkp-promo-note{color:#687568;font-size:11px;line-height:1.55}
 .cta-band{padding:30px 0!important;background:linear-gradient(180deg,#edf0e8,#f8f6f0)!important}
 .cta-grid{padding:23px 28px;border-radius:19px;background:linear-gradient(115deg,#0d2b20,#174632);color:#fff6e7}
-.cta-grid h2{color:#fff5e2;font:500 clamp(25px,2.8vw,36px)/1.1 "Playfair Display",Georgia,serif}
+.cta-grid h2{color:#fff5e2;font:500 clamp(25px,2.8vw,36px)/1.1 "Cormorant Garamond",Georgia,serif}
 .cta-grid p{color:#dce4d9;font-size:12px}
 .cta-grid .btn-gold{background:linear-gradient(125deg,#f2d6a0,#c99c5c);color:#173323}
 
@@ -395,7 +373,7 @@ body{background:var(--at6-cream)!important;color:var(--at6-ink);font-family:Manr
 .reviews-locations .container{width:min(1420px,calc(100% - 64px))!important}
 .reviews-locations .reviews-heading{margin-bottom:18px}
 .reviews-locations .reviews-heading span{color:#a77d42;font:850 9px/1.4 Manrope,Arial,sans-serif;letter-spacing:.18em}
-.reviews-locations .reviews-heading h2{margin:7px 0 0;color:#173b2b;font:500 clamp(31px,3.5vw,45px)/1.1 "Playfair Display",Georgia,serif}
+.reviews-locations .reviews-heading h2{margin:7px 0 0;color:#173b2b;font:500 clamp(31px,3.5vw,45px)/1.1 "Cormorant Garamond",Georgia,serif}
 .reviews-locations .reviews-grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:16px}
 .reviews-locations .reviews-card,.reviews-locations .map-card{
   padding:22px;border:1px solid #e3dccf;border-radius:18px;background:#fffdf8;
@@ -465,11 +443,8 @@ body{background:var(--at6-cream)!important;color:var(--at6-ink);font-family:Manr
   .opening-cinema>.approved-hero .approved-hero__copy .approved-hero__sub{max-width:355px;font-size:13px!important;line-height:1.58!important;margin:16px 0 21px!important}
   .opening-cinema>.approved-hero .approved-hero__actions{display:grid;grid-template-columns:1fr;max-width:315px;gap:9px}
   .opening-cinema>.approved-hero .approved-hero__actions .btn{width:100%;min-height:47px;font-size:12px!important}
-  .opening-cinema>.approved-hero .approved-video-controls{right:12px!important;bottom:9px!important}
-  .opening-cinema>.approved-hero .approved-video-controls button{min-height:30px;padding:6px 9px;font-size:9px}
   .opening-cinema::before{background:linear-gradient(180deg,rgba(4,24,16,.14),transparent 65%)}
   .opening-cinema>.approved-hero{background:linear-gradient(180deg,rgba(4,24,16,.70) 0%,rgba(4,24,16,.46) 48%,rgba(4,24,16,.10) 100%)!important}
-  .opening-cinema>.cinema-video-stack .cinema-scene-video{object-position:64% center!important}
   .approved-benefits-strip{padding:10px 0 15px}
   .approved-benefits-strip .container{width:calc(100% - 24px);padding:9px 10px;border-radius:15px}
   .approved-benefit{min-height:45px;padding:5px 8px;gap:8px;font-size:9px}
