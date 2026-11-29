@@ -111,3 +111,18 @@
  .calc-dialog-actions a,.calc-dialog-actions button{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.catalog-pagination__button{transition:none}}
+
+/* Subtle tonal bridges between the cinematic hero and the lower service bands. */
+.opening-cinema::before{
+ content:"";position:absolute;left:0;right:0;top:0;height:clamp(90px,12vw,165px);
+ z-index:1;pointer-events:none;
+ background:linear-gradient(180deg,rgba(4,20,13,.44) 0%,rgba(4,20,13,.16) 52%,transparent 100%);
+}
+.opening-cinema>.approved-hero{z-index:2}
+.opening-cinema>.import-ad.order-destinations{z-index:2}
+.section.steps.site-process{isolation:isolate}
+.section.steps.site-process::after{
+ content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(75px,9vw,125px);
+ pointer-events:none;z-index:0;background:linear-gradient(180deg,transparent 0%,rgba(17,47,34,.10) 38%,rgba(17,47,34,.34) 100%);
+}
+.section.steps.site-process>.container{position:relative;z-index:1}
