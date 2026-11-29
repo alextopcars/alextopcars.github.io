@@ -20,6 +20,7 @@ on:
       - feature/ordered-catalog-groups-20261129
       - feature/replace-hero-quality-20261129
       - feature/extend-desktop-hero-left-20261129
+      - maintenance/remove-video-russia-only-20261130
   workflow_dispatch:
 
 permissions:
@@ -36,10 +37,7 @@ jobs:
           node --check assets/catalog-groups.js
           node tests/test_catalog_groups.js
           node --check assets/light-motion.js
-      - name: Check exact quality-preserving new video assets
-        run: |
-          echo "81b8c4cd8a7eabc0c8e8e208c46ee87963b7d072c547efd138db9c131b99a2f3  assets/alex-topcars-hero-portrait-20261129.mp4" | sha256sum --check --
-          echo "73282d2b24463a65cb8d0c46131c28cf5f7135968895d2c5d0e81b8cc75807b2  assets/alex-topcars-hero-desktop-left-20261129.mp4" | sha256sum --check --
+          node --check assets/auto-import-calculator.js
       - name: Verify approved source logo checksum
         run: echo "4a5a999a15b5b606006f071ed940011de74cc87d812c7af8492303e1aac416c8  assets/alex-topcars-approved-logo.png" | sha256sum --check --
       - name: Verify the two transparent logo variants
@@ -82,8 +80,8 @@ jobs:
           assert isinstance(cars,list)
           assert "42 автомобиля" not in html and "500+" not in html
           assert "alex-topcars-lead-bot-mg47.onrender.com" in html
-          assert "approved-hero__video" in html, "Full-screen background video missing"
-          assert "heroBackgroundVideo" in p.ids
+          assert '<video' not in html.lower(), "Homepage must not contain embedded video"
+          assert '.mp4' not in html.lower(), "Homepage must not request video assets"
           assert "motion-feature" not in html, "Removed video block still in homepage"
           assert "Авто в России" not in html, "Russian country tile not removed"
           assert html.count('class="approved-country"') == 0
@@ -141,11 +139,12 @@ jobs:
           assert 'assets/continuous-cinema.css' in html
           assert pathlib.Path('assets/continuous-cinema.css').is_file()
           cinema=pathlib.Path('assets/continuous-cinema.css').read_text(encoding='utf8')
-          assert 'position:sticky' in cinema
-          assert 'margin-top:-100svh' in cinema
-          assert 'object-fit:cover' in cinema
-          assert 'image-rendering:auto' in cinema
-          assert html.count('id="heroBackgroundVideo"') == 1
+          assert 'position:sticky' not in cinema
+          assert 'margin-top:-100svh' not in cinema
+          assert '.opening-cinema > .approved-hero' in cinema
+          assert 'min-height:100svh' in cinema
+          assert 'heroBackgroundVideo' not in html
+          assert 'cinemaVideoStack' not in html
           assert html.count('class="opening-cinema"') == 1
           opening=html.split('<div class="opening-cinema">',1)[1].split('</div><!-- /opening-cinema',1)[0]
           assert opening.index('id="home"') < opening.index('id="how"') < opening.index('class="approved-features"') < opening.index('class="approved-bottom"') < opening.index('class="section import-ad"') < opening.index('class="cinema-fade"')
@@ -156,18 +155,13 @@ jobs:
           assert 'assets/hero-editorial.css' in html
           assert pathlib.Path('assets/hero-editorial.css').is_file()
           editorial=pathlib.Path('assets/hero-editorial.css').read_text(encoding='utf8')
-          assert 'Playfair Display' in editorial
+          assert 'Cormorant Garamond' in editorial
           assert 'white-space:normal' in editorial
           assert 'prefers-reduced-motion' in editorial
-          assert 'assets/alex-topcars-hero-portrait-20261129.mp4' in html
-          assert 'assets/alex-topcars-hero-desktop-left-20261129.mp4' in html
-          assert 'assets/hero-video-quality.css?v=20261129-v1' in html
-          new_video_css=pathlib.Path('assets/hero-video-quality.css').read_text(encoding='utf8')
-          assert '#heroBackgroundVideo' in new_video_css
-          assert 'image-rendering:auto!important' in new_video_css
-          assert 'rgba(248,246,240,.70)' in new_video_css
-          assert 'object-fit:cover!important' in new_video_css
-          assert new_video_css.count('{')==new_video_css.count('}')
+          assert 'assets/hero-video-quality.css' not in html
+          assert 'assets/cinema-zoom-blur.css' not in html
+          assert 'assets/cinema-scroll.css' not in html
+          assert 'assets/single-hero-video.js' not in html
           assert 'media="(orientation: portrait)"' in html
           assert 'media="(orientation: landscape)"' in html
           assert 'assets/home-hero-latest.mp4' not in html
@@ -178,16 +172,14 @@ jobs:
           hero_css=pathlib.Path('assets/fullscreen-hero.css').read_text(encoding='utf8')
           assert 'content:none!important' in hero_css, "Hero overlays still enabled"
           assert 'min-height:100svh' in hero_css
-          assert 'video' in hero_css
-          assert 'assets/alex-topcars-hero-portrait-20261129.mp4' in html
-          assert 'assets/alex-topcars-hero-desktop-left-20261129.mp4' in html
+          assert 'video' not in hero_css.lower()
           assert 'poster="assets/approved-car-scene.jpg"' not in html
           assert 'assets/readability-layout.css?v=20261128-tg-expanded19' in html
-          assert 'assets/approved-home.js?v=20261128-tg-expanded19' in html
+          assert 'assets/approved-home.js?v=20261129-v5' in html
           assert 'data/telegram-cars.json?window=' in html
           # Original approved visual design: precise visual tokens; no business logic changed.
           assert 'assets/catalog-groups.css?v=20261129-v1' in html
-          assert 'assets/catalog-groups.js?v=20261129-v1' in html
+          assert 'assets/catalog-groups.js?v=20261129-v4' in html
           assert pathlib.Path('assets/catalog-groups.css').is_file()
           assert pathlib.Path('assets/catalog-groups.js').is_file()
           assert 'class="catalog-groups" id="stockGrid"' in html
@@ -261,18 +253,28 @@ jobs:
           readability=pathlib.Path('assets/readability-layout.css').read_text(encoding='utf8')
           assert '.services h2' in readability and 'color:#fff!important' in readability
           assert '.dkp-promo h2' in readability
-          assert '9168244b-4c75-4088-b193-9aaa2b565063.mp4' not in html
-          assert pathlib.Path('assets/alex-topcars-hero-portrait-20261129.mp4').is_file()
-          assert pathlib.Path('assets/alex-topcars-hero-desktop-left-20261129.mp4').is_file()
-          assert not pathlib.Path('assets/alex-topcars-hero-desktop-20261129.mp4').exists()
+          assert not list(pathlib.Path('assets').glob('*.mp4'))
+          assert not pathlib.Path('assets/single-hero-video.js').exists()
+          assert not pathlib.Path('assets/cinema-scroll.js').exists()
+          assert not pathlib.Path('assets/cinema-scroll.css').exists()
+          assert not pathlib.Path('assets/cinema-zoom-blur.css').exists()
+          assert not pathlib.Path('assets/hero-video-quality.css').exists()
           assert not pathlib.Path('.github/workflows/import-desktop-left-20261129.yml').exists()
-          assert not pathlib.Path('assets/home-hero-2026.mp4').exists()
-          assert not pathlib.Path('assets/hero-motion.mp4').exists()
           privacy=pathlib.Path('privacy.html').read_text(encoding='utf8')
           assert 'по HTTPS' in privacy
           assert 'не содержит собственного сервера' not in privacy
           assert 'Реквизиты' not in html
           assert 'наименование' in privacy
           assert 'consent.html' in privacy
-          print("Homepage, real catalog, video and privacy checks passed")
+          calc=pathlib.Path('assets/auto-import-calculator.js').read_text(encoding='utf8')
+          preview=pathlib.Path('design-preview.html').read_text(encoding='utf8')
+          forbidden='Кыр'+'гызстан'
+          assert forbidden not in html and forbidden not in preview and forbidden not in calc
+          assert 'KGS' not in calc and 'customsFeeKg' not in calc
+          assert 'name="destination"' not in html
+          assert "const targetCurrency = () => 'RUB';" in calc
+          assert "Оформление: Россия" in calc
+          assert '<video' not in preview.lower() and '.mp4' not in preview.lower()
+          assert 'heroBackgroundVideo' not in preview
+          print("Homepage, Russia-only calculator, static hero, catalog and privacy checks passed")
           PY
