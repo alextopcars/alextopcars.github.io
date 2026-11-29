@@ -196,10 +196,10 @@
     syncPlayback();
   });
 
-  if (toggle && toggle.parentNode && !toggle.parentNode.classList.contains('approved-video-controls')) {
+  if (toggle && !stack.querySelector('.approved-video-controls')) {
     const controls = document.createElement('div');
     controls.className = 'approved-video-controls';
-    toggle.parentNode.insertBefore(controls, toggle);
+    stack.appendChild(controls);
     controls.appendChild(toggle);
 
     const fullscreenButton = document.createElement('button');
@@ -207,10 +207,11 @@
     fullscreenButton.className = 'approved-video-fullscreen';
     fullscreenButton.setAttribute('aria-controls', 'cinemaVideoStack');
     fullscreenButton.textContent = 'На весь экран ⛶';
+    fullscreenButton.hidden = !stack.requestFullscreen && !videos.some((video) => video.webkitEnterFullscreen);
     controls.appendChild(fullscreenButton);
 
     const syncFullscreen = () => {
-      const active = document.fullscreenElement === stack || Boolean(stack.webkitDisplayingFullscreen);
+      const active = document.fullscreenElement === stack || videos.some((video) => Boolean(video.webkitDisplayingFullscreen));
       fullscreenButton.textContent = active ? 'Свернуть ↙' : 'На весь экран ⛶';
       fullscreenButton.setAttribute('aria-label', active ? 'Выйти из полноэкранного режима' : 'Открыть видеопоследовательность на весь экран');
       fullscreenButton.setAttribute('aria-pressed', String(active));
@@ -226,6 +227,10 @@
       }
     });
     document.addEventListener('fullscreenchange', syncFullscreen);
+    videos.forEach((video) => {
+      video.addEventListener('webkitbeginfullscreen', syncFullscreen);
+      video.addEventListener('webkitendfullscreen', syncFullscreen);
+    });
     syncFullscreen();
   }
 
