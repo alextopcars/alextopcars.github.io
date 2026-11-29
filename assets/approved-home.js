@@ -66,7 +66,9 @@
       if (p === 'under5' && price > 5000000) return false;
       if (p === 'over5' && price < 5000000) return false;
       if (c && String(car.country || car.origin || '').toLowerCase() !== c) return false;
-      if (s && String(car.status) !== s) return false;
+      // Unverified offers share the public stock catalogue but are clearly marked on each card.
+      if (s === 'stock' && !['stock','offer'].includes(String(car.status))) return false;
+      if (s && s !== 'stock' && String(car.status) !== s) return false;
       return true;
     });
   }
