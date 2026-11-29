@@ -1,5 +1,5 @@
 
-/* ALEX.TOPCARS — continuous unfiltered video up to the stock catalog.
+/* ALEX.TOPCARS — static premium intro and transition to the stock catalog.
  * Approved logo artwork is used with true transparency: no dark rectangle. */
 
 /* Logo on light header / dark footer: pixel-perfect source contours. */
@@ -124,7 +124,7 @@
   .approved-header .brand{width:133px;flex-basis:133px}
   .approved-header .phone-pill span{font-size:13px}
 }
-/* Extend the same sticky 100svh video behind the next sections. */
+/* Keep the static intro backdrop continuous behind the next sections. */
 .opening-cinema > .approved-features,
 .opening-cinema > .approved-bottom,
 .opening-cinema > .import-ad{
