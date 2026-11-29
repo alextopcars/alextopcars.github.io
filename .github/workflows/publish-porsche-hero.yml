@@ -1,0 +1,54 @@
+name: Publish Porsche desktop video locally
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/publish-porsche-hero.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Download verified video and check integrity
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p assets
+          curl --fail --location --retry 3 --connect-timeout 20 --max-time 180 \
+            'https://d2ol7oe51mr4n9.cloudfront.net/user_3KwfF8rets4xLY61zvvK7G2MV43/1209c8ec-a8b3-45f0-87a0-7e0200cbaf55.mp4' \
+            --output assets/alex-topcars-hero-desktop-fullhd.mp4
+          printf '%s  %s\n' \
+            '4c973578ec773123de2ffd5fe36a98c11fe0259fff537a4087c4eb2a81cc092a' \
+            'assets/alex-topcars-hero-desktop-fullhd.mp4' | sha256sum --check
+          test "$(stat -c '%s' assets/alex-topcars-hero-desktop-fullhd.mp4)" -gt 5000000
+      - name: Commit only the new video asset
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/alex-topcars-hero-desktop-fullhd.mp4
+          if git diff --cached --quiet; then
+            echo "Video already present."
+            exit 0
+          fi
+          git commit -m "fix(hero): host Full HD Porsche video on GitHub Pages"
+          for attempt in 1 2 3 4; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              echo "Published to main."
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Unable to update main after retries" >&2
+          exit 1
