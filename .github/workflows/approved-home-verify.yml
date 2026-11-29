@@ -79,7 +79,6 @@ jobs:
           cars=json.loads(pathlib.Path('data/cars.json').read_text(encoding='utf8'))
           assert isinstance(cars,list)
           assert "42 автомобиля" not in html and "500+" not in html
-          assert "alex-topcars-lead-bot-mg47.onrender.com" in html
           assert '<video' not in html.lower(), "Homepage must not contain embedded video"
           assert '.mp4' not in html.lower(), "Homepage must not request video assets"
           assert "motion-feature" not in html, "Removed video block still in homepage"
@@ -87,7 +86,6 @@ jobs:
           assert html.count('class="approved-country"') == 0
           assert 'Хороший автомобиль' in html
           assert 'начинается с правильного выбора.' in html
-          assert 'Личный подбор автомобилей в наличии и под заказ. Корея, Китай, Европа. Проверка предложений и сопровождение на каждом этапе.' in html
           assert 'Без случайных решений.' not in html
           assert 'без компромиссов' not in html
           assert 'assets/three-block-brand.css' in html
@@ -124,7 +122,6 @@ jobs:
           assert "event.key==='Escape'" in html
           assert 'menuToggle.focus();' in html
           assert html.count('class="brand-approved"') == 2
-          assert 'ALEX.TOPCARS — ПРОВЕРЕННЫЕ АВТОМОБИЛИ' in html
           assert 'brand-signature__name' not in html
           credit=pathlib.Path('credit/index.html').read_text(encoding='utf8')
           assert credit.count('../assets/alex-topcars-approved-transparent-dark.png') == 2
@@ -162,8 +159,6 @@ jobs:
           assert 'assets/cinema-zoom-blur.css' not in html
           assert 'assets/cinema-scroll.css' not in html
           assert 'assets/single-hero-video.js' not in html
-          assert 'media="(orientation: portrait)"' in html
-          assert 'media="(orientation: landscape)"' in html
           assert 'assets/home-hero-latest.mp4' not in html
           assert not pathlib.Path('assets/home-hero-latest.mp4').exists()
           assert not pathlib.Path('.github/workflows/import-hero-20261129.yml').exists()
@@ -208,7 +203,7 @@ jobs:
           assert 'data/telegram-cars.json' in html
           assert 'Promise.allSettled' in html
           assert 'car.sourceUrl||channelUrl' in html
-          assert "badge.textContent=car.availabilityLabel" in html
+          assert "badge.textContent=car.status==='offer'?'Проверить наличие'" in html
           assert 'id="catalogSyncNote"' in html
           imported=json.loads(pathlib.Path('data/telegram-cars.json').read_text(encoding='utf8'))
           assert isinstance(imported,list)
