@@ -7,7 +7,7 @@
   mask-image:none!important;
 }
 
-/* Four journey cards — daylight glass over the Porsche film. */
+/* Four journey cards — daylight glass over the automotive video sequence. */
 .opening-cinema > .steps .steps-grid {
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
