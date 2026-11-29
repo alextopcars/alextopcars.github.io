@@ -1,13 +1,6 @@
 
 /* ALEX.TOPCARS — transparent cinematic cards / service area v2. */
-.opening-cinema > #heroBackgroundVideo {
-  opacity:1!important;
-  filter:none!important;
-  -webkit-mask-image:none!important;
-  mask-image:none!important;
-}
-
-/* Four journey cards — daylight glass over the automotive video sequence. */
+/* Four journey cards — daylight glass over the forest-green intro. */
 .opening-cinema > .steps .steps-grid {
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
