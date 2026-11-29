@@ -207,3 +207,28 @@
   .opening-cinema > .steps .step,
   .approved-features--after-catalog .approved-feature { transition:none; }
 }
+
+/* Editorial heading for the relocated service controls. */
+.approved-features--after-catalog .post-catalog-title {
+  width:min(1450px,calc(100% - 64px));
+  margin:0 auto clamp(23px,2.4vw,36px);
+}
+.approved-features--after-catalog .post-catalog-title span {
+  display:block;
+  margin-bottom:11px;
+  color:#98733f;
+  font:800 11px/1.4 Manrope,Arial,sans-serif;
+  letter-spacing:.18em;
+}
+.approved-features--after-catalog .post-catalog-title h2 {
+  margin:0;
+  color:#1e3c2d;
+  font:700 clamp(29px,3vw,46px)/1.15 "Playfair Display",Georgia,serif;
+  letter-spacing:-.035em;
+}
+@media (max-width:620px) {
+  .approved-features--after-catalog .post-catalog-title {
+    width:calc(100% - 30px);
+  }
+  .approved-features--after-catalog .post-catalog-title h2 {font-size:30px;}
+}
