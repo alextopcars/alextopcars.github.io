@@ -144,8 +144,8 @@ jobs:
           assert 'cinemaVideoStack' not in html
           assert html.count('class="opening-cinema"') == 1
           opening=html.split('<div class="opening-cinema">',1)[1].split('</div><!-- /opening-cinema',1)[0]
-          assert opening.index('id="home"') < opening.index('id="how"') < opening.index('class="approved-features"') < opening.index('class="approved-bottom"') < opening.index('class="section import-ad"') < opening.index('class="cinema-fade"')
-          assert opening.count('<section ') == 5
+          assert opening.index('id="home"') < opening.index('class="approved-benefits-strip"') < opening.index('class="section import-ad"') < opening.index('class="cinema-fade"')
+          assert opening.count('<section ') == 3
           assert 'class="approved-countries"' not in html
           assert html.index('class="cinema-fade"') < html.index('id="catalog"')
           assert html.count('class="approved-country"') == 0
@@ -227,7 +227,7 @@ jobs:
           assert 'assets/readability-layout.css' in html
           assert pathlib.Path('assets/readability-layout.css').exists()
           assert pathlib.Path('consent.html').exists()
-          assert html.index('id="home"') < html.index('id="how"') < html.index('id="catalog"')
+          assert html.index('id="home"') < html.index('id="catalog"') < html.index('id="how"')
           assert html.index('id="catalog"') < html.index('id="quick-catalog"') < html.index('id="stockGrid"')
           assert html.count('id="approvedSearch"') == 1
           assert 'id="filterCountry"' not in html
