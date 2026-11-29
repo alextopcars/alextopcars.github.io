@@ -464,6 +464,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 <link rel="stylesheet" href="assets/hero-video-quality.css?v=20261129-fullhd-v3" />
 <link rel="stylesheet" href="assets/cinematic-glass-v2.css?v=20261129-glass-v3" />
 <link rel="stylesheet" href="assets/premium-home-v4.css?v=20261129-v4b" />
+<link rel="stylesheet" href="assets/home-premium-v5.css?v=20261129-v5" />
 <meta property="og:image" content="https://alextopcars.github.io/assets/approved-car-scene.jpg">
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -550,10 +551,10 @@ button,a{-webkit-tap-highlight-color:transparent}
 </header>
 <main>
 <div class="opening-cinema">
-  <video class="approved-hero__video" id="heroBackgroundVideo" autoplay muted loop playsinline preload="auto" aria-label="Фоновое видео Porsche на блоках до каталога автомобилей">
+  <video class="approved-hero__video" id="heroBackgroundVideo" autoplay muted loop playsinline preload="auto" aria-label="Фоновое видео Porsche на первом экране и блоке автомобилей под заказ">
     <source src="assets/alex-topcars-hero-portrait-20261129.mp4" media="(orientation: portrait)" type="video/mp4">
     <!-- Desktop full-screen Porsche video: no blurred side panels or software blur. -->
-    <source src="assets/alex-topcars-hero-desktop-sharp-v4.mp4" media="(orientation: landscape)" type="video/mp4">
+    <source src="assets/alex-topcars-hero-desktop-fullhd-hq-v5.mp4" media="(orientation: landscape)" type="video/mp4">
     <source src="assets/alex-topcars-hero-desktop-left-20261129.mp4" media="(orientation: landscape)" type="video/mp4">
     <source src="assets/alex-topcars-hero-desktop-left-20261129.mp4" type="video/mp4">
   </video>
@@ -564,7 +565,7 @@ button,a{-webkit-tap-highlight-color:transparent}
       <h1>АВТО ПОД ЗАКАЗ <span>Корея · Китай · Европа</span></h1>
       <p class="approved-hero__sub">Подберу автомобиль под ваш запрос, проверю предложения, рассчитаю расходы до покупки и организую доставку по России.</p>
       <div class="approved-hero__actions">
-        <a class="btn btn-gold" href="https://t.me/AlexTopCarsLeadBot?start=lead" target="_blank" rel="noopener">Подобрать авто под заказ <span aria-hidden="true">→</span></a>
+        <a class="btn btn-gold" href="https://t.me/AlexTopCarsLeadBot?start=lead" target="_blank" rel="noopener">Оставить заявку <span aria-hidden="true">→</span></a>
         <a class="btn btn-outline" href="#catalog">Авто в наличии и под заказ <span aria-hidden="true">↗</span></a>
       </div>
     </div>
@@ -577,7 +578,22 @@ button,a{-webkit-tap-highlight-color:transparent}
   </div>
   <button class="approved-video-toggle" type="button" id="heroVideoToggle" aria-controls="heroBackgroundVideo" aria-pressed="false">Пауза ⏸</button>
 </section>
-</div><!-- /opening-cinema: video behind the first screen -->
+<section class="section import-ad order-destinations" id="import">
+ <div class="container">
+  <div class="import-ad-heading">
+   <div><div class="kicker">Автомобили под заказ</div><h2>Корея, Китай,<br><em>Европа — ваш выбор.</em></h2></div>
+   <div class="import-ad-lead"><p>Я найду варианты на выбранном рынке, сравню комплектации и помогу заранее понять бюджет: стоимость автомобиля, согласованные расходы, доставка и оформление.</p><a class="btn btn-gold" href="https://t.me/AlexTopCarsLeadBot?start=lead" target="_blank" rel="noopener">Оставить заявку <span class="btn-arrow">↗</span></a></div>
+  </div>
+  <div class="import-ad-grid">
+   <article class="import-ad-card"><img src="images/telegram/341-0-3bb230bf06ad.jpg" alt="Пример автомобиля для подбора из Кореи" loading="lazy"><div class="import-ad-overlay"><span class="import-ad-index">01 / РЫНОК</span><h3>Автомобили из Кореи</h3><p>Седаны, семейные кроссоверы и премиальные комплектации.</p><div class="import-ad-actions"><a class="import-ad-primary" href="https://t.me/AlexTopCarsLeadBot?start=lead" target="_blank" rel="noopener">Оставить заявку ↗</a><a class="import-ad-secondary" href="https://t.me/alex_topcars" target="_blank" rel="noopener">Подробнее</a></div></div></article>
+   <article class="import-ad-card"><img src="images/telegram/247-0-9a2c91fa2977.jpg" alt="Пример автомобиля для подбора из Китая" loading="lazy"><div class="import-ad-overlay"><span class="import-ad-index">02 / РЫНОК</span><h3>Автомобили из Китая</h3><p>Современные модели, гибриды и электромобили.</p><div class="import-ad-actions"><a class="import-ad-primary" href="https://t.me/AlexTopCarsLeadBot?start=lead" target="_blank" rel="noopener">Подобрать ↗</a><a class="import-ad-secondary" href="https://t.me/alex_topcars" target="_blank" rel="noopener">Подробнее</a></div></div></article>
+   <article class="import-ad-card"><img src="images/telegram/470-0-9918a5d697b7.jpg" alt="Пример автомобиля для подбора из Европы" loading="lazy"><div class="import-ad-overlay"><span class="import-ad-index">03 / РЫНОК</span><h3>Автомобили из Европы</h3><p>Премиальные марки и большой выбор комплектаций.</p><div class="import-ad-actions"><a class="import-ad-primary" href="https://t.me/AlexTopCarsLeadBot?start=lead" target="_blank" rel="noopener">Подобрать ↗</a><a class="import-ad-secondary" href="https://t.me/alex_topcars" target="_blank" rel="noopener">Подробнее</a></div></div></article>
+  </div>
+  <p class="import-ad-note">Я проверяю доступность конкретной модели и согласовываю итоговую стоимость до начала покупки. Возможность поставки зависит от автомобиля, документов и действующих ограничений.</p>
+ </div>
+</section>
+<div class="cinema-fade" aria-hidden="true"></div>
+</div><!-- /opening-cinema: video continues behind hero and auto-order block -->
 <section class="section catalog" id="catalog">
  <div class="container">
   <div class="section-head">
@@ -624,29 +640,80 @@ button,a{-webkit-tap-highlight-color:transparent}
   </div>
 </section>
 <dialog id="approvedCalculator" class="approved-calc-dialog" aria-labelledby="calcHeading">
-  <h2 id="calcHeading">Расчёт стоимости</h2>
-  <p>Введите известные суммы в рублях. Это простое сложение расходов, а не расчёт таможенных платежей или окончательная цена.</p>
-  <label class="calc-field">Цена автомобиля, ₽<input type="number" data-calc-value min="0" step="1000" inputmode="numeric" placeholder="Например, 2500000"></label>
-  <label class="calc-field">Доставка, ₽<input type="number" data-calc-value min="0" step="1000" inputmode="numeric" placeholder="Введите сумму"></label>
-  <label class="calc-field">Таможня и сборы, ₽<input type="number" data-calc-value min="0" step="1000" inputmode="numeric" placeholder="Введите сумму"></label>
-  <label class="calc-field">Другие расходы, ₽<input type="number" data-calc-value min="0" step="1000" inputmode="numeric" placeholder="Введите сумму"></label>
-  <div class="calc-sum" aria-live="polite" data-calc-total>0 ₽</div>
-  <div class="calc-row"><button type="button" data-close-calculator>Закрыть</button><a href="https://t.me/AlexTopCarsLeadBot?start=lead" target="_blank" rel="noopener">Получить точный расчёт</a></div>
-</dialog>
-<section class="section import-ad order-destinations" id="import">
- <div class="container">
-  <div class="import-ad-heading">
-   <div><div class="kicker">Автомобили под заказ</div><h2>Корея, Китай,<br><em>Европа — ваш выбор.</em></h2></div>
-   <div class="import-ad-lead"><p>Я найду варианты на выбранном рынке, сравню комплектации и помогу заранее понять бюджет: стоимость автомобиля, согласованные расходы, доставка и оформление.</p><a class="btn btn-gold" href="https://t.me/AlexTopCarsLeadBot?start=lead" target="_blank" rel="noopener">Подобрать автомобиль <span class="btn-arrow">↗</span></a></div>
-  </div>
-  <div class="import-ad-grid">
-   <article class="import-ad-card"><img src="images/telegram/341-0-3bb230bf06ad.jpg" alt="Пример автомобиля для подбора из Кореи" loading="lazy"><div class="import-ad-overlay"><span class="import-ad-index">01 / РЫНОК</span><h3>Автомобили из Кореи</h3><p>Седаны, семейные кроссоверы и премиальные комплектации.</p><div class="import-ad-actions"><a class="import-ad-primary" href="https://t.me/AlexTopCarsLeadBot?start=lead" target="_blank" rel="noopener">Подобрать ↗</a><a class="import-ad-secondary" href="https://t.me/alex_topcars" target="_blank" rel="noopener">Подробнее</a></div></div></article>
-   <article class="import-ad-card"><img src="images/telegram/247-0-9a2c91fa2977.jpg" alt="Пример автомобиля для подбора из Китая" loading="lazy"><div class="import-ad-overlay"><span class="import-ad-index">02 / РЫНОК</span><h3>Автомобили из Китая</h3><p>Современные модели, гибриды и электромобили.</p><div class="import-ad-actions"><a class="import-ad-primary" href="https://t.me/AlexTopCarsLeadBot?start=lead" target="_blank" rel="noopener">Подобрать ↗</a><a class="import-ad-secondary" href="https://t.me/alex_topcars" target="_blank" rel="noopener">Подробнее</a></div></div></article>
-   <article class="import-ad-card"><img src="images/telegram/470-0-9918a5d697b7.jpg" alt="Пример автомобиля для подбора из Европы" loading="lazy"><div class="import-ad-overlay"><span class="import-ad-index">03 / РЫНОК</span><h3>Автомобили из Европы</h3><p>Премиальные марки и большой выбор комплектаций.</p><div class="import-ad-actions"><a class="import-ad-primary" href="https://t.me/AlexTopCarsLeadBot?start=lead" target="_blank" rel="noopener">Подобрать ↗</a><a class="import-ad-secondary" href="https://t.me/alex_topcars" target="_blank" rel="noopener">Подробнее</a></div></div></article>
-  </div>
-  <p class="import-ad-note">Я проверяю доступность конкретной модели и согласовываю итоговую стоимость до начала покупки. Возможность поставки зависит от автомобиля, документов и действующих ограничений.</p>
+ <div class="calc-dialog-header">
+  <span class="calc-kicker">ALEX.TOPCARS · РАСЧЁТ ИМПОРТА</span>
+  <h2 id="calcHeading">Сколько будет стоить автомобиль?</h2>
+  <p>Укажите характеристики машины, валюту и страну оформления. Калькулятор покажет предварительную разбивку платежей по правилам, проверенным на 29 ноября 2026 года.</p>
+  <button class="calc-dialog-close" type="button" data-close-calculator aria-label="Закрыть калькулятор">×</button>
  </div>
-</section>
+ <form id="autoImportCalculator" class="auto-import-form" novalidate>
+  <section class="calc-section">
+   <h3>01 / Автомобиль</h3>
+   <div class="calc-fields-grid">
+    <label class="calc-field">Марка автомобиля<input name="make" type="text" required maxlength="60" placeholder="Например, BMW"></label>
+    <label class="calc-field">Модель<input name="model" type="text" maxlength="80" placeholder="Например, X5"></label>
+    <label class="calc-field">Год выпуска<input name="year" type="number" min="1980" max="2026" step="1" required placeholder="2022"></label>
+    <label class="calc-field">Страна покупки
+     <select name="origin"><option value="Корея">Корея</option><option value="Китай">Китай</option><option value="Европа">Европа</option><option value="Другая страна">Другая страна</option></select>
+    </label>
+    <label class="calc-field">Тип двигателя
+     <select name="engine" required><option value="petrol">Бензин</option><option value="diesel">Дизель</option><option value="hybrid">Гибрид</option><option value="electric">Электро</option></select>
+    </label>
+    <label class="calc-field">Объём двигателя, см³<input name="cc" type="number" min="1" max="10000" step="1" placeholder="1998"></label>
+    <label class="calc-field">Мощность, л.с.<input name="hp" type="number" min="1" max="2000" step="1" required placeholder="150"></label>
+   </div>
+  </section>
+  <section class="calc-section">
+   <h3>02 / Оформление</h3>
+   <div class="calc-fields-grid">
+    <label class="calc-field">Страна оформления
+     <select name="destination" required><option value="ru">Россия</option><option value="kg">Кыргызстан</option></select>
+    </label>
+    <label class="calc-field">Цель ввоза
+     <select name="purpose" required><option value="personal">Для личного пользования</option><option value="commercial">Коммерческий ввоз</option></select>
+    </label>
+   </div>
+   <label class="calc-eligibility" data-personal-eligibility-row>
+    <input type="checkbox" name="personalEligible" id="personalEligible">
+    <span>Подтверждаю, что соблюдаю условия льготного утильсбора в РФ: ввоз для личного пользования, оформление и регистрация на меня в установленный срок, соблюдение ограничений на передачу автомобиля в течение 12 месяцев.</span>
+   </label>
+   <p class="calc-rate-note">Не отмечайте пункт, если не уверены в соблюдении всех условий. В таком случае будет рассчитан общий, а не льготный коэффициент.</p>
+  </section>
+  <section class="calc-section">
+   <h3>03 / Стоимость и курсы</h3>
+   <div class="calc-fields-grid">
+    <label class="calc-field">Стоимость автомобиля<input name="price" type="number" min="1" step="100" required placeholder="Например, 25000"></label>
+    <label class="calc-field">Валюта цены
+     <select name="currency" required><option value="USD">USD · доллар</option><option value="EUR">EUR · евро</option><option value="CNY">CNY · юань</option><option value="KRW">KRW · вона</option><option value="RUB">RUB · рубль</option><option value="KGS">KGS · сом</option></select>
+    </label>
+    <label class="calc-field"><span data-price-rate-label>Курс USD → RUB</span><input name="priceRate" type="number" min="0.000001" step="0.000001" required placeholder="Курс на дату расчёта"><small>Сколько рублей или сомов стоит 1 единица выбранной валюты.</small></label>
+    <label class="calc-field"><span data-eur-rate-label>Курс EUR → RUB</span><input name="eurRate" type="number" min="0.000001" step="0.000001" placeholder="Курс евро"><small>Нужен для расчёта единой ставки ЕАЭС. Вводится вручную на дату декларирования.</small></label>
+    <label class="calc-field calc-field--wide">Доставка и страхование до таможни, в валюте оформления<input name="freight" type="number" min="0" step="100" value="0" placeholder="0"></label>
+   </div>
+  </section>
+  <button class="calc-submit" type="submit">Рассчитать стоимость автомобиля</button>
+  <section class="calc-result" data-calc-result hidden aria-live="polite">
+   <p class="calc-result__status" data-calc-status>Предварительный расчёт</p>
+   <div class="calc-result__lines" data-calc-lines></div>
+   <div class="calc-result__total"><span>Итог</span><strong data-calc-total>—</strong></div>
+   <p class="calc-result__warning" data-calc-warning></p>
+   <div class="calc-dialog-actions">
+    <button type="button" data-close-calculator>Закрыть</button>
+    <a data-calc-telegram href="https://t.me/+79192826666" target="_blank" rel="noopener noreferrer">Получить точный расчёт ↗</a>
+   </div>
+   <p class="calc-rate-note">Если Telegram не открыл личный контакт, <a href="https://t.me/AlexTopCarsLeadBot?start=lead" target="_blank" rel="noopener">отправьте заявку через бот</a>.</p>
+  </section>
+ </form>
+ <div class="calc-sources">
+  <strong>Нормативные ориентиры:</strong>
+  <a href="https://docs.eaeunion.org/documents/317/8824/" target="_blank" rel="noopener">Решение Совета ЕЭК №107</a>,
+  <a href="https://www.consultant.ru/document/cons_doc_LAW_156832/7d2b30cbf7a938c7edc50c48b7c2474e0143d764/" target="_blank" rel="noopener">утильсбор РФ, ПП №1291</a>,
+  <a href="https://ucsol.ru/images/docs/normdoc_p_prav_23_10_2025_N1638.pdf" target="_blank" rel="noopener">таможенные сборы РФ, ПП №1638</a>,
+  <a href="https://www.customs.gov.kg/site/ru/master/customskg/news/gts-kr-izmenenij-v-stavkah-poshlin-i-nalogov-na-avto-net" target="_blank" rel="noopener">ГТС Кыргызстана</a>.
+  <p class="calc-disclaimer">Курсы валют вводятся вручную. Для коммерческого ввоза в РФ, гибридов и электромобилей калькулятор не подменяет классификацию ТН ВЭД и официальный расчёт таможни. СВХ, СБКТС, ЭПТС, брокерские и регистрационные расходы не включены, если не введены отдельно.</p>
+ </div>
+</dialog>
+
 <section class="section steps site-process" id="how">
  <div class="container"><div class="kicker">ЭТАПЫ ПОДБОРА</div><h2>От запроса до ключей — четыре шага</h2><div class="steps-grid">
   <article class="step"><div class="step-top"><span class="step-number" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M7 18v3l4-3M7 9h10M7 13h7"/></svg></span><span class="step-index">ШАГ 01</span></div><h3>Обсуждаем запрос</h3><p>Вы описываете желаемую модель, бюджет и важные характеристики.</p></article>
@@ -890,5 +957,6 @@ Promise.allSettled([
 <script src="assets/light-motion.js?v=20261129-fullscreen-v2" defer></script>
 <script src="assets/catalog-groups.js?v=20261129-v4" defer></script>
 <script src="assets/approved-home.js?v=20261129-v4" defer></script>
+<script src="assets/auto-import-calculator.js?v=20261129-v1" defer></script>
 </body>
 </html>
