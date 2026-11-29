@@ -465,6 +465,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 <link rel="stylesheet" href="assets/cinematic-glass-v2.css?v=20261129-glass-v3" />
 <link rel="stylesheet" href="assets/premium-home-v4.css?v=20261129-v4b" />
 <link rel="stylesheet" href="assets/home-premium-v5.css?v=20261129-v5b" />
+<link rel="stylesheet" href="assets/cinema-scroll.css?v=20261129-v1" />
 <meta property="og:image" content="https://alextopcars.github.io/assets/approved-car-scene.jpg">
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -551,13 +552,24 @@ button,a{-webkit-tap-highlight-color:transparent}
 </header>
 <main>
 <div class="opening-cinema">
-  <video class="approved-hero__video" id="heroBackgroundVideo" autoplay muted loop playsinline preload="auto" aria-label="Фоновое видео Porsche на первом экране и блоке автомобилей под заказ">
-    <source src="assets/alex-topcars-hero-portrait-20261129.mp4" media="(orientation: portrait)" type="video/mp4">
-    <!-- Desktop full-screen Porsche video: no blurred side panels or software blur. -->
-    <source src="assets/alex-topcars-hero-desktop-fullhd-hq-v5.mp4" media="(orientation: landscape)" type="video/mp4">
-    <source src="assets/alex-topcars-hero-desktop-left-20261129.mp4" media="(orientation: landscape)" type="video/mp4">
-    <source src="assets/alex-topcars-hero-desktop-left-20261129.mp4" type="video/mp4">
-  </video>
+  <div class="cinema-video-stack" id="cinemaVideoStack" aria-hidden="true">
+    <video class="cinema-scene-video is-active" id="heroBackgroundVideo" data-scroll-managed="true" data-cinema-scene="0"
+      data-src-desktop="assets/alex-topcars-hero-desktop-bright-v2.mp4" data-src-mobile="assets/alex-topcars-hero-portrait-20261129.mp4"
+      data-start-desktop="0.35" data-end-desktop="3.2" data-start-mobile="0.1" data-end-mobile="2.8"
+      poster="porsche-hero.jpg" muted playsinline preload="none"></video>
+    <video class="cinema-scene-video" data-cinema-scene="1"
+      data-src-desktop="assets/alex-topcars-hero-desktop-fullhd-hq-v5.mp4" data-src-mobile="assets/alex-topcars-hero-portrait-20261129.mp4"
+      data-start-desktop="0.7" data-end-desktop="6.0" data-start-mobile="2.8" data-end-mobile="5.3"
+      poster="porsche-hero.jpg" muted playsinline preload="none"></video>
+    <video class="cinema-scene-video" data-cinema-scene="2"
+      data-src-desktop="assets/alex-topcars-hero-desktop-left-20261129.mp4" data-src-mobile="assets/alex-topcars-hero-portrait-20261129.mp4"
+      data-start-desktop="1.8" data-end-desktop="8.8" data-start-mobile="5.3" data-end-mobile="8.3"
+      poster="porsche-hero.jpg" muted playsinline preload="none"></video>
+    <video class="cinema-scene-video" data-cinema-scene="3"
+      data-src-desktop="assets/alex-topcars-hero-desktop-bright-v2.mp4" data-src-mobile="assets/alex-topcars-hero-portrait-20261129.mp4"
+      data-start-desktop="6.1" data-end-desktop="11.1" data-start-mobile="8.3" data-end-mobile="11.2"
+      poster="porsche-hero.jpg" muted playsinline preload="none"></video>
+  </div>
 <section class="approved-hero" id="home">
   <div class="container">
     <div class="approved-hero__copy">
@@ -576,7 +588,7 @@ button,a{-webkit-tap-highlight-color:transparent}
       <div class="approved-hero__perk"><span class="approved-hero__perk-icon">04</span><span>Помощь<br>с автокредитом</span></div>
     </div>
   </div>
-  <button class="approved-video-toggle" type="button" id="heroVideoToggle" aria-controls="heroBackgroundVideo" aria-pressed="false">Пауза ⏸</button>
+  <button class="approved-video-toggle" type="button" id="heroVideoToggle" aria-controls="cinemaVideoStack" aria-pressed="false">Пауза ⏸</button>
 </section>
 <section class="section import-ad order-destinations" id="import">
  <div class="container">
@@ -976,6 +988,7 @@ Promise.allSettled([
 
 </script>
 <script src="assets/light-motion.js?v=20261129-fullscreen-v2" defer></script>
+<script src="assets/cinema-scroll.js?v=20261129-v1" defer></script>
 <script src="assets/catalog-groups.js?v=20261129-v4" defer></script>
 <script src="assets/approved-home.js?v=20261129-v5" defer></script>
 <script src="assets/auto-import-calculator.js?v=20261129-v4" defer></script>
