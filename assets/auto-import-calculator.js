@@ -161,7 +161,6 @@
     const make = text('make');
     const model = text('model');
     const year = num('year');
-    const destination = 'ru';
     const purpose = text('purpose');
     const engine = text('engine');
     const cc = num('cc');
@@ -235,8 +234,7 @@
         const singleLocal = singleEur * eurRate;
         addLine('Единая ставка ЕАЭС (пошлина и налоги)', singleLocal, target);
         addLine('Возрастная категория', yearsText, target);
-        if (destination === 'ru') {
-          const fee = customsFeeRu(customsValue);
+        const fee = customsFeeRu(customsValue);
           addLine('Таможенный сбор за операции (ставки 2026)', fee, target);
           const recycle = recyclingFeeRu({purpose,personalEligible,hp,cc,age});
           if (recycle) {
@@ -252,7 +250,6 @@
             warnings.unshift('Для этого объёма/мощности в калькуляторе нет подтверждённого коэффициента утильсбора. Не подставляю условное значение.');
             total = customsValue + singleLocal + fee;
           }
-        }
       }
     } else {
       const fee = customsFeeRu(customsValue);
