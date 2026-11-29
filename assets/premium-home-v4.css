@@ -181,3 +181,23 @@ html { scroll-padding-top:104px; }
  .reviews-locations .reviews-heading h2{font-size:38px}
  .reviews-locations .map-frame,.reviews-locations .map-frame iframe{min-height:320px;height:320px}
 }
+
+/* Contrast correction for the real dark-green website header. */
+.approved-header .brand-tagline {
+  color:#efd3a6!important;
+  font-size:clamp(8px,.67vw,11px)!important;
+  font-weight:600!important;
+  letter-spacing:.14em!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.35);
+}
+.approved-header .nav,.approved-header .nav a {
+  color:#f8f2e8!important;
+  opacity:1!important;
+  font-size:clamp(14px,1.03vw,17px)!important;
+  font-weight:200!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.2);
+}
+.approved-header .nav a.active {color:#f9d9a4!important}
+@media(max-width:690px) {
+ .approved-header .brand-tagline {font-size:8px!important;letter-spacing:.08em!important;}
+}
