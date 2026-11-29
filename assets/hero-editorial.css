@@ -1,7 +1,6 @@
 
-/* Editorial typography for the ALEX.TOPCARS opening screen.
- * Existing user-supplied full-screen video remains untouched and undimmed.
- * Cyrillic-capable Playfair Display: expressive headings; Manrope: clear interface. */
+/* Editorial typography for the ALEX.TOPCARS static opening screen.
+ * Cormorant Garamond: expressive Cyrillic-capable headings; Onest/Manrope: clear interface. */
 .approved-hero .container{
   grid-template-columns:minmax(0,60%) minmax(210px,1fr);
   column-gap:clamp(24px,3vw,52px);
@@ -32,7 +31,7 @@
   max-width:850px;
   margin:0 0 24px;
   color:#fffdf6;
-  font-family:"Playfair Display",Georgia,serif;
+  font-family:"Cormorant Garamond",Georgia,serif;
   font-style:normal;
   font-size:clamp(54px,6vw,92px);
   font-weight:500;
@@ -45,7 +44,7 @@
 .approved-hero h1 span{
   display:block;
   margin-top:.09em;
-  font-family:"Playfair Display",Georgia,serif;
+  font-family:"Cormorant Garamond",Georgia,serif;
   font-style:italic;
   font-size:clamp(48px,5.05vw,79px);
   font-weight:500;
