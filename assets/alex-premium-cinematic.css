@@ -571,7 +571,7 @@ body[data-design-preview="true"]::after{
 .approved-header .brand .brand-tagline,
 .footer .footer-brand-new .brand-tagline{display:none!important}
 
-/* 07 — static hero: no autoplay media or external video requests. */
+/* 07 — static hero: no autoplay media. */
 .opening-cinema{
   background:
     radial-gradient(ellipse at 78% 28%,rgba(198,164,106,.15),transparent 35%),
@@ -591,8 +591,6 @@ body[data-design-preview="true"]::after{
 .opening-cinema>.approved-benefits-strip,
 .opening-cinema>.section.import-ad,
 .opening-cinema>.cinema-fade{position:relative;z-index:2}
-.opening-cinema>.cinema-video-stack,
-.opening-cinema .approved-video-controls{display:none!important}
 @media(max-width:650px){
   body{font-size:15px;line-height:1.65}
   .opening-cinema>.approved-hero{min-height:78svh!important;padding:118px 0 70px!important}
