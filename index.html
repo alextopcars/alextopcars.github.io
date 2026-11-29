@@ -686,36 +686,27 @@ button,a{-webkit-tap-highlight-color:transparent}
  </div>
 </section>
 <section class="cta-band"><div class="container cta-grid"><div><h2>Найдём автомобиль под ваш запрос.</h2><p>Выберите автомобиль в каталоге или начните личный подбор через Telegram-бота.</p></div><div class="cta-actions"><a class="btn btn-gold" href="https://t.me/AlexTopCarsLeadBot?start=lead" target="_blank" rel="noopener">Подобрать автомобиль <span class="btn-arrow">↗</span></a><a class="btn btn-outline" href="#catalog">Смотреть в наличии</a></div></div></section>
-<section class="section contacts" id="contacts">
- <div class="container contacts-grid">
-  <div><div class="kicker">Контакты</div><h2>Обсудим ваш автомобиль</h2><p style="color:#70766b;max-width:420px;line-height:1.8">Напишите мне лично или откройте Telegram-канал с обновлениями. Я уточню ваш бюджет, пожелания и сроки.</p>
-   <div class="contact-list">
-    <a class="contact-row" href="https://t.me/alex_topcars" target="_blank" rel="noopener"><span class="contact-icon">➤</span><span><b>Telegram-канал</b><span>@alex_topcars</span></span></a>
-    <a class="contact-row" href="https://www.instagram.com/alex.topcars/" target="_blank" rel="noopener"><span class="contact-icon">◎</span><span><b>Instagram</b><span>Открыть профиль</span></span></a>
-    <a class="contact-row" href="tel:+79192826666"><span class="contact-icon">⌕</span><span><b>Телефон</b><span>+7 919 282-66-66</span></span></a>
-   </div>
+<section class="reviews-locations" id="contacts" aria-labelledby="reviewsHeading">
+ <div class="container">
+  <div class="reviews-heading"><div><span>ALEX.TOPCARS · БЕЛГОРОД</span><h2 id="reviewsHeading">Отзывы и как нас найти</h2></div></div>
+  <div class="reviews-grid">
+   <article class="reviews-card" id="reviews">
+    <h3>Отзывы клиентов</h3>
+    <p>Репутация складывается из реальных сделок и впечатлений покупателей. Посмотрите мнения клиентов и информацию о компании в Яндекс Картах.</p>
+    <p class="review-note">Актуальные отзывы публикуются непосредственно в карточке компании — без вымышленных оценок на сайте.</p>
+    <a href="https://yandex.ru/maps/org/67319503204/reviews/" target="_blank" rel="noopener noreferrer">Читать отзывы на Яндекс Картах ↗</a>
+    <p style="margin-top:22px">Уже работали со мной? Ваш отзыв поможет другим людям сделать осознанный выбор.</p>
+    <a href="https://yandex.ru/maps/org/67319503204/" target="_blank" rel="noopener noreferrer">Оставить отзыв ↗</a>
+   </article>
+   <article class="map-card">
+    <h3>Где находится alex.topcars</h3>
+    <p>Белгород, Гражданский проспект. Перед приездом уточните время встречи и точный вход.</p>
+    <div class="map-frame"><iframe title="Яндекс Карта — alex.topcars, Белгород" src="https://yandex.ru/map-widget/v1/?oid=67319503204" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <p class="map-caption">Если встроенная карта не открылась, нажмите кнопку ниже — Яндекс Карты покажут карточку компании и маршрут.</p>
+    <a href="https://yandex.ru/maps/org/67319503204/" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах ↗</a>
+    <a href="https://t.me/AlexTopCarsLeadBot?start=lead" target="_blank" rel="noopener noreferrer">Связаться через Telegram ↗</a>
+   </article>
   </div>
-  <form class="contact-form" id="requestForm" aria-describedby="consentNotice">
-   <h3>Запрос на подбор</h3><p>Заявка сразу поступит менеджеру в Telegram. Оставьте имя и контакт — я свяжусь с вами по вашему запросу.</p>
-   <div class="form-grid">
-    <div class="field"><label for="name">Как к вам обращаться</label><input id="name" name="name" placeholder="Ваше имя" autocomplete="name" required maxlength="120"></div>
-    <div class="field"><label for="contact">Телефон или Telegram</label><input id="contact" name="contact" placeholder="+7 900 000-00-00 или @username" autocomplete="tel" required maxlength="250"></div>
-    <div class="field"><label for="budget">Бюджет</label><select id="budget" name="budget"><option value="Пока обсуждаю">Пока обсуждаю</option><option>До 2 млн ₽</option><option>2–3 млн ₽</option><option>3–5 млн ₽</option><option>5 млн ₽ и выше</option></select></div>
-    <div class="field"><label for="direction">Что вас интересует</label><select id="direction" name="direction"><option>Подбор автомобиля</option><option>Автомобиль из Кореи</option><option>Автомобиль из Китая</option><option>Автомобиль из Европы</option><option>Автовыкуп</option><option>Trade-in</option><option>Комиссионная продажа</option></select></div>
-    <div class="field full"><label for="details">Пожелания</label><textarea id="details" name="details" placeholder="Марка, модель, год, комплектация или другие пожелания" maxlength="1800"></textarea></div>
-   </div>
-   <div class="form-trap" aria-hidden="true"><label for="website">Не заполняйте это поле</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
-   <div class="form-consent" id="consentNotice">
-    <label class="form-consent__label" for="personalDataConsent">
-      <input id="personalDataConsent" name="personalDataConsent" type="checkbox" value="yes" required>
-      <span>Даю согласие на обработку моих персональных данных для ответа на заявку. <a href="consent.html" target="_blank" rel="noopener">Условия согласия</a> и <a href="privacy.html" target="_blank" rel="noopener">политика конфиденциальности</a>.</span>
-    </label>
-    <p class="form-consent__hint">Без согласия заявка не отправляется. Рекламные рассылки не подключаются.</p>
-   </div>
-   <button class="btn btn-gold" type="submit">Отправить заявку менеджеру <span class="btn-arrow">→</span></button>
-   <p class="form-status" id="formStatus" role="status" aria-live="polite" hidden></p>
-   <div class="form-note" id="formNote">Заявка передаётся через сервис сайта в Telegram. Перед отправкой необходимо отметить отдельное согласие выше.</div>
-  </form>
  </div>
 </section>
 </main>
@@ -896,58 +887,7 @@ Promise.allSettled([
    'Предложения Telegram обновляются автоматически; цену и наличие необходимо подтвердить перед покупкой.';
  }
 }).catch(error=>{stockCount.textContent='Не удалось обновить список автомобилей';renderStockEmpty();console.error(error);});
-const LEAD_API_URL='https://alex-topcars-lead-bot-mg47.onrender.com/website/lead';
-const requestForm=document.getElementById('requestForm');
-const formStatus=document.getElementById('formStatus');
-const formSubmit=requestForm.querySelector('button[type="submit"]');
-const originalSubmitLabel=formSubmit.innerHTML;
-requestForm.addEventListener('submit',async event=>{
- event.preventDefault();
- const checkbox=document.getElementById('personalDataConsent');
- if(!checkbox || !checkbox.checked){
-  if(checkbox)checkbox.reportValidity();
-  return;
- }
- const values=new FormData(requestForm);
- const payload={
-  name:String(values.get('name')||'').trim(),
-  contact:String(values.get('contact')||'').trim(),
-  budget:String(values.get('budget')||'').trim(),
-  direction:String(values.get('direction')||'').trim(),
-  details:String(values.get('details')||'').trim(),
-  website:String(values.get('website')||'').trim(),
-  personalDataConsent:true,
-  consentVersion:'2026-11-28',
-  consentGivenAt:new Date().toISOString()
- };
- formStatus.hidden=true;
- formStatus.textContent='';
- formSubmit.disabled=true;
- formSubmit.textContent='Отправляем заявку…';
- try{
-  const response=await fetch(LEAD_API_URL,{
-   method:'POST',
-   headers:{'Content-Type':'application/json'},
-   body:JSON.stringify(payload)
-  });
-  const result=await response.json().catch(()=>({}));
-  if(!response.ok||result.ok!==true){
-   throw new Error(result.detail||'Не удалось отправить заявку.');
-  }
-  requestForm.reset();
-  formStatus.className='form-status success';
-  formStatus.textContent='Готово! Заявка доставлена менеджеру в Telegram. Мы свяжемся с вами по указанному контакту.';
-  formStatus.hidden=false;
- }catch(error){
-  formStatus.className='form-status error';
-  formStatus.innerHTML='Сейчас не удалось отправить заявку через сайт. <a href="https://t.me/AlexTopCarsLeadBot?start=lead" target="_blank" rel="noopener noreferrer">Откройте Telegram-бота и оставьте заявку там</a> — он проведёт вас по шагам.';
-  formStatus.hidden=false;
-  console.error('Не удалось отправить заявку в Telegram:',error);
- }finally{
-  formSubmit.disabled=false;
-  formSubmit.innerHTML=originalSubmitLabel;
- }
-});
+
 </script>
 <script src="assets/light-motion.js?v=20261129-fullscreen-v2" defer></script>
 <script src="assets/catalog-groups.js?v=20261129-v1" defer></script>
