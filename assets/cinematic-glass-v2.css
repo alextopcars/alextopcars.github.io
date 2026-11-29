@@ -216,7 +216,7 @@
 .approved-features--after-catalog .post-catalog-title h2 {
   margin:0;
   color:#1e3c2d;
-  font:700 clamp(29px,3vw,46px)/1.15 "Playfair Display",Georgia,serif;
+  font:700 clamp(29px,3vw,46px)/1.15 "Cormorant Garamond",Georgia,serif;
   letter-spacing:-.035em;
 }
 @media (max-width:620px) {
