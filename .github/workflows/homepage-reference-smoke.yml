@@ -5,6 +5,7 @@ on:
       - feature/homepage-clean-reference-20261130
       - feature/forest-cinema-refinement-20261130
       - feature/brand-editorial-20261130
+      - feature/exact-logo-20261130
   workflow_dispatch:
 permissions:
   contents: read
