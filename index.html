@@ -603,8 +603,8 @@ button,a{-webkit-tap-highlight-color:transparent}
 }
 </style>
 <style id="at-premium-refinement-20261130">
-body{font-family:"Cormorant Garamond",Georgia,serif!important}
-body#at-premium-typography#at-premium-typography *:not(.approved-hero h1,.approved-hero h1 *,svg,svg *,code,pre,pre *){font-family:"Cormorant Garamond",Georgia,serif!important}
+body{font-family:"Manrope",Arial,sans-serif!important}
+body#at-premium-typography#at-premium-typography *:not(.approved-hero h1,.approved-hero h1 *,svg,svg *,code,pre,pre *){font-family:"Manrope",Arial,sans-serif!important}
 /* Keep the accessible control off-screen except on keyboard focus. */
 .at-video-toggle:not(:focus-visible){position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
 .at-video-toggle:focus-visible{position:relative!important}
@@ -648,6 +648,64 @@ body#at-premium-typography#at-premium-typography *:not(.approved-hero h1,.approv
 .catalog-calculator-card p,.catalog-calculator-card small{font-size:16px!important;color:#415b48!important}
 .catalog-calculator-card button{font-size:17px!important}
 @media(max-width:650px){.approved-hero .approved-hero__sub{font-size:18px!important}.approved-header .nav a,.approved-header .nav a.active{font-size:17px!important}#catalog .approved-catalog__panel{padding:16px!important}#catalog .stock-car-body{padding:16px!important}#catalog .approved-filter select{font-size:16px!important}#catalog .approved-catalog__count{font-size:14px!important}}
+
+/* Premium legible UI: Manrope everywhere except the approved hero headline. */
+@media screen{
+body#at-premium-typography{font-size:17px!important;line-height:1.6!important;--at-premium-ui:"Manrope",Arial,sans-serif}
+body#at-premium-typography .approved-header .nav a{font-size:clamp(13px,1vw,16px)!important;font-weight:650!important;letter-spacing:0!important}
+body#at-premium-typography .approved-header .phone-pill span{font-size:15px!important}
+body#at-premium-typography .opening-cinema>.approved-hero .approved-location{font-size:12px!important;letter-spacing:.13em!important}
+body#at-premium-typography .opening-cinema>.approved-hero .approved-hero__copy .approved-hero__sub{font-size:clamp(17px,1.35vw,22px)!important;line-height:1.65!important;font-weight:500!important}
+body#at-premium-typography .btn{font-size:16px!important;line-height:1.35!important}
+body#at-premium-typography main h2{font-weight:650!important;letter-spacing:-.035em!important;line-height:1.2!important}
+body#at-premium-typography main h3{line-height:1.35!important}
+body#at-premium-typography .kicker,body#at-premium-typography .commission-kicker,body#at-premium-typography .calc-kicker,body#at-premium-typography .reviews-heading span{font-size:12px!important;letter-spacing:.12em!important}
+body#at-premium-typography .approved-benefit{font-size:15px!important;line-height:1.45!important}
+body#at-premium-typography .import-strip-lead p,body#at-premium-typography .commission-feature .commission-lead,body#at-premium-typography .dkp-promo p,body#at-premium-typography .cta-grid p{font-size:17px!important;line-height:1.65!important}
+body#at-premium-typography .import-country-card h3{font-size:25px!important;font-weight:650!important}
+body#at-premium-typography .import-country-card p,body#at-premium-typography .import-country-card a{font-size:15px!important;line-height:1.5!important}
+body#at-premium-typography .import-country-card::before{font-size:11px!important}
+body#at-premium-typography #catalog .section-head h2{font-size:clamp(32px,3.8vw,54px)!important}
+body#at-premium-typography #catalog .section-head p{font-size:17px!important;line-height:1.6!important}
+body#at-premium-typography #catalog .approved-catalog__top h3{font-size:22px!important}
+body#at-premium-typography #catalog .approved-catalog__top p,body#at-premium-typography #catalog .approved-catalog__count{font-size:15px!important}
+body#at-premium-typography #catalog .approved-filter label{font-size:13px!important}
+body#at-premium-typography #catalog .approved-filter select{font-size:16px!important;min-width:0!important}
+body#at-premium-typography #catalog .approved-find{font-size:16px!important}
+body#at-premium-typography #catalog .approved-search-note{color:#e6dec9!important;font-size:14px!important}
+body#at-premium-typography #catalog .catalog-group__heading h3{font-size:clamp(24px,2.4vw,34px)!important}
+body#at-premium-typography #catalog .stock-car-title{font-size:clamp(20px,1.55vw,25px)!important;font-weight:700!important}
+body#at-premium-typography #catalog .stock-car-price{font-size:clamp(23px,1.9vw,29px)!important;font-weight:750!important;overflow-wrap:anywhere}
+body#at-premium-typography #catalog .stock-car-subtitle{font-size:15px!important}
+body#at-premium-typography #catalog .stock-car-spec span{font-size:13px!important}
+body#at-premium-typography #catalog .stock-car-spec b{font-size:15px!important}
+body#at-premium-typography #catalog .stock-car-actions a{font-size:14px!important;min-height:46px!important;line-height:1.35!important;white-space:normal!important}
+body#at-premium-typography #catalog .stock-empty p{font-size:16px!important}
+body#at-premium-typography .approved-feature h3,body#at-premium-typography .commission-feature .commission-step h3,body#at-premium-typography .site-process .step h3{font-size:19px!important;font-weight:700!important}
+body#at-premium-typography .approved-feature p,body#at-premium-typography .commission-feature .commission-step p,body#at-premium-typography .commission-feature .commission-bottom p,body#at-premium-typography .site-process .step p{font-size:15px!important;line-height:1.65!important}
+body#at-premium-typography .commission-feature .commission-step span{font-size:12px!important}
+body#at-premium-typography .reviews-locations .reviews-card h3,body#at-premium-typography .reviews-locations .map-card h3{font-size:22px!important}
+body#at-premium-typography .reviews-locations .reviews-card p,body#at-premium-typography .reviews-locations .map-card p{font-size:16px!important;line-height:1.6!important}
+body#at-premium-typography .reviews-locations .reviews-card a,body#at-premium-typography .reviews-locations .map-card a{font-size:14px!important}
+body#at-premium-typography .footer .footer-copy,body#at-premium-typography .footer .footer-links a,body#at-premium-typography .footer .footer-social a,body#at-premium-typography .footer .footer-bottom{font-size:14px!important;line-height:1.7!important}
+body#at-premium-typography .calc-field,body#at-premium-typography .calc-field input,body#at-premium-typography .calc-field select,body#at-premium-typography .calc-submit,body#at-premium-typography .calc-eligibility{font-size:16px!important;line-height:1.5!important}
+body#at-premium-typography .calc-field small,body#at-premium-typography .calc-rate-note,body#at-premium-typography .calc-disclaimer,body#at-premium-typography .calc-result__warning,body#at-premium-typography .calc-sources{font-size:14px!important;line-height:1.6!important}
+}
+@media screen and (min-width:651px) and (max-width:1399px){body#at-premium-typography #catalog .catalog-group__grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media screen and (min-width:651px) and (max-width:900px){body#at-premium-typography .catalog-layout{grid-template-columns:1fr!important}body#at-premium-typography .catalog-calculator-card{position:relative!important;top:auto!important}}
+@media screen and (max-width:650px){
+body#at-premium-typography .approved-header .phone-pill span{font-size:12px!important}
+body#at-premium-typography .approved-header .nav.open a{font-size:16px!important}
+body#at-premium-typography .opening-cinema>.approved-hero .approved-hero__copy .approved-hero__sub{font-size:17px!important}
+body#at-premium-typography .approved-benefit{font-size:13px!important}
+body#at-premium-typography .import-country-card h3{font-size:23px!important}
+body#at-premium-typography .import-country-card p,body#at-premium-typography .import-country-card a{font-size:14px!important}
+body#at-premium-typography .commission-feature .commission-steps{grid-template-columns:1fr!important}
+body#at-premium-typography #catalog .stock-car-title{font-size:22px!important}
+body#at-premium-typography #catalog .stock-car-price{font-size:26px!important}
+body#at-premium-typography #catalog .approved-filter select{font-size:15px!important}
+body#at-premium-typography #catalog .catalog-group__grid{grid-template-columns:1fr!important}
+}
 </style>
 </head>
 <body id="at-premium-typography">
