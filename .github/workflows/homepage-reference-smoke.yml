@@ -43,10 +43,11 @@ jobs:
           python3 - <<'PY'
           import urllib.request
           u="https://res-prod.buzzy.now/file-service/824838d9-a884-3427-8fbb-e61e0cf19e9e"
-          r=urllib.request.Request(u,method='HEAD')
+          r=urllib.request.Request(u,headers={'Range':'bytes=0-1023'})
           with urllib.request.urlopen(r,timeout=20) as x:
-              assert x.status==200 and 'video' in x.headers.get('Content-Type',''), (x.status,x.headers)
-          print('PASS user video CDN HEAD and content type')
+              assert x.status in (200,206) and 'video' in x.headers.get('Content-Type',''), (x.status,x.headers)
+              assert len(x.read(1024))>0
+          print('PASS user video CDN ranged GET and content type')
           PY
       - name: Browser smoke tests (no external submissions)
         run: |
