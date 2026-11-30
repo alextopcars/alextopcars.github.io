@@ -35,7 +35,7 @@
 <!-- Approved competitor-inspired reference 2026-11-30 -->
 
 
-<link rel="stylesheet" href="assets/homepage-clean.css?v=20261130-reference-exact6">
+<link rel="stylesheet" href="assets/homepage-clean.css?v=20261130-text-hero7">
 </head>
 <body id="at-premium-typography">
 <noscript><div><img src="https://mc.yandex.ru/watch/114014724" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
@@ -62,15 +62,8 @@
 </header>
 <main>
 <div class="opening-cinema">
-<div class="opening-video-layer" aria-hidden="true">
-  <canvas class="opening-ambient" id="openingAmbient" width="240" height="426"></canvas>
-  <video id="openingBackground" muted loop playsinline preload="none" poster="assets/homepage-media/hero-poster.jpg" data-src="assets/opening-background.mp4"></video>
-</div>
-
 <section class="approved-hero" id="home">
-<div class="reference-hero-art"><svg class="reference-hero-image" viewBox="805 176 843 350" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><image href="assets/homepage-media/approved-emerald-artwork.jpg" x="0" y="0" width="1648" height="928" preserveAspectRatio="none"/></svg></div>
-
-  <div class="container">
+<div class="container">
     <div class="approved-hero__copy">
       <div class="approved-location">ALEX.TOPCARS <span aria-hidden="true">/</span> БЕЛГОРОД · ВСЯ РОССИЯ</div>
       <h1><span class="hero-head-white">Автомобили из</span><span class="hero-head-gold">Кореи, Китая и Европы</span></h1>
@@ -80,8 +73,7 @@
         <a class="btn btn-gold" href="https://t.me/AlexTopCarsLeadBot?start=lead" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 10 2-5h10l2 5M3 11h18v7H3zM5 18v3m14-3v3M6 14h2m8 0h2"/></svg>Подобрать автомобиль <span aria-hidden="true">→</span></a>
         <a class="btn btn-outline" href="https://t.me/+79192826666" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 3 3 10l5 2 2 6 3-4 5 4zM8 12 21 3"/></svg>Написать в Telegram</a>
       </div>
-      <button class="opening-video-control" id="openingVideoControl" type="button" aria-label="Пауза видео" hidden>Ⅱ</button>
-    </div>
+      </div>
   </div>
 </section>
 
@@ -526,66 +518,6 @@ Promise.allSettled([
 <script src="assets/approved-home.js?v=showroom-1" defer></script>
 <script src="assets/auto-import-calculator.js?v=20261130-russia-only-v1" defer></script>
 <script src="assets/homepage-clean.js?v=20261130-clean1" defer></script>
-<script>
-(() => {
- const video = document.getElementById('openingBackground');
- const button = document.getElementById('openingVideoControl');
- const ambient = document.getElementById('openingAmbient');
- const context = ambient?.getContext('2d');
- let frame = null;
- function paintAmbient() {
-  frame = null;
-  if (!context || video.paused || video.ended || reducedMotion.matches || document.hidden) return;
-  if(video.readyState >= 2 && video.videoWidth && video.videoHeight){
-   const height=360,width=Math.max(1,Math.round(height*video.videoWidth/video.videoHeight));
-   if(ambient.width!==width||ambient.height!==height){ambient.width=width;ambient.height=height;}
-   context.drawImage(video,0,0,width,height);
-   ambient.classList.add('is-ready');
-  }
-  frame=requestAnimationFrame(paintAmbient);
- }
- function stopAmbient(){if(frame!==null)cancelAnimationFrame(frame);frame=null;}
- const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
- let visible = false;
- let pausedByVisitor = false;
 
- function updatePlayback() {
-  if (!visible || reducedMotion.matches || pausedByVisitor || document.hidden) {
-   video.pause();
-   return;
-  }
-  if (!video.hasAttribute('src')) video.src = video.dataset.src;
-  video.play().catch(() => {});
- }
-
- video.addEventListener('playing', () => {
-  if(frame===null)frame=requestAnimationFrame(paintAmbient);
-  button.hidden = false;
-  button.textContent = 'Ⅱ'; button.setAttribute('aria-label','Пауза видео');
- });
- video.addEventListener('pause', () => {
-  stopAmbient();
-  button.textContent = '▶'; button.setAttribute('aria-label','Включить видео');
- });
- button.addEventListener('click', () => {
-  pausedByVisitor = !video.paused;
-  updatePlayback();
- });
- reducedMotion.addEventListener('change', () => {
-  if (reducedMotion.matches) {button.hidden=true;stopAmbient();ambient?.classList.remove('is-ready');}
-  updatePlayback();
- });
- document.addEventListener('visibilitychange', updatePlayback);
- if ('IntersectionObserver' in window) {
-  new IntersectionObserver(([entry]) => {
-   visible = entry.isIntersecting;
-   updatePlayback();
-  }).observe(video.closest('.opening-cinema'));
- } else {
-  visible = true;
-  updatePlayback();
- }
-})();
-</script>
 </body>
 </html>

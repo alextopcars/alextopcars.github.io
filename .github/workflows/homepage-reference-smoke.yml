@@ -8,6 +8,7 @@ on:
       - feature/exact-logo-20261130
       - feature/heritage-destinations-20261130
       - feature/approved-emerald-reference-20261130
+      - feature/text-only-hero-20261130
   workflow_dispatch:
 permissions:
   contents: read
@@ -50,12 +51,3 @@ jobs:
               for i in range(0,len(s),4000):print('SITE_'+str(width)+':'+s[i:i+4000])
           PY
 
-      - name: Extract a real frame from existing hero video for review
-        run: |
-          command -v ffmpeg >/dev/null || (sudo apt-get update && sudo apt-get install -y ffmpeg)
-          ffmpeg -hide_banner -loglevel error -ss 1 -i assets/opening-background.mp4 -frames:v 1 -vf 'scale=1280:-2' -q:v 3 -y /tmp/hero-poster.jpg
-          python3 - <<'PY'
-          import base64
-          b=base64.b64encode(open('/tmp/hero-poster.jpg','rb').read()).decode()
-          for i in range(0,len(b),4000): print('HERO_FRAME:'+b[i:i+4000])
-          PY
