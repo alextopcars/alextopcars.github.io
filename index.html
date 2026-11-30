@@ -563,6 +563,24 @@ button,a{-webkit-tap-highlight-color:transparent}
 }
 .at-video-toggle[hidden]{display:none!important}
 .at-video-toggle:focus-visible{outline:2px solid #e8d1a2;outline-offset:3px}
+/* Desktop cinema: cover the full opening, keep original proportions. */
+@media(min-width:651px){
+  .opening-cinema > .at-opening-media video{
+    inset:0!important;width:100%!important;height:100%!important;
+    object-fit:cover!important;object-position:50% 54%!important;
+    filter:none!important;
+  }
+  .opening-cinema > .approved-hero{
+    min-height:100vh!important;min-height:100svh!important;
+  }
+  .opening-cinema > .at-opening-media::after{
+    background:linear-gradient(90deg,rgba(7,23,17,.83) 0%,rgba(7,23,17,.66) 25%,rgba(7,23,17,.25) 53%,rgba(7,23,17,.03) 82%),
+      linear-gradient(180deg,rgba(7,23,17,.16),transparent 30%,rgba(13,43,32,.14) 68%,rgba(13,43,32,.72) 100%);
+  }
+  .opening-cinema.at-video-ready::before{
+    background:linear-gradient(90deg,rgba(4,17,12,.18),transparent 65%)!important;
+  }
+}
 @media(max-width:650px){
   .opening-cinema > .at-opening-media video{width:100%!important;object-fit:contain!important;object-position:center center!important}
   .opening-cinema > .at-opening-media::after{
