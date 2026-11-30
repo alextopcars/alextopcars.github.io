@@ -19,11 +19,16 @@ const fs=require('node:fs');
    assert(await page.locator('.opening-ambient').count());
    assert(await page.locator('.cinema-fade').evaluate(el=>el.getBoundingClientRect().height>0));
    assert.equal(await page.locator('.ref-services').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(10, 43, 33)');
+   assert.equal(await page.locator('.brand .brand-wordmark').textContent(),'alex.topcars');
+   assert.equal(await page.locator('.approved-hero h1').evaluate(el=>getComputedStyle(el).fontStyle),'italic');
+   assert(await page.locator('.hero-work-description').isVisible());
+   assert(await page.locator('.import-country-card').count()===3);
+   if(width===1440)assert.equal(await page.locator('.phone-pill').evaluate(el=>getComputedStyle(el).fontSize),'45px');
    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);
    assert(!overflow,'Horizontal overflow at '+width);
    const columns=await page.locator('.catalog-group__grid').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
    assert.equal(columns,width<=600?1:width<=1100?2:3,'Grid columns at '+width);
-   if(width<=850){
+   if(width<=1190){
     await page.locator('#menuToggle').click();
     assert.equal(await page.locator('#menuToggle').getAttribute('aria-expanded'),'true');
     await page.keyboard.press('Escape');
