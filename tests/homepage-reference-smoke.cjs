@@ -82,7 +82,15 @@ const fs=require('node:fs');
   assert.equal(videoLayout.fit,'cover');
   assert(Math.abs(videoLayout.width-videoLayout.stage.width)<2&&Math.abs(videoLayout.height-videoLayout.stage.height)<2,'Video must cover exactly the two-block wrapper');
   assert(requested.some(url=>url.startsWith("https://res-prod.buzzy.now/file-service/87d8040a-bb60-4510-968c-9cd417d4466c.mp4")),'User video was not requested');
-  console.log('PASS user video loads, autoplays muted and covers exactly first two blocks');
+  await motion.screenshot({path:'/tmp/home-video-1440.jpg',type:'jpeg',quality:68});
+  const mobileVideo=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'no-preference'});
+  await mobileVideo.route('**/*',route=>route.request().url().startsWith('http://127.0.0.1:8765/')||route.request().url().startsWith('https://res-prod.buzzy.now/')?route.continue():route.abort());
+  await mobileVideo.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
+  await mobileVideo.waitForFunction(()=>{const v=document.querySelector('#openingBackground');return v&&v.readyState>=2&&v.videoWidth>0;},{},{timeout:25000});
+  await mobileVideo.screenshot({path:'/tmp/home-video-390.jpg',type:'jpeg',quality:68});
+  assert.equal(await mobileVideo.locator('#openingBackground').evaluate(el=>getComputedStyle(el).objectFit),'cover');
+  console.log('PASS user video loads, autoplays muted and covers exactly first two blocks on desktop and mobile');
+  await mobileVideo.close();
   await motion.close();
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exit(1)});

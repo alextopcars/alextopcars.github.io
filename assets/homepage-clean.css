@@ -51,3 +51,6 @@
 .opening-cinema>.approved-benefits-strip{position:relative;z-index:1}
 @media(max-width:600px){.opening-video{object-position:center 58%}.opening-cinema::after{background:linear-gradient(180deg,#061d1878 0%,#061d1840 34%,#061d1878 78%,#061d18b5 100%)}}
 @media(prefers-reduced-motion:reduce){.opening-video{display:none!important}.opening-cinema::after{background:linear-gradient(180deg,#061d18a6,#061d18b5)}}
+
+/* The benefits row now follows the video panel on a light surface. */
+.approved-benefits-strip{background:#f5f3ee;color:#18382d}.approved-benefit{color:#18382d}.approved-benefit span{color:#18382d}

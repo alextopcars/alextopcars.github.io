@@ -56,8 +56,8 @@ jobs:
           node tests/homepage-reference-smoke.cjs
           python3 - <<'PY'
           import base64
-          for width in (390,1440):
-              s=base64.b64encode(open('/tmp/home-'+str(width)+'.jpg','rb').read()).decode()
-              for i in range(0,len(s),4000):print('SITE_'+str(width)+':'+s[i:i+4000])
+          for name in ('home-390.jpg','home-1440.jpg','home-video-390.jpg','home-video-1440.jpg'):
+              s=base64.b64encode(open('/tmp/'+name,'rb').read()).decode()
+              for i in range(0,len(s),4000):print('SITE_'+name+':'+s[i:i+4000])
           PY
 
