@@ -563,12 +563,21 @@ button,a{-webkit-tap-highlight-color:transparent}
 }
 .at-video-toggle[hidden]{display:none!important}
 .at-video-toggle:focus-visible{outline:2px solid #e8d1a2;outline-offset:3px}
-/* Desktop cinema: cover the full opening, keep original proportions. */
+/* Desktop cinema: native-size focal video over a soft moving background. */
+.at-opening-backdrop{display:none}
 @media(min-width:651px){
+  .opening-cinema > .at-opening-media .at-opening-backdrop{
+    display:block;position:absolute;inset:0;width:100%;height:100%;
+    filter:blur(40px) saturate(.72);transform:scale(1.12);opacity:.66;
+    pointer-events:none;
+  }
   .opening-cinema > .at-opening-media video{
-    inset:0!important;width:100%!important;height:100%!important;
-    object-fit:cover!important;object-position:50% 54%!important;
+    inset:0 0 auto auto!important;width:min(720px,60%)!important;
+    height:100%!important;max-width:none!important;
+    object-fit:contain!important;object-position:center top!important;
     filter:none!important;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 12%,#000 94%,transparent 100%);
+    mask-image:linear-gradient(90deg,transparent 0%,#000 12%,#000 94%,transparent 100%);
   }
   .opening-cinema > .approved-hero{
     min-height:100vh!important;min-height:100svh!important;
@@ -622,7 +631,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 </header>
 <main>
 <div class="opening-cinema">
-<div class="at-opening-media" aria-hidden="true"><video id="atOpeningVideo" muted loop playsinline preload="none" data-src="assets/hero-opening.mp4" tabindex="-1"></video></div>
+<div class="at-opening-media" aria-hidden="true"><canvas class="at-opening-backdrop" id="atOpeningBackdrop" width="320" height="180"></canvas><video id="atOpeningVideo" muted loop playsinline preload="none" data-src="assets/hero-opening.mp4" tabindex="-1"></video></div>
 <section class="approved-hero" id="home">
   <div class="container">
     <div class="approved-hero__copy">
@@ -1059,6 +1068,27 @@ Promise.allSettled([
   if(!video||!button)return;
   const opening=video.closest('.opening-cinema');
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const backdrop=document.getElementById('atOpeningBackdrop');
+  const desktop=window.matchMedia('(min-width:651px)');
+  const ctx=backdrop&&backdrop.getContext('2d',{alpha:false});
+  let paintFrame=0,lastPaint=-Infinity;
+  function paintBackdrop(now){
+    if(!ctx||video.paused||reduced.matches||!desktop.matches){paintFrame=0;return;}
+    if(video.readyState>=2&&video.videoWidth&&now-lastPaint>=90){
+      const w=backdrop.width,h=backdrop.height;
+      const scale=Math.max(w/video.videoWidth,h/video.videoHeight);
+      const sw=w/scale,sh=h/scale;
+      ctx.drawImage(video,(video.videoWidth-sw)/2,(video.videoHeight-sh)*.54,sw,sh,0,0,w,h);
+      lastPaint=now;
+    }
+    paintFrame=requestAnimationFrame(paintBackdrop);
+  }
+  function stopBackdrop(){if(paintFrame)cancelAnimationFrame(paintFrame);paintFrame=0;}
+  function startBackdrop(){if(ctx&&desktop.matches&&!reduced.matches&&!video.paused&&!paintFrame)paintFrame=requestAnimationFrame(paintBackdrop);}
+  video.addEventListener('playing',startBackdrop);
+  video.addEventListener('pause',stopBackdrop);
+  video.addEventListener('error',stopBackdrop);
+  if(desktop.addEventListener)desktop.addEventListener('change',()=>{if(desktop.matches)startBackdrop();else stopBackdrop();});
   let manualPause=false;
   const reset=()=>{opening.classList.remove('at-video-ready');button.hidden=true;};
   const start=()=>{
