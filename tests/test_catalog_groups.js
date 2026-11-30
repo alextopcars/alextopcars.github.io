@@ -39,7 +39,10 @@ assert(output[1].items.filter(c=>c.status==='offer').every(c=>c.availabilityLabe
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 assert(html.includes('class="catalog-groups" id="stockGrid"'));
 assert(html.includes('assets/catalog-groups.js'));
-assert(html.includes('assets/catalog-groups.css'));
+assert(html.includes('assets/homepage-clean.css'));
+const css=fs.readFileSync(path.join(root,'assets/homepage-clean.css'),'utf8');
+assert(css.includes('.catalog-group__grid') && css.includes('.catalog-group__heading'));
+assert.equal((html.match(/<link[^>]+href="assets\/[^"\n]+\.css/g)||[]).length,1);
 assert(html.includes('window.__topcarsRenderGroupedCatalog=renderGroupedCatalog'));
 const script=fs.readFileSync(path.join(root,'assets/approved-home.js'),'utf8');
 assert(script.includes("typeof grouped === 'function') grouped(selected)"));
