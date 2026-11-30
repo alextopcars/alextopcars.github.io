@@ -525,6 +525,56 @@ button,a{-webkit-tap-highlight-color:transparent}
 @media screen and (max-width:360px){.hero-actions{grid-template-columns:1fr}.stock-car-actions a{font-size:13px}}
 
 </style>
+<style id="at-opening-video-v1">
+/* One continuous cinematic layer; the existing static background is the fallback. */
+.opening-cinema > .at-opening-media {
+  position:absolute!important;inset:0!important;z-index:0!important;
+  overflow:hidden!important;pointer-events:none!important;opacity:0;
+  transition:opacity .85s ease; background:#0d2b20;
+}
+.opening-cinema.at-video-ready > .at-opening-media {opacity:1}
+.opening-cinema > .at-opening-media video {
+  position:absolute!important;display:block!important;top:0!important;right:0!important;
+  width:66%!important;height:100%!important;max-width:none!important;
+  object-fit:cover!important;object-position:50% 45%!important;
+  filter:saturate(.88) contrast(1.03);
+}
+.opening-cinema > .at-opening-media::after {
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,#071711 0%,rgba(7,23,17,.95) 22%,rgba(7,23,17,.55) 48%,transparent 80%),
+  linear-gradient(180deg,rgba(7,23,17,.10),transparent 25%,rgba(13,43,32,.20) 65%,rgba(13,43,32,.72) 100%);
+}
+.opening-cinema.at-video-ready::before {
+  background:linear-gradient(90deg,rgba(4,17,12,.46),rgba(4,17,12,.12) 65%,rgba(4,17,12,.10)),
+  linear-gradient(180deg,rgba(4,17,12,.15),transparent 35%,rgba(4,17,12,.24))!important;
+}
+.opening-cinema.at-video-ready > .import-ad.order-destinations {
+  background:linear-gradient(180deg,rgba(5,31,22,.20),rgba(9,43,30,.66) 100%)!important;
+}
+.opening-cinema.at-video-ready > .cinema-fade {
+  height:clamp(150px,18vw,260px)!important;
+  background:linear-gradient(180deg,rgba(9,43,30,.66) 0%,rgba(37,71,55,.74) 25%,rgba(147,157,137,.86) 55%,rgba(246,244,238,.96) 83%,#f6f4ee 100%)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+.at-video-toggle {
+  position:relative;display:inline-flex;align-items:center;margin-top:18px;padding:8px 13px;
+  color:#fff8eb;background:rgba(7,23,17,.60);border:1px solid rgba(232,209,162,.45);
+  border-radius:999px;font:inherit;font-size:12px;cursor:pointer;
+}
+.at-video-toggle[hidden]{display:none!important}
+.at-video-toggle:focus-visible{outline:2px solid #e8d1a2;outline-offset:3px}
+@media(max-width:650px){
+  .opening-cinema > .at-opening-media video{width:100%!important;object-position:50% 45%!important}
+  .opening-cinema > .at-opening-media::after{
+    background:linear-gradient(180deg,rgba(7,23,17,.58) 0%,rgba(7,23,17,.38) 45%,rgba(7,23,17,.70) 100%);
+  }
+  .opening-cinema.at-video-ready::before{background:rgba(4,17,12,.23)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .opening-cinema > .at-opening-media{display:none!important;transition:none!important}
+  .at-video-toggle{display:none!important}
+}
+</style>
 </head>
 <body>
 <noscript><div><img src="https://mc.yandex.ru/watch/114014724" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
@@ -554,6 +604,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 </header>
 <main>
 <div class="opening-cinema">
+<div class="at-opening-media" aria-hidden="true"><video id="atOpeningVideo" muted loop playsinline preload="none" data-src="assets/hero-opening.mp4" tabindex="-1"></video></div>
 <section class="approved-hero" id="home">
   <div class="container">
     <div class="approved-hero__copy">
@@ -564,6 +615,7 @@ button,a{-webkit-tap-highlight-color:transparent}
         <a class="btn btn-gold" href="https://t.me/AlexTopCarsLeadBot?start=lead" target="_blank" rel="noopener">Оставить заявку <span aria-hidden="true">→</span></a>
         <a class="btn btn-outline" href="#catalog">Авто в наличии и под заказ <span aria-hidden="true">↗</span></a>
       </div>
+      <button class="at-video-toggle" id="atVideoToggle" type="button" aria-label="Приостановить фоновое видео" hidden>Ⅱ Пауза видео</button>
     </div>
   </div>
 </section>
@@ -982,5 +1034,36 @@ Promise.allSettled([
 <script src="assets/catalog-groups.js?v=20261129-v4" defer></script>
 <script src="assets/approved-home.js?v=20261129-v5" defer></script>
 <script src="assets/auto-import-calculator.js?v=20261130-russia-only-v1" defer></script>
+<script id="at-opening-video-init">
+(function(){
+  const video=document.getElementById('atOpeningVideo');
+  const button=document.getElementById('atVideoToggle');
+  if(!video||!button)return;
+  const opening=video.closest('.opening-cinema');
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  let manualPause=false;
+  const reset=()=>{opening.classList.remove('at-video-ready');button.hidden=true;};
+  const start=()=>{
+    if(reduced.matches||manualPause)return;
+    if(!video.getAttribute('src'))video.src=video.dataset.src;
+    video.muted=true;
+    video.play().catch(()=>{});
+  };
+  video.addEventListener('playing',()=>{opening.classList.add('at-video-ready');button.hidden=false;button.textContent='Ⅱ Пауза видео';button.setAttribute('aria-label','Приостановить фоновое видео');});
+  video.addEventListener('error',reset);
+  button.addEventListener('click',()=>{
+    if(video.paused){manualPause=false;start();}
+    else {manualPause=true;video.pause();button.textContent='▶ Воспроизвести видео';button.setAttribute('aria-label','Воспроизвести фоновое видео');}
+  });
+  const motionChange=()=>{if(reduced.matches){video.pause();reset();}else start();};
+  if(reduced.addEventListener)reduced.addEventListener('change',motionChange);
+  if('IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>{
+      if(entries[0].isIntersecting)start();else video.pause();
+    },{threshold:0});
+    observer.observe(opening);
+  }else start();
+})();
+</script>
 </body>
 </html>
