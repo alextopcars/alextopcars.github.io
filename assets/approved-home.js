@@ -77,7 +77,7 @@
     const card = document.createElement('div');card.className='stock-empty';
     const title=document.createElement('h3');title.textContent='По этим параметрам автомобили пока не найдены';
     const p=document.createElement('p');p.textContent='Оставьте запрос — я предложу подходящие варианты под заказ.';
-    const a=document.createElement('a');a.className='btn btn-gold';a.href='https://t.me/AlexTopCarsLeadBot?start=lead';a.target='_blank';a.rel='noopener';a.textContent='Подобрать под заказ ↗';
+    const a=document.createElement('a');a.className='btn btn-gold';a.href='https://t.me/+79192826666';a.target='_blank';a.rel='noopener';a.textContent='Подобрать под заказ ↗';
     card.append(title,p,a);list.appendChild(card);
   }
   function search(scroll) {
