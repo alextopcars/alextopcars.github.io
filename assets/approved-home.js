@@ -15,6 +15,8 @@
     status: document.getElementById('filterStatus')
   };
   if (!form || !list) return;
+  const viewSwitch = document.getElementById('catalogViewSwitch');
+  const viewButtons = [...(viewSwitch?.querySelectorAll('[data-catalog-view]') || [])];
   let cars = [];
   let ready = false;
   const carsWord = (n) => n % 10 === 1 && n % 100 !== 11 ? 'автомобиль' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'автомобиля' : 'автомобилей');
@@ -66,9 +68,8 @@
       if (p === 'under5' && price > 5000000) return false;
       if (p === 'over5' && price < 5000000) return false;
       if (c && String(car.country || car.origin || '').toLowerCase() !== c) return false;
-      // Unverified offers share the public stock catalogue but are clearly marked on each card.
-      if (s === 'stock' && !['stock','offer'].includes(String(car.status))) return false;
-      if (s && s !== 'stock' && String(car.status) !== s) return false;
+      const group = window.TopcarsCatalogGrouping?.classify(car) ?? (car.status === 'order' ? 'abroad' : 'stock');
+      if (s && group !== (s === 'order' ? 'abroad' : 'stock')) return false;
       return true;
     });
   }
@@ -80,9 +81,10 @@
     const a=document.createElement('a');a.className='btn btn-gold';a.href='https://t.me/+79192826666';a.target='_blank';a.rel='noopener';a.textContent='Подобрать под заказ ↗';
     card.append(title,p,a);list.appendChild(card);
   }
-  function search(scroll) {
+  function search(scroll, animate = false) {
     if (!ready) return;
     const selected=filterCars();
+    viewButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.catalogView === inputs.status?.value)));
     if (resultsCount) resultsCount.textContent=String(cars.length);
     if (listingCount) listingCount.textContent=selected.length ? 'Найдено: '+selected.length+' '+carsWord(selected.length) : 'Нет предложений по выбранным параметрам';
     window.__topcarsResetCatalogPages?.();
@@ -91,6 +93,10 @@
     if (selected.length && typeof grouped === 'function') grouped(selected);
     else if (selected.length && typeof renderer === 'function') list.replaceChildren(...selected.map(car=>renderer(car)));
     else showEmpty();
+    if (animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      list.getAnimations?.().forEach(animation => animation.cancel());
+      list.animate?.([{opacity:.55, transform:'translateY(5px)'}, {opacity:1, transform:'translateY(0)'}], {duration:220, easing:'ease-out'});
+    }
     if (searchNote) {
       searchNote.textContent=selected.length
         ? 'Найдено: '+selected.length+' '+carsWord(selected.length)+'. Нажмите на карточку, чтобы уточнить наличие.'
@@ -102,8 +108,15 @@
     cars=(Array.isArray(items)?items:[]).filter(car=>car && car.active===true &&
       ['stock','order','offer'].includes(car.status) && car.title &&
       (car.priceRub==null || (Number.isFinite(Number(car.priceRub)) && Number(car.priceRub)>0)));
-    ready=true;populate();search(false);
+    ready=true;populate();
+    if (viewSwitch) viewSwitch.hidden = !cars.length;
+    if (cars.length) search(false);
   }
+  viewButtons.forEach(button => button.addEventListener('click', () => {
+    if (!ready || !inputs.status || inputs.status.value === button.dataset.catalogView) return;
+    inputs.status.value = button.dataset.catalogView;
+    search(false, true);
+  }));
   if (inputs.brand) inputs.brand.addEventListener('change',updateModels);
   form.addEventListener('submit',e=>{e.preventDefault();search(true)});
   window.addEventListener('topcars:catalog-ready',e=>init(e.detail?.items||[]));

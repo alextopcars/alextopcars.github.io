@@ -1,0 +1,123 @@
+.approved-hero {
+  isolation: isolate;
+}
+
+.porsche-hero {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(65%, 960px);
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent, #000 32%);
+}
+
+.porsche-hero img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 60%;
+}
+
+.porsche-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #081711bd, transparent 66%),
+              linear-gradient(0deg, #111b15e8, transparent 36%);
+}
+
+.catalog-view-switch:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin: 0 0 1rem;
+}
+
+.catalog-view-switch button {
+  min-height: 44px;
+  padding: .45rem .95rem;
+  border: 1px solid #746347;
+  background: #fffefa;
+  color: #30291d;
+  border-radius: 100px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.catalog-view-switch button[aria-pressed="true"] {
+  background: #30271a;
+  color: #f7e3b9;
+}
+
+.catalog-view-switch button:focus-visible {
+  outline: 2px solid #60502e;
+  outline-offset: 3px;
+}
+
+.stock-car-swipe {
+  touch-action: pan-y pinch-zoom;
+}
+
+.stock-car-hover-preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.stock-car-hover-preview.is-loaded {
+  opacity: 1;
+}
+
+@media (max-width: 650px) {
+  .porsche-hero {
+    inset: auto 0 0;
+    width: 100%;
+    height: 54%;
+    mask-image: linear-gradient(transparent 2%, #000 30%);
+  }
+
+  .porsche-hero::after {
+    background: linear-gradient(0deg, #111b1566, transparent 60%);
+  }
+
+  body#at-premium-typography .opening-cinema > .approved-hero#home {
+    padding-bottom: clamp(200px, 57vw, 340px) !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .porsche-hero::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: linear-gradient(112deg, transparent 38%, #f6d38c33 49%, transparent 61%);
+    animation: porsche-light 1.4s ease-out .2s both;
+  }
+
+  .approved-hero__copy h1,
+  .approved-hero__sub {
+    animation: hero-copy-in .55s ease-out both;
+  }
+
+  .stock-car-hover-preview {
+    transition: opacity .2s ease-out;
+  }
+}
+
+@keyframes porsche-light {
+  from { opacity: 0; transform: translateX(-85%); }
+  40% { opacity: .85; }
+  to { opacity: 0; transform: translateX(85%); }
+}
+
+@keyframes hero-copy-in {
+  from { opacity: .65; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
