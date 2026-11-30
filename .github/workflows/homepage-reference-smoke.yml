@@ -9,6 +9,7 @@ on:
       - feature/heritage-destinations-20261130
       - feature/approved-emerald-reference-20261130
       - feature/text-only-hero-20261130
+      - feature/video-first-two-blocks-20261201
   workflow_dispatch:
 permissions:
   contents: read
@@ -39,6 +40,14 @@ jobs:
               assert pathlib.Path(unquote(p)).is_file(),p
           PY
           node --check /tmp/home-inline.js
+          python3 - <<'PY'
+          import urllib.request
+          u="https://res-prod.buzzy.now/file-service/824838d9-a884-3427-8fbb-e61e0cf19e9e"
+          r=urllib.request.Request(u,method='HEAD')
+          with urllib.request.urlopen(r,timeout=20) as x:
+              assert x.status==200 and 'video' in x.headers.get('Content-Type',''), (x.status,x.headers)
+          print('PASS user video CDN HEAD and content type')
+          PY
       - name: Browser smoke tests (no external submissions)
         run: |
           npm install --no-save --ignore-scripts playwright-core@1.51.1

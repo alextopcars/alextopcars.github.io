@@ -39,3 +39,15 @@
 
 /* Text-only first screen: keep country artwork and catalogue photos. */
 .opening-cinema{background:radial-gradient(ellipse at 50% 4%,#174737 0%,#0c3024 42%,#061e16 100%)}.opening-cinema::after{background:linear-gradient(180deg,transparent 70%,#041e1540)}.approved-hero{min-height:0;padding:clamp(40px,5vw,74px) 0 clamp(32px,4vw,54px);align-items:center;background:none}.approved-hero__copy{width:100%;max-width:1100px;margin-inline:auto;text-align:center;text-shadow:none}.approved-hero h1{margin-bottom:18px}.approved-hero__sub{align-items:center;margin-bottom:14px;text-shadow:none}.hero-work-description{max-width:720px;margin:0 auto 22px;text-shadow:none}.approved-hero__actions{justify-content:center}.approved-hero h1 span{display:block}@media(max-width:600px){.approved-hero{min-height:0;padding:36px 0 30px}.approved-hero__copy{width:100%}.approved-hero h1{font-size:clamp(32px,8.5vw,45px)}.approved-hero__actions{gap:8px}.hero-work-description{margin-bottom:17px}}
+
+/* User-provided portrait video spans only the first two homepage blocks. */
+.opening-cinema{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 4%,#174737 0%,#0c3024 42%,#061e16 100%)}
+.opening-video-layer{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,#173c30,#061e16)}
+.opening-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 72%;opacity:0;filter:saturate(.88) contrast(1.04);transition:opacity .7s ease}
+.opening-cinema.video-playing .opening-video{opacity:1}
+.opening-cinema::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#061d18a6 0%,#061d1860 35%,#061d1878 75%,#061d18b0 100%),linear-gradient(90deg,#061d1860,transparent 55%,#061d1860);pointer-events:none}
+.opening-cinema>.approved-hero,.opening-cinema>.order-destinations{position:relative;z-index:2}
+.opening-cinema>.cinema-fade{position:relative;z-index:3}
+.opening-cinema>.approved-benefits-strip{position:relative;z-index:1}
+@media(max-width:600px){.opening-video{object-position:center 58%}.opening-cinema::after{background:linear-gradient(180deg,#061d1878 0%,#061d1840 34%,#061d1878 78%,#061d18b5 100%)}}
+@media(prefers-reduced-motion:reduce){.opening-video{display:none!important}.opening-cinema::after{background:linear-gradient(180deg,#061d18a6,#061d18b5)}}
