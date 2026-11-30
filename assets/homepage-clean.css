@@ -15,7 +15,7 @@
 .header{height:var(--header);background:#082c21;background-image:linear-gradient(105deg,#031b13,#071d14 55%,#031b13);border-bottom:1px solid #d8b76e70;box-shadow:0 2px 18px #041a14b0}
 .header-inner{display:grid;grid-template-columns:1fr minmax(300px,1.3fr) 1fr;grid-template-rows:101px 51px;gap:0 14px;width:min(1520px,calc(100% - 72px))}
 .header .brand--reference{grid-column:2;grid-row:1;width:100%;max-width:420px;justify-self:center;align-items:center;min-width:0}
-.reference-logo-art{display:block;width:100%;height:auto;aspect-ratio:460/88;overflow:hidden;mix-blend-mode:screen;stroke:none;fill:none}
+.reference-logo-art{display:block;width:100%;height:auto;aspect-ratio:460/88;overflow:hidden;stroke:none;fill:none;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent),linear-gradient(180deg,transparent,#000 11%,#000 89%,transparent);mask-composite:intersect;-webkit-mask-composite:source-in}
 .reference-header-region{display:flex;align-items:center;gap:18px;grid-column:1;grid-row:1;white-space:nowrap;color:#fff9ed;font:600 clamp(12px,1.25vw,19px)/1.2 Onest,Arial,sans-serif}
 .reference-header-region span{display:flex;align-items:center;gap:8px}.reference-header-region svg{color:#e7c574;flex:none}.reference-header-region i{height:23px;width:1px;background:#d6b77580}
 .header .header-contacts{grid-row:1;grid-column:3;justify-content:flex-end;gap:14px}
