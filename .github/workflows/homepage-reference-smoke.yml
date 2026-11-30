@@ -1,0 +1,48 @@
+name: Homepage reference smoke test
+on:
+  push:
+    branches:
+      - feature/homepage-clean-reference-20261130
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Static and existing business logic checks
+        run: |
+          node --check assets/approved-home.js
+          node --check assets/catalog-groups.js
+          node --check assets/auto-import-calculator.js
+          node --check assets/homepage-clean.js
+          node tests/test_catalog_groups.js
+          python3 -m unittest discover -s tests -p test_telegram_catalog.py -v
+          python3 - <<'PY'
+          import pathlib,re
+          from html.parser import HTMLParser
+          from urllib.parse import unquote
+          h=pathlib.Path('index.html').read_text(encoding='utf8')
+          blocks=re.findall(r'<script(?:\s[^>]*)?>(.*?)</script>',h,re.S|re.I)
+          pathlib.Path('/tmp/home-inline.js').write_text('\n'.join(blocks),encoding='utf8')
+          assert len(re.findall(r'<link[^>]+href="assets/[^"]+\.css',h))==1
+          assert 'ym(114014724' in h and 'data/telegram-cars.json' in h
+          for p in re.findall(r'(?:src|href|poster)="(assets/[^"?#]+)"',h):
+              assert pathlib.Path(unquote(p)).is_file(),p
+          PY
+          node --check /tmp/home-inline.js
+      - name: Extract a real frame from existing hero video for review
+        run: |
+          ffmpeg -hide_banner -loglevel error -ss 1 -i assets/opening-background.mp4 -frames:v 1 -vf 'scale=1280:-2' -q:v 3 -y /tmp/hero-poster.jpg
+          python3 - <<'PY'
+          import base64
+          b=base64.b64encode(open('/tmp/hero-poster.jpg','rb').read()).decode()
+          for i in range(0,len(b),4000): print('HERO_FRAME:'+b[i:i+4000])
+          PY
+      - name: Browser smoke tests (no external submissions)
+        run: |
+          npm install --no-save --ignore-scripts playwright-core@1.51.1
+          python3 -m http.server 8765 > /tmp/home-server.log 2>&1 &
+          node tests/homepage-reference-smoke.cjs

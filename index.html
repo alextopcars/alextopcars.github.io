@@ -443,8 +443,8 @@ function renderStockCar(car){
 }
 /* Keep the order explicit even when Telegram changes its posting order. */
 const catalogPageSize=6;
-const catalogPageState={abroad:1,stock:1};
-window.__topcarsResetCatalogPages=()=>{catalogPageState.abroad=1;catalogPageState.stock=1;};
+const catalogPageState={abroad:1,stock:1,verify:1};
+window.__topcarsResetCatalogPages=()=>{catalogPageState.abroad=1;catalogPageState.stock=1;catalogPageState.verify=1;};
 function renderGroupedCatalog(items){
  stockGrid.replaceChildren();
  if(!items.length){renderStockEmpty();return;}
