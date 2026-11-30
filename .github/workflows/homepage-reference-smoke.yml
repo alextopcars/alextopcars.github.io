@@ -7,6 +7,7 @@ on:
       - feature/brand-editorial-20261130
       - feature/exact-logo-20261130
       - feature/heritage-destinations-20261130
+      - feature/approved-emerald-reference-20261130
   workflow_dispatch:
 permissions:
   contents: read
@@ -42,6 +43,12 @@ jobs:
           npm install --no-save --ignore-scripts playwright-core@1.51.1
           python3 -m http.server 8765 > /tmp/home-server.log 2>&1 &
           node tests/homepage-reference-smoke.cjs
+          python3 - <<'PY'
+          import base64
+          for width in (390,1440):
+              s=base64.b64encode(open('/tmp/home-'+str(width)+'.jpg','rb').read()).decode()
+              for i in range(0,len(s),4000):print('SITE_'+str(width)+':'+s[i:i+4000])
+          PY
 
       - name: Extract a real frame from existing hero video for review
         run: |
