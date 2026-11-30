@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - feature/homepage-clean-reference-20261130
+      - feature/forest-cinema-refinement-20261130
   workflow_dispatch:
 permissions:
   contents: read

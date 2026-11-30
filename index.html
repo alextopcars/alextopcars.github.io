@@ -35,7 +35,7 @@
 <!-- Approved competitor-inspired reference 2026-11-30 -->
 
 
-<link rel="stylesheet" href="assets/homepage-clean.css?v=20261130-clean1">
+<link rel="stylesheet" href="assets/homepage-clean.css?v=20261130-cinema2">
 </head>
 <body id="at-premium-typography">
 <noscript><div><img src="https://mc.yandex.ru/watch/114014724" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
@@ -62,11 +62,13 @@
 </header>
 <main>
 <div class="opening-cinema">
+<div class="opening-video-layer" aria-hidden="true">
+  <canvas class="opening-ambient" id="openingAmbient" width="240" height="426"></canvas>
+  <video id="openingBackground" muted loop playsinline preload="none" poster="assets/homepage-media/hero-poster.jpg" data-src="assets/opening-background.mp4"></video>
+</div>
 
 <section class="approved-hero" id="home">
-<div class="opening-video-layer" aria-hidden="true">
-  <video id="openingBackground" muted loop playsinline preload="none" poster="assets/homepage-media/hero-fallback.jpg" data-src="assets/opening-background.mp4"></video>
-</div>
+
   <div class="container">
     <div class="approved-hero__copy">
       <div class="approved-location">ALEX.TOPCARS <span aria-hidden="true">/</span> БЕЛГОРОД · ВСЯ РОССИЯ</div>
@@ -542,6 +544,21 @@ Promise.allSettled([
 (() => {
  const video = document.getElementById('openingBackground');
  const button = document.getElementById('openingVideoControl');
+ const ambient = document.getElementById('openingAmbient');
+ const context = ambient?.getContext('2d');
+ let frame = null;
+ function paintAmbient() {
+  frame = null;
+  if (!context || video.paused || video.ended || reducedMotion.matches || document.hidden) return;
+  if(video.readyState >= 2 && video.videoWidth && video.videoHeight){
+   const height=360,width=Math.max(1,Math.round(height*video.videoWidth/video.videoHeight));
+   if(ambient.width!==width||ambient.height!==height){ambient.width=width;ambient.height=height;}
+   context.drawImage(video,0,0,width,height);
+   ambient.classList.add('is-ready');
+  }
+  frame=requestAnimationFrame(paintAmbient);
+ }
+ function stopAmbient(){if(frame!==null)cancelAnimationFrame(frame);frame=null;}
  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
  let visible = false;
  let pausedByVisitor = false;
@@ -556,10 +573,12 @@ Promise.allSettled([
  }
 
  video.addEventListener('playing', () => {
+  if(frame===null)frame=requestAnimationFrame(paintAmbient);
   button.hidden = false;
   button.textContent = 'Ⅱ'; button.setAttribute('aria-label','Пауза видео');
  });
  video.addEventListener('pause', () => {
+  stopAmbient();
   button.textContent = '▶'; button.setAttribute('aria-label','Включить видео');
  });
  button.addEventListener('click', () => {
@@ -567,7 +586,7 @@ Promise.allSettled([
   updatePlayback();
  });
  reducedMotion.addEventListener('change', () => {
-  if (reducedMotion.matches) button.hidden = true;
+  if (reducedMotion.matches) {button.hidden=true;stopAmbient();ambient?.classList.remove('is-ready');}
   updatePlayback();
  });
  document.addEventListener('visibilitychange', updatePlayback);
@@ -575,7 +594,7 @@ Promise.allSettled([
   new IntersectionObserver(([entry]) => {
    visible = entry.isIntersecting;
    updatePlayback();
-  }).observe(video.closest('.approved-hero'));
+  }).observe(video.closest('.opening-cinema'));
  } else {
   visible = true;
   updatePlayback();
