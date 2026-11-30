@@ -74,7 +74,7 @@ const fs=require('node:fs');
   const videoLayout=await videoEl.evaluate(el=>({width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height,stage:el.closest('.opening-cinema').getBoundingClientRect(),fit:getComputedStyle(el).objectFit}));
   assert.equal(videoLayout.fit,'cover');
   assert(Math.abs(videoLayout.width-videoLayout.stage.width)<2&&Math.abs(videoLayout.height-videoLayout.stage.height)<2,'Video must cover exactly the two-block wrapper');
-  assert(requested.some(url=>url.startsWith("https://res-prod.buzzy.now/file-service/824838d9-a884-3427-8fbb-e61e0cf19e9e")),'User video was not requested');
+  assert(requested.some(url=>url.startsWith("https://res-prod.buzzy.now/file-service/87d8040a-bb60-4510-968c-9cd417d4466c.mp4")),'User video was not requested');
   console.log('PASS user video loads, autoplays muted and covers exactly first two blocks');
   await motion.close();
  }finally{await browser.close()}
