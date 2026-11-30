@@ -526,81 +526,10 @@ button,a{-webkit-tap-highlight-color:transparent}
 
 </style>
 <style id="at-opening-video-v1">
-/* One continuous cinematic layer; the existing static background is the fallback. */
-.opening-cinema > .at-opening-media {
-  position:absolute!important;inset:0!important;z-index:0!important;
-  overflow:hidden!important;pointer-events:none!important;opacity:0;
-  transition:opacity .85s ease; background:#0d2b20;
-}
-.opening-cinema.at-video-ready > .at-opening-media {opacity:1}
-.opening-cinema > .at-opening-media video {
-  position:absolute!important;display:block!important;top:0!important;right:0!important;
-  width:100%!important;height:100%!important;max-width:none!important;
-  object-fit:contain!important;object-position:right center!important;
-  filter:saturate(.88) contrast(1.03);
-}
-.opening-cinema > .at-opening-media::after {
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(90deg,#071711 0%,rgba(7,23,17,.95) 22%,rgba(7,23,17,.55) 48%,transparent 80%),
-  linear-gradient(180deg,rgba(7,23,17,.10),transparent 25%,rgba(13,43,32,.20) 65%,rgba(13,43,32,.72) 100%);
-}
-.opening-cinema.at-video-ready::before {
-  background:linear-gradient(90deg,rgba(4,17,12,.46),rgba(4,17,12,.12) 65%,rgba(4,17,12,.10)),
-  linear-gradient(180deg,rgba(4,17,12,.15),transparent 35%,rgba(4,17,12,.24))!important;
-}
-.opening-cinema.at-video-ready > .import-ad.order-destinations {
-  background:linear-gradient(180deg,rgba(5,31,22,.20),rgba(9,43,30,.66) 100%)!important;
-}
-.opening-cinema.at-video-ready > .cinema-fade {
-  height:clamp(150px,18vw,260px)!important;
-  background:linear-gradient(180deg,rgba(9,43,30,.66) 0%,rgba(37,71,55,.74) 25%,rgba(147,157,137,.86) 55%,rgba(246,244,238,.96) 83%,#f6f4ee 100%)!important;
-  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
-}
-.at-video-toggle {
-  position:relative;display:inline-flex;align-items:center;margin-top:18px;padding:8px 13px;
-  color:#fff8eb;background:rgba(7,23,17,.60);border:1px solid rgba(232,209,162,.45);
-  border-radius:999px;font:inherit;font-size:12px;cursor:pointer;
-}
+/* Editorial portrait cinema. Do not upscale or crop the vertical source. */
+.at-video-toggle{position:relative;display:inline-flex;color:#fff8eb;background:#102f23;border:1px solid #c6a46a;border-radius:999px;padding:8px 13px;font:inherit;cursor:pointer}
 .at-video-toggle[hidden]{display:none!important}
 .at-video-toggle:focus-visible{outline:2px solid #e8d1a2;outline-offset:3px}
-/* Desktop cinema: native-size focal video over a soft moving background. */
-.at-opening-backdrop{display:none}
-@media(min-width:651px){
-  .opening-cinema > .at-opening-media .at-opening-backdrop{
-    display:block;position:absolute;inset:0;width:100%;height:100%;
-    filter:blur(40px) saturate(.72);transform:scale(1.12);opacity:.66;
-    pointer-events:none;
-  }
-  .opening-cinema > .at-opening-media video{
-    inset:0 0 auto auto!important;width:min(720px,60%)!important;
-    height:100%!important;max-width:none!important;
-    object-fit:contain!important;object-position:center top!important;
-    filter:none!important;
-    -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 12%,#000 94%,transparent 100%);
-    mask-image:linear-gradient(90deg,transparent 0%,#000 12%,#000 94%,transparent 100%);
-  }
-  .opening-cinema > .approved-hero{
-    min-height:100vh!important;min-height:100svh!important;
-  }
-  .opening-cinema > .at-opening-media::after{
-    background:linear-gradient(90deg,rgba(7,23,17,.83) 0%,rgba(7,23,17,.66) 25%,rgba(7,23,17,.25) 53%,rgba(7,23,17,.03) 82%),
-      linear-gradient(180deg,rgba(7,23,17,.16),transparent 30%,rgba(13,43,32,.14) 68%,rgba(13,43,32,.72) 100%);
-  }
-  .opening-cinema.at-video-ready::before{
-    background:linear-gradient(90deg,rgba(4,17,12,.18),transparent 65%)!important;
-  }
-}
-@media(max-width:650px){
-  .opening-cinema > .at-opening-media video{width:100%!important;object-fit:contain!important;object-position:center center!important}
-  .opening-cinema > .at-opening-media::after{
-    background:linear-gradient(180deg,rgba(7,23,17,.58) 0%,rgba(7,23,17,.38) 45%,rgba(7,23,17,.70) 100%);
-  }
-  .opening-cinema.at-video-ready::before{background:rgba(4,17,12,.23)!important}
-}
-@media(prefers-reduced-motion:reduce){
-  .opening-cinema > .at-opening-media{display:none!important;transition:none!important}
-  .at-video-toggle{display:none!important}
-}
 </style>
 <style id="at-premium-refinement-20261130">
 body{font-family:"Raleway",Arial,sans-serif!important}
@@ -761,6 +690,46 @@ body#at-premium-typography .calc-field,body#at-premium-typography .calc-field in
  body#at-premium-typography #catalog .stock-car-actions a{font-size:15px!important}
 }
 </style>
+<style id="at-import-film-layout-v2">
+body#at-premium-typography .opening-cinema>.approved-hero{min-height:90svh!important;padding:clamp(112px,10vw,148px) 0 52px!important}
+body#at-premium-typography .opening-cinema>.approved-hero>.container{display:grid!important;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr)!important;align-items:center!important;gap:clamp(24px,5vw,80px)!important;width:min(1440px,calc(100% - 96px))!important}
+body#at-premium-typography .opening-cinema>.approved-hero .approved-hero__copy{width:100%!important;max-width:820px!important}
+.at-hero-film{position:relative;justify-self:center;align-self:center;isolation:isolate;width:min(100%,385px);aspect-ratio:9/16;margin:0;overflow:hidden;border-radius:20px;border:1px solid #c6a46a88;background:radial-gradient(ellipse at 70% 25%,#365342,#091c14 78%);box-shadow:0 22px 70px #0006;line-height:0}
+.at-hero-film video{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:contain!important;object-position:center!important;filter:none!important;opacity:0;transition:opacity .5s ease}
+.at-hero-film.at-film-ready video{opacity:1}
+.at-hero-film .at-video-toggle:focus-visible{position:absolute!important;bottom:15px;left:15px;z-index:3;line-height:1.3}
+body#at-premium-typography .opening-cinema>.approved-hero.at-film-unavailable>.container{grid-template-columns:1fr!important}
+.at-hero-film[hidden]{display:none!important}
+body#at-premium-typography#at-premium-typography #import .import-strip-heading h2,
+body#at-premium-typography#at-premium-typography #import .import-strip-heading h2 em,
+body#at-premium-typography#at-premium-typography #import .import-country-card h3{font-family:"Cormorant Garamond",Georgia,serif!important;font-weight:600!important;letter-spacing:-.025em!important}
+body#at-premium-typography #import .import-strip-heading h2{font-size:clamp(38px,4.2vw,58px)!important}
+body#at-premium-typography #import .import-country-card h3{font-size:clamp(31px,3vw,40px)!important;color:#fff9ed!important}
+body#at-premium-typography #import .catalog-calculator-card{position:relative!important;top:auto!important;margin:26px 0 0!important;display:grid!important;grid-template-columns:minmax(0,1.4fr) minmax(230px,.8fr);column-gap:30px;row-gap:7px;align-items:center;padding:clamp(22px,3vw,34px)!important;background:linear-gradient(125deg,#faf7ed,#e9ebdf)!important;border-color:#c6a46a!important}
+body#at-premium-typography #import .catalog-calculator-card .calc-kicker,body#at-premium-typography #import .catalog-calculator-card h3,body#at-premium-typography #import .catalog-calculator-card p{grid-column:1;min-width:0;margin:0!important}
+body#at-premium-typography #import .catalog-calculator-card h3{font-size:clamp(25px,2.4vw,36px)!important;line-height:1.25!important}
+body#at-premium-typography #import .catalog-calculator-card button{grid-column:2;grid-row:1/3;min-height:54px!important;font-size:17px!important}
+body#at-premium-typography #import .catalog-calculator-card small{grid-column:2;grid-row:3;line-height:1.5!important;font-size:14px!important}
+body#at-premium-typography .opening-cinema>.cinema-fade{height:clamp(110px,13vw,185px)!important;background:linear-gradient(180deg,#0d2b20 0%,#506856 33%,#bcc5b6 71%,#f6f4ee 100%)!important;backdrop-filter:none!important}
+body#at-premium-typography #catalog .catalog-layout{grid-template-columns:minmax(0,1fr)!important}
+body#at-premium-typography #catalog .catalog-main-column{min-width:0!important;width:100%!important}
+@media(min-width:1050px){body#at-premium-typography #catalog .catalog-group__grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:900px){
+ body#at-premium-typography .opening-cinema>.approved-hero>.container{width:calc(100% - 44px)!important;gap:28px!important}
+ .at-hero-film{width:min(100%,310px)}
+}
+@media(max-width:650px){
+ body#at-premium-typography .opening-cinema>.approved-hero{min-height:0!important;padding:110px 0 35px!important}
+ body#at-premium-typography .opening-cinema>.approved-hero>.container{grid-template-columns:1fr!important;width:calc(100% - 38px)!important;gap:24px!important}
+ .at-hero-film{width:min(100%,285px);border-radius:16px}
+ body#at-premium-typography #import .import-strip-heading h2{font-size:37px!important}
+ body#at-premium-typography #import .import-country-card h3{font-size:32px!important}
+ body#at-premium-typography #import .catalog-calculator-card{grid-template-columns:1fr;padding:20px!important}
+ body#at-premium-typography #import .catalog-calculator-card button,body#at-premium-typography #import .catalog-calculator-card small{grid-column:1;grid-row:auto}
+ body#at-premium-typography #import .catalog-calculator-card button{margin-top:10px!important}
+}
+@media(prefers-reduced-motion:reduce){.at-hero-film video{transition:none!important}.at-video-toggle{display:none!important}}
+</style>
 </head>
 <body id="at-premium-typography">
 <noscript><div><img src="https://mc.yandex.ru/watch/114014724" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
@@ -790,7 +759,6 @@ body#at-premium-typography .calc-field,body#at-premium-typography .calc-field in
 </header>
 <main>
 <div class="opening-cinema">
-<div class="at-opening-media" aria-hidden="true"><canvas class="at-opening-backdrop" id="atOpeningBackdrop" width="320" height="180"></canvas><video id="atOpeningVideo" muted loop playsinline preload="none" data-src="assets/hero-opening.mp4" tabindex="-1"></video></div>
 <section class="approved-hero" id="home">
   <div class="container">
     <div class="approved-hero__copy">
@@ -801,8 +769,11 @@ body#at-premium-typography .calc-field,body#at-premium-typography .calc-field in
         <a class="btn btn-gold" href="https://t.me/AlexTopCarsLeadBot?start=lead" target="_blank" rel="noopener">Оставить заявку <span aria-hidden="true">→</span></a>
         <a class="btn btn-outline" href="#catalog">Авто в наличии и под заказ <span aria-hidden="true">↗</span></a>
       </div>
-      <button class="at-video-toggle" id="atVideoToggle" type="button" aria-label="Приостановить фоновое видео" hidden>Ⅱ Пауза видео</button>
     </div>
+    <figure class="at-hero-film" id="atHeroFilm" aria-label="Porsche — видеокомпозиция">
+      <video id="atOpeningVideo" muted loop playsinline preload="metadata" data-src="https://d2ol7oe51mr4n9.cloudfront.net/user_3KwfF8rets4xLY61zvvK7G2MV43/02bcf14e-690f-42b2-bb35-fb19cfaa8017.mp4" aria-hidden="true" tabindex="-1"></video>
+      <button class="at-video-toggle" id="atVideoToggle" type="button" aria-label="Приостановить видео" hidden>Ⅱ Пауза видео</button>
+    </figure>
   </div>
 </section>
 <section class="approved-benefits-strip" aria-label="Преимущества ALEX.TOPCARS">
@@ -826,6 +797,13 @@ body#at-premium-typography .calc-field,body#at-premium-typography .calc-field in
    <article class="import-country-card"><span class="import-country-card__flag" aria-hidden="true">🇨🇳</span><div><h3>Китай</h3><p>Современные модели и оснащение</p></div><a href="https://t.me/+79192826666" target="_blank" rel="noopener">Подобрать ↗</a></article>
    <article class="import-country-card"><span class="import-country-card__flag" aria-hidden="true">🇪🇺</span><div><h3>Европа</h3><p>Премиальные бренды и широкий выбор</p></div><a href="https://t.me/+79192826666" target="_blank" rel="noopener">Подобрать ↗</a></article>
   </div>
+  <aside class="catalog-calculator-card" aria-label="Калькулятор стоимости автомобиля">
+    <span class="calc-kicker">КАЛЬКУЛЯТОР РАСХОДОВ</span>
+    <h3>Сколько будет стоить автомобиль?</h3>
+    <p>Укажите марку, год и стоимость автомобиля — я покажу предварительный расчёт расходов при оформлении в России.</p>
+    <button type="button" data-open-calculator>Рассчитать стоимость <span aria-hidden="true">→</span></button>
+    <small>Предварительная оценка. Точную сумму я смогу назвать после проверки автомобиля, документов и условий ввоза.</small>
+   </aside>
  </div>
 </section>
 <div class="cinema-fade" aria-hidden="true"></div>
@@ -864,13 +842,6 @@ body#at-premium-typography .calc-field,body#at-premium-typography .calc-field in
   <p class="catalog-footnote">Объявления автоматически импортируются из <a href="https://t.me/alex_topcars" target="_blank" rel="noopener noreferrer">@alex_topcars</a>. Статус на карточке отражает текст публикации, а не проверку склада в реальном времени. Для части объявлений доступность нужно подтвердить до сделки. Цены, доступность и условия покупки подтверждаются лично.</p>
   <p class="catalog-sync-note" id="catalogSyncNote" role="status">Предложения Telegram обновляются автоматически; цену и наличие необходимо подтвердить перед покупкой.</p>
    </div>
-   <aside class="catalog-calculator-card" aria-label="Калькулятор стоимости автомобиля">
-    <span class="calc-kicker">КАЛЬКУЛЯТОР РАСХОДОВ</span>
-    <h3>Сколько будет стоить автомобиль?</h3>
-    <p>Укажите марку, год и стоимость автомобиля — я покажу предварительный расчёт расходов при оформлении в России.</p>
-    <button type="button" data-open-calculator>Рассчитать стоимость <span aria-hidden="true">→</span></button>
-    <small>Предварительная оценка. Точную сумму я смогу назвать после проверки автомобиля, документов и условий ввоза.</small>
-   </aside>
   </div>
  </div>
 </section>
@@ -1222,54 +1193,20 @@ Promise.allSettled([
 <script src="assets/auto-import-calculator.js?v=20261130-russia-only-v1" defer></script>
 <script id="at-opening-video-init">
 (function(){
-  const video=document.getElementById('atOpeningVideo');
-  const button=document.getElementById('atVideoToggle');
-  if(!video||!button)return;
-  const opening=video.closest('.opening-cinema');
-  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-  const backdrop=document.getElementById('atOpeningBackdrop');
-  const desktop=window.matchMedia('(min-width:651px)');
-  const ctx=backdrop&&backdrop.getContext('2d',{alpha:false});
-  let paintFrame=0,lastPaint=-Infinity;
-  function paintBackdrop(now){
-    if(!ctx||video.paused||reduced.matches||!desktop.matches){paintFrame=0;return;}
-    if(video.readyState>=2&&video.videoWidth&&now-lastPaint>=90){
-      const w=backdrop.width,h=backdrop.height;
-      const scale=Math.max(w/video.videoWidth,h/video.videoHeight);
-      const sw=w/scale,sh=h/scale;
-      ctx.drawImage(video,(video.videoWidth-sw)/2,(video.videoHeight-sh)*.54,sw,sh,0,0,w,h);
-      lastPaint=now;
-    }
-    paintFrame=requestAnimationFrame(paintBackdrop);
-  }
-  function stopBackdrop(){if(paintFrame)cancelAnimationFrame(paintFrame);paintFrame=0;}
-  function startBackdrop(){if(ctx&&desktop.matches&&!reduced.matches&&!video.paused&&!paintFrame)paintFrame=requestAnimationFrame(paintBackdrop);}
-  video.addEventListener('playing',startBackdrop);
-  video.addEventListener('pause',stopBackdrop);
-  video.addEventListener('error',stopBackdrop);
-  if(desktop.addEventListener)desktop.addEventListener('change',()=>{if(desktop.matches)startBackdrop();else stopBackdrop();});
-  let manualPause=false;
-  const reset=()=>{opening.classList.remove('at-video-ready');button.hidden=true;};
-  const start=()=>{
-    if(reduced.matches||manualPause)return;
-    if(!video.getAttribute('src'))video.src=video.dataset.src;
-    video.muted=true;
-    video.play().catch(()=>{});
-  };
-  video.addEventListener('playing',()=>{opening.classList.add('at-video-ready');button.hidden=false;button.textContent='Ⅱ Пауза видео';button.setAttribute('aria-label','Приостановить фоновое видео');});
-  video.addEventListener('error',reset);
-  button.addEventListener('click',()=>{
-    if(video.paused){manualPause=false;start();}
-    else {manualPause=true;video.pause();button.textContent='▶ Воспроизвести видео';button.setAttribute('aria-label','Воспроизвести фоновое видео');}
-  });
-  const motionChange=()=>{if(reduced.matches){video.pause();reset();}else start();};
-  if(reduced.addEventListener)reduced.addEventListener('change',motionChange);
-  if('IntersectionObserver' in window){
-    const observer=new IntersectionObserver(entries=>{
-      if(entries[0].isIntersecting)start();else video.pause();
-    },{threshold:0});
-    observer.observe(opening);
-  }else start();
+ const video=document.getElementById('atOpeningVideo'),panel=document.getElementById('atHeroFilm'),button=document.getElementById('atVideoToggle');
+ if(!video||!panel||!button)return;
+ const hero=panel.closest('.approved-hero'),motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let visible=false,manualPause=false,failed=false;
+ const updateControl=()=>{button.hidden=motion.matches||failed;button.textContent=video.paused?'▶ Воспроизвести видео':'Ⅱ Пауза видео';button.setAttribute('aria-label',video.paused?'Воспроизвести видео':'Приостановить видео');};
+ const sync=()=>{if(failed)return;if(visible&&!motion.matches&&!manualPause){video.muted=true;video.play().catch(()=>{});}else video.pause();updateControl();};
+ video.addEventListener('loadeddata',()=>{panel.classList.add('at-film-ready');updateControl();});
+ video.addEventListener('playing',updateControl);video.addEventListener('pause',updateControl);
+ video.addEventListener('error',()=>{failed=true;panel.hidden=true;hero.classList.add('at-film-unavailable');button.hidden=true;});
+ button.addEventListener('click',()=>{manualPause=!video.paused;sync();});
+ if(motion.addEventListener)motion.addEventListener('change',sync);
+ video.src=video.dataset.src;
+ if('IntersectionObserver' in window){new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync();},{threshold:.1}).observe(panel);}
+ else{visible=true;sync();}
 })();
 </script>
 </body>
