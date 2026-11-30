@@ -1,31 +1,58 @@
-.approved-hero {
-  isolation: isolate;
+body#at-premium-typography {
+  --ref-ui: "Onest", Arial, sans-serif;
+  --ref-display: "Onest", Arial, sans-serif;
 }
 
-.porsche-hero {
-  position: absolute;
-  inset: 0 0 0 auto;
-  width: min(65%, 960px);
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-  mask-image: linear-gradient(90deg, transparent, #000 32%);
+body#at-premium-typography .opening-cinema > .approved-hero .approved-hero__copy h1,
+body#at-premium-typography .opening-cinema > .approved-hero .approved-hero__copy h1 span {
+  font-family: var(--ref-display) !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
 }
 
-.porsche-hero img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 60%;
+body#at-premium-typography .opening-cinema > .approved-hero .approved-hero__copy h1 {
+  font-size: clamp(36px, 4.6vw, 66px) !important;
+  line-height: 1.1 !important;
 }
 
-.porsche-hero::after {
-  content: "";
+.opening-video-layer {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, #081711bd, transparent 66%),
-              linear-gradient(0deg, #111b15e8, transparent 36%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.opening-video-layer video {
+  position: sticky;
+  top: 0;
+  display: block;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  object-fit: cover;
+  object-position: center 54%;
+}
+
+body#at-premium-typography .opening-cinema:has(.opening-video-layer)::before {
+  background: linear-gradient(90deg, #07130dde, #09171059),
+              linear-gradient(0deg, #0b1913a8, transparent 65%) !important;
+}
+
+.opening-video-control {
+  margin-top: 1rem;
+  min-height: 44px;
+  padding: .4rem .85rem;
+  border: 1px solid #e9d5ad9c;
+  border-radius: 100px;
+  color: #f5e8cb;
+  background: #111a16d9;
+  cursor: pointer;
+}
+
+.opening-video-control[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .opening-video-layer { display: none; }
 }
 
 .catalog-view-switch:not([hidden]) {
@@ -74,50 +101,6 @@
   opacity: 1;
 }
 
-@media (max-width: 650px) {
-  .porsche-hero {
-    inset: auto 0 0;
-    width: 100%;
-    height: 54%;
-    mask-image: linear-gradient(transparent 2%, #000 30%);
-  }
-
-  .porsche-hero::after {
-    background: linear-gradient(0deg, #111b1566, transparent 60%);
-  }
-
-  body#at-premium-typography .opening-cinema > .approved-hero#home {
-    padding-bottom: clamp(200px, 57vw, 340px) !important;
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .porsche-hero::before {
-    content: "";
-    position: absolute;
-    z-index: 1;
-    inset: 0;
-    background: linear-gradient(112deg, transparent 38%, #f6d38c33 49%, transparent 61%);
-    animation: porsche-light 1.4s ease-out .2s both;
-  }
-
-  .approved-hero__copy h1,
-  .approved-hero__sub {
-    animation: hero-copy-in .55s ease-out both;
-  }
-
-  .stock-car-hover-preview {
-    transition: opacity .2s ease-out;
-  }
-}
-
-@keyframes porsche-light {
-  from { opacity: 0; transform: translateX(-85%); }
-  40% { opacity: .85; }
-  to { opacity: 0; transform: translateX(85%); }
-}
-
-@keyframes hero-copy-in {
-  from { opacity: .65; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+  .stock-car-hover-preview { transition: opacity .2s ease-out; }
 }
