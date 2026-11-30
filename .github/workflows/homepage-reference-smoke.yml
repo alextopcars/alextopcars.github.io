@@ -42,7 +42,7 @@ jobs:
           node --check /tmp/home-inline.js
           python3 - <<'PY'
           import urllib.request
-          u="https://res-prod.buzzy.now/file-service/87d8040a-bb60-4510-968c-9cd417d4466c.mp4"
+          u="https://res-prod.buzzy.now/file-service/531f5f16-6b23-4e7d-8047-607a398b5b88.mp4"
           r=urllib.request.Request(u,headers={'Range':'bytes=0-1023','User-Agent':'Mozilla/5.0'})
           with urllib.request.urlopen(r,timeout=20) as x:
               assert x.status in (200,206) and 'video' in x.headers.get('Content-Type',''), (x.status,x.headers)
