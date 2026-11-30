@@ -1,4 +1,4 @@
-/* Node-only regression tests for ordering and status honesty. */
+/* Node-only regression tests for ordering and availability-label honesty. */
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
@@ -9,17 +9,19 @@ const examples=[
   {status:'stock',availabilityLabel:'В наличии за рубежом',title:'Склад за рубежом'},
   {status:'order',availabilityLabel:'Под заказ',title:'Заказ'}
 ];
-assert.equal(classify(examples[0]),'verify');
+assert.equal(classify(examples[0]),'stock');
 assert.equal(classify(examples[1]),'stock');
 assert.equal(classify(examples[2]),'abroad');
 assert.equal(classify(examples[3]),'abroad');
 assert.equal(classify({status:'stock',availabilityLabel:'В наличии в Китае'}),'abroad');
-assert.equal(classify({status:'unknown',availabilityLabel:'Неизвестно'}),'verify');
+assert.equal(classify({status:'unknown',availabilityLabel:'Неизвестно'}),'stock');
 const rows=group(examples);
-assert.deepEqual(rows.map(x=>x.id),['abroad','stock','verify']);
+assert.deepEqual(rows.map(x=>x.id),['abroad','stock']);
 assert.deepEqual(rows.map(x=>x.items.map(y=>y.title)),
-  [['Склад за рубежом','Заказ'],['Местный склад'],['Предложение']]);
+  [['Склад за рубежом','Заказ'],['Предложение','Местный склад']]);
 assert.equal(rows.reduce((n,x)=>n+x.items.length,0),examples.length);
+assert.equal(rows[1].items[0].availabilityLabel,'Наличие уточняется');
+
 const root=path.join(__dirname,'..');
 const manual=JSON.parse(fs.readFileSync(path.join(root,'data/cars.json'),'utf8'));
 const telegram=JSON.parse(fs.readFileSync(path.join(root,'data/telegram-cars.json'),'utf8'));
@@ -30,8 +32,10 @@ assert.equal(new Set(output.flatMap(x=>x.items.map(c=>c.sourceId||c.title))).siz
   output.flatMap(x=>x.items).length);
 assert(output[0].items.every(c=>c.status==='order'||
   (c.status==='stock' && /(?:за рубежом|за границей|в китае|в корее|в европе)/i.test(c.availabilityLabel||''))));
-assert(output[1].items.every(c=>c.status==='stock'&&!/(?:за рубежом|за границей|в китае|в корее|в европе)/i.test(c.availabilityLabel||'')));
-assert(output[2].items.every(c=>c.status!=='stock'&&c.status!=='order'));
+assert(output[1].items.every(c=>(c.status==='stock'||c.status==='offer')&&
+  !/(?:за рубежом|за границей|в китае|в корее|в европе)/i.test(c.availabilityLabel||'')));
+assert(output[1].items.filter(c=>c.status==='offer').every(c=>c.availabilityLabel==='Наличие уточняется'));
+
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 assert(html.includes('class="catalog-groups" id="stockGrid"'));
 assert(html.includes('assets/catalog-groups.js'));
@@ -39,4 +43,4 @@ assert(html.includes('assets/catalog-groups.css'));
 assert(html.includes('window.__topcarsRenderGroupedCatalog=renderGroupedCatalog'));
 const script=fs.readFileSync(path.join(root,'assets/approved-home.js'),'utf8');
 assert(script.includes("typeof grouped === 'function') grouped(selected)"));
-console.log('Catalog grouping verified:',output.map(g=>g.title+': '+g.items.length).join(' → '));
+console.log('Catalog grouping and availability labels verified:',output.map(g=>g.title+': '+g.items.length).join(' → '));

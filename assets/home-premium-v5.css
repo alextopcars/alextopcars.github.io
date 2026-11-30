@@ -5,7 +5,6 @@
 .approved-header .phone-pill:hover,.approved-header .phone-pill:hover span{color:#f1d29a!important}
 .approved-header .phone-pill{border-color:rgba(215,177,109,.42)!important}
 .opening-cinema{position:relative;isolation:isolate;overflow:visible;background:#0d2119}
-.opening-cinema>#heroBackgroundVideo{position:sticky!important;top:0!important;z-index:0!important;display:block;width:100%!important;height:100svh!important;max-height:100svh!important;object-fit:cover!important;object-position:center center!important;filter:none!important;opacity:1!important;transform:none!important;backdrop-filter:none!important}
 .opening-cinema>.approved-hero{position:relative;z-index:1;margin-top:-100svh!important;min-height:100svh;background:transparent!important}
 .opening-cinema>.approved-hero .container{position:relative;z-index:1;min-height:calc(100svh - 135px);display:flex;align-items:center}
 .opening-cinema>.approved-hero .approved-hero__copy{
@@ -59,7 +58,7 @@
 .approved-calc-dialog::backdrop{background:rgba(5,18,12,.72)}
 .calc-dialog-header{position:relative;padding:clamp(24px,3vw,38px);background:linear-gradient(125deg,#102d20,#1a4934);color:#fff7e8}
 .calc-dialog-header .calc-kicker{display:block;color:#e4bd7b;font:800 10px/1.4 Manrope,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
-.calc-dialog-header h2{margin:10px 48px 10px 0;color:#fff2d9;font:500 clamp(29px,4vw,43px)/1.12 "Playfair Display",Georgia,serif}
+.calc-dialog-header h2{margin:10px 48px 10px 0;color:#fff2d9;font:500 clamp(29px,4vw,43px)/1.12 "Cormorant Garamond",Georgia,serif}
 .calc-dialog-header p{max-width:740px;margin:0;color:#e3e7dd;font:500 13px/1.65 Manrope,Arial,sans-serif}
 .calc-dialog-close{position:absolute;right:18px;top:18px;width:42px;height:42px;border:1px solid rgba(255,255,255,.32);border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:23px;cursor:pointer}
 .auto-import-form{padding:clamp(18px,2.7vw,34px)}
