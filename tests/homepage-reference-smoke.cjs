@@ -50,5 +50,16 @@ const fs=require('node:fs');
    console.log('PASS viewport '+width+', catalogue, menu, estimate dialog, no JS errors');
    await page.close();
   }
+  const motion=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
+  await motion.route('**/*',route=>route.request().url().startsWith('http://127.0.0.1:8765/')?route.continue():route.abort());
+  await motion.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
+  await motion.waitForFunction(()=>document.querySelector('#openingBackground').videoWidth>0 && document.querySelector('#openingAmbient').classList.contains('is-ready'),{},{timeout:20000});
+  const media=await motion.locator('#openingBackground').evaluate(el=>({fit:getComputedStyle(el).objectFit,center:el.getBoundingClientRect().left+el.getBoundingClientRect().width/2,viewport:innerWidth}));
+  assert.equal(media.fit,'contain');
+  assert(Math.abs(media.center-media.viewport/2)<2,'Video is not centered');
+  await motion.locator('#openingVideoControl').click();
+  assert(await motion.locator('#openingBackground').evaluate(el=>el.paused));
+  console.log('PASS centered video playback, ambient blur, pause');
+  await motion.close();
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exit(1)});
