@@ -62,7 +62,7 @@
 </header>
 <main>
 <div class="opening-cinema">
-<div class="opening-video-layer" aria-hidden="true"><video class="opening-video" id="openingBackground" muted loop playsinline preload="none" poster="https://res-prod.buzzy.now/file-service/cc2ffe7a-698f-4736-bb84-a2b9ee23b0cb.jpg" disablepictureinpicture data-src="https://res-prod.buzzy.now/file-service/87d8040a-bb60-4510-968c-9cd417d4466c.mp4"></video></div>
+<div class="opening-video-layer" aria-hidden="true"><video class="opening-video" id="openingBackground" autoplay muted loop playsinline preload="none" poster="https://res-prod.buzzy.now/file-service/cc2ffe7a-698f-4736-bb84-a2b9ee23b0cb.jpg" disablepictureinpicture data-src="https://res-prod.buzzy.now/file-service/87d8040a-bb60-4510-968c-9cd417d4466c.mp4"></video></div>
 <section class="approved-hero" id="home">
 <div class="container">
     <div class="approved-hero__copy">
@@ -539,6 +539,7 @@ Promise.allSettled([
     visible = entry.isIntersecting; if (visible) start(); else stop();
   }, {rootMargin:'120px 0px',threshold:0.01}) : null;
   if (observer) observer.observe(stage); else {visible=true;start();}
+  video.addEventListener('loadeddata',()=>stage.classList.add('video-playing'));
   video.addEventListener('playing',()=>stage.classList.add('video-playing'));
   video.addEventListener('error',()=>stage.classList.remove('video-playing'));
   document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
