@@ -8,3 +8,19 @@
 
 /* Uploaded brand artwork: preserve pixels; crop transparent padding only in layout. */
 .brand-upload-frame{display:block;width:100%;aspect-ratio:4.75;overflow:hidden;position:relative}.brand-upload{position:absolute;width:112%;max-width:none;height:auto;left:50%;top:50%;transform:translate(-50%,-50%)}.footer .brand-upload-frame{background:#082c21;border-radius:7px;padding:5px;aspect-ratio:4.3}.footer .brand-upload{width:100%}@media(max-width:600px){.header .brand{width:clamp(104px,35vw,170px);min-width:0}.header .brand-upload-frame{aspect-ratio:4.35}}
+
+/* Header-only layout for the approved gold AT and car logo. */
+:root{--header:132px}
+.header .brand--variant-two{width:clamp(220px,19vw,270px);min-width:0;gap:0}
+.header .brand--variant-two .brand-upload-frame{aspect-ratio:1344 / 600;overflow:visible;background:transparent}
+.header .brand--variant-two .brand-upload{position:static;width:100%;height:auto;max-width:100%;transform:none}
+@media(max-width:1190px){:root{--header:100px}.header .brand--variant-two{width:clamp(150px,20vw,185px)}}
+@media(max-width:600px){
+:root{--header:144px}
+.header .header-inner{display:grid;grid-template-columns:minmax(0,1fr) 44px;grid-template-rows:1fr 1fr;gap:0 12px}
+.header .brand--variant-two{grid-column:1/-1;grid-row:1;justify-self:center;width:clamp(142px,30vw,158px);align-items:center}
+.header .header-contacts{grid-column:1;grid-row:2;justify-self:center;margin:0}
+.header .phone-pill{font-size:clamp(17px,4.8vw,22px)}
+.header .menu-toggle{grid-column:2;grid-row:2;justify-self:end}
+.header .nav{top:100%}
+}
