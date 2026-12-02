@@ -1,5 +1,31 @@
 [
   {
+    "sourceId": "alex_topcars/491",
+    "sourceUrl": "https://t.me/alex_topcars/491",
+    "source": "telegram",
+    "postedAt": "2026-12-02",
+    "title": "Volkswagen Touareg",
+    "make": "Volkswagen",
+    "model": "Touareg",
+    "year": 2024,
+    "mileageKm": 27000,
+    "priceRub": null,
+    "priceNote": "Цена не указана в публикации — уточняйте перед заказом.",
+    "availabilityLabel": "В наличии",
+    "engine": "3.0",
+    "power": "286 л.с.",
+    "transmission": "",
+    "drive": "",
+    "images": [
+      "/images/telegram/491-0-c568bfa2cd75.jpg",
+      "/images/telegram/491-1-2881335fa2b9.jpg",
+      "/images/telegram/491-2-d16839d6dd88.jpg"
+    ],
+    "imageAlt": "Volkswagen Touareg, фото из публикации Telegram",
+    "active": true,
+    "status": "stock"
+  },
+  {
     "sourceId": "alex_topcars/478",
     "sourceUrl": "https://t.me/alex_topcars/478",
     "source": "telegram",
@@ -17,9 +43,9 @@
     "transmission": "Автомат",
     "drive": "Полный",
     "images": [
-      "/images/telegram/478-0-fe9c3d5c7a0c.jpg",
-      "/images/telegram/478-1-114022477d8d.jpg",
-      "/images/telegram/478-2-7c0ea90391e7.jpg"
+      "/images/telegram/478-0-05cc3619eb76.jpg",
+      "/images/telegram/478-1-52073a290568.jpg",
+      "/images/telegram/478-2-667866cfe53d.jpg"
     ],
     "imageAlt": "Honda CR-V, фото из публикации Telegram",
     "active": true,
@@ -43,9 +69,9 @@
     "transmission": "Автомат",
     "drive": "Передний",
     "images": [
-      "/images/telegram/470-0-a72e844bb6d8.jpg",
-      "/images/telegram/470-1-86bc68e99ad0.jpg",
-      "/images/telegram/470-2-9043e7f79bea.jpg"
+      "/images/telegram/470-0-1ee0f25c3b25.jpg",
+      "/images/telegram/470-1-fff4586bf12f.jpg",
+      "/images/telegram/470-2-ad1ef00ff473.jpg"
     ],
     "imageAlt": "Audi Q3 35TFCI, фото из публикации Telegram",
     "active": true,
@@ -69,9 +95,9 @@
     "transmission": "Автомат",
     "drive": "Передний",
     "images": [
-      "/images/telegram/460-0-896038f261f3.jpg",
-      "/images/telegram/460-1-3fe8504695d4.jpg",
-      "/images/telegram/460-2-9bddb38e4c09.jpg"
+      "/images/telegram/460-0-369b499a9411.jpg",
+      "/images/telegram/460-1-3bcae4f4a560.jpg",
+      "/images/telegram/460-2-a915640a09a9.jpg"
     ],
     "imageAlt": "Chevrolet Monza, фото из публикации Telegram",
     "active": true,
@@ -117,9 +143,9 @@
     "transmission": "",
     "drive": "",
     "images": [
-      "/images/telegram/448-0-aed1fdf36cbd.jpg",
-      "/images/telegram/448-1-2adcc4b57b48.jpg",
-      "/images/telegram/448-2-447e7502b7fc.jpg"
+      "/images/telegram/448-0-67237e1181af.jpg",
+      "/images/telegram/448-1-a2b4cf673a48.jpg",
+      "/images/telegram/448-2-d615cb17eaed.jpg"
     ],
     "imageAlt": "Geely Galaxy M7, фото из публикации Telegram",
     "active": true,
@@ -143,9 +169,9 @@
     "transmission": "",
     "drive": "",
     "images": [
-      "/images/telegram/439-0-851864f37411.jpg",
-      "/images/telegram/439-1-1aefba3be322.jpg",
-      "/images/telegram/439-2-e15fe1b975c0.jpg"
+      "/images/telegram/439-0-2c5d8195d918.jpg",
+      "/images/telegram/439-1-015c6b883e25.jpg",
+      "/images/telegram/439-2-f5d37774b3db.jpg"
     ],
     "imageAlt": "Mercedes Benz GLE Coupe, фото из публикации Telegram",
     "active": true,
@@ -169,9 +195,9 @@
     "transmission": "Автомат",
     "drive": "Полный",
     "images": [
-      "/images/telegram/428-0-bd9c8e137df0.jpg",
-      "/images/telegram/428-1-11df17b0f2a5.jpg",
-      "/images/telegram/428-2-ea8b9d112159.jpg"
+      "/images/telegram/428-0-62b92c8e1edf.jpg",
+      "/images/telegram/428-1-066d06efa38e.jpg",
+      "/images/telegram/428-2-f2fcef88967b.jpg"
     ],
     "imageAlt": "Audi A5L 40TFSI Quattro, фото из публикации Telegram",
     "active": true,
@@ -195,9 +221,9 @@
     "transmission": "Механика",
     "drive": "Полный",
     "images": [
-      "/images/telegram/419-0-8cf16268e53d.jpg",
-      "/images/telegram/419-1-d945e63f7662.jpg",
-      "/images/telegram/419-2-daae2aadba0f.jpg"
+      "/images/telegram/419-0-d0daf3830963.jpg",
+      "/images/telegram/419-1-ccc5cbedf91f.jpg",
+      "/images/telegram/419-2-d38d8005fc42.jpg"
     ],
     "imageAlt": "Nissan np300, фото из публикации Telegram",
     "active": true,
@@ -243,9 +269,9 @@
     "transmission": "Автомат",
     "drive": "Передний",
     "images": [
-      "/images/telegram/408-0-13422bd6f655.jpg",
-      "/images/telegram/408-1-4cb6862553ce.jpg",
-      "/images/telegram/408-2-4dd0154583ff.jpg"
+      "/images/telegram/408-0-904bd5adb83c.jpg",
+      "/images/telegram/408-1-406ec7df1629.jpg",
+      "/images/telegram/408-2-918047a79602.jpg"
     ],
     "imageAlt": "TOYOTA CAMRY 85, фото из публикации Telegram",
     "active": true,
@@ -269,9 +295,9 @@
     "transmission": "Автомат",
     "drive": "Полный",
     "images": [
-      "/images/telegram/393-0-876a58333bbf.jpg",
-      "/images/telegram/393-1-85f41e52e251.jpg",
-      "/images/telegram/393-2-de0fa427520d.jpg"
+      "/images/telegram/393-0-906a2236213b.jpg",
+      "/images/telegram/393-1-ab212ef692a7.jpg",
+      "/images/telegram/393-2-f9aeaadba965.jpg"
     ],
     "imageAlt": "Volkswagen Tiguan, фото из публикации Telegram",
     "active": true,
@@ -289,19 +315,19 @@
     "mileageKm": 122000,
     "priceRub": 890000,
     "priceNote": "Цена по публикации. Подтвердите стоимость и наличие перед оплатой.",
-    "availabilityLabel": "В наличии",
+    "availabilityLabel": "Наличие уточняется",
     "engine": "2.4",
     "power": "170 л.с.",
     "transmission": "Автомат",
     "drive": "Полный",
     "images": [
-      "/images/telegram/380-0-295b3f94fb67.jpg",
-      "/images/telegram/380-1-25b7849beada.jpg",
-      "/images/telegram/380-2-3f4c1277543e.jpg"
+      "/images/telegram/380-0-1e8b52c4b783.jpg",
+      "/images/telegram/380-1-aae5324f76b8.jpg",
+      "/images/telegram/380-2-f809a92af364.jpg"
     ],
     "imageAlt": "Mitsubishi Outlander, фото из публикации Telegram",
     "active": true,
-    "status": "stock"
+    "status": "offer"
   },
   {
     "sourceId": "alex_topcars/379",
@@ -343,9 +369,9 @@
     "transmission": "Автомат",
     "drive": "Передний",
     "images": [
-      "/images/telegram/369-0-df15634be37a.jpg",
-      "/images/telegram/369-1-42da92eb6192.jpg",
-      "/images/telegram/369-2-deddc713076b.jpg"
+      "/images/telegram/369-0-53d22d627dd5.jpg",
+      "/images/telegram/369-1-f940246f9029.jpg",
+      "/images/telegram/369-2-31fff71ca6b2.jpg"
     ],
     "imageAlt": "TOYOTA CAMRY, фото из публикации Telegram",
     "active": true,
@@ -369,9 +395,9 @@
     "transmission": "Автомат",
     "drive": "",
     "images": [
-      "/images/telegram/341-0-a1794d943dfa.jpg",
-      "/images/telegram/341-1-09a2b3f2ef46.jpg",
-      "/images/telegram/341-2-03891498daa9.jpg"
+      "/images/telegram/341-0-8327728f4a73.jpg",
+      "/images/telegram/341-1-867ebd86025d.jpg",
+      "/images/telegram/341-2-61d8dfcd2ee9.jpg"
     ],
     "imageAlt": "Hyundai Elantra, фото из публикации Telegram",
     "active": true,
@@ -395,9 +421,9 @@
     "transmission": "Автомат",
     "drive": "Полный",
     "images": [
-      "/images/telegram/328-0-8ac552346725.jpg",
-      "/images/telegram/328-1-8a23eaa2138d.jpg",
-      "/images/telegram/328-2-8d8db1223ff0.jpg"
+      "/images/telegram/328-0-94be3f3fbd92.jpg",
+      "/images/telegram/328-1-d1e4f5a3d2d5.jpg",
+      "/images/telegram/328-2-458724433a4d.jpg"
     ],
     "imageAlt": "KiA SORENTO, фото из публикации Telegram",
     "active": true,
@@ -421,9 +447,9 @@
     "transmission": "Автомат",
     "drive": "Задний",
     "images": [
-      "/images/telegram/309-0-8dad8898a234.jpg",
-      "/images/telegram/309-1-8103c5ac6c75.jpg",
-      "/images/telegram/309-2-0a8de9149120.jpg"
+      "/images/telegram/309-0-6d9c99adca8e.jpg",
+      "/images/telegram/309-1-714499755cf1.jpg",
+      "/images/telegram/309-2-1b7585b04c8d.jpg"
     ],
     "imageAlt": "BMW 320Li, фото из публикации Telegram",
     "active": true,
@@ -447,9 +473,9 @@
     "transmission": "Автомат",
     "drive": "Полный",
     "images": [
-      "/images/telegram/247-0-08eac0ad4690.jpg",
-      "/images/telegram/247-1-ded733a1ae65.jpg",
-      "/images/telegram/247-2-f1a56845148d.jpg"
+      "/images/telegram/247-0-53ddcbfe6dc4.jpg",
+      "/images/telegram/247-1-b0f8844f6b40.jpg",
+      "/images/telegram/247-2-566a8deba86f.jpg"
     ],
     "imageAlt": "GEELY MONJARO, фото из публикации Telegram",
     "active": true,
@@ -473,9 +499,9 @@
     "transmission": "Автомат",
     "drive": "Передний",
     "images": [
-      "/images/telegram/229-0-2824efb00ec2.jpg",
-      "/images/telegram/229-1-9cb8269a3787.jpg",
-      "/images/telegram/229-2-2870bf3f9427.jpg"
+      "/images/telegram/229-0-78537aadf9a3.jpg",
+      "/images/telegram/229-1-dd44a30a00d8.jpg",
+      "/images/telegram/229-2-7aec2c78cb43.jpg"
     ],
     "imageAlt": "Volkswagen Lavida 280TSI, фото из публикации Telegram",
     "active": true,
