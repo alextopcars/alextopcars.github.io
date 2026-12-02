@@ -66,3 +66,24 @@
 @media(max-width:600px){.opening-video{object-position:center 58%}.opening-cinema::after{background:linear-gradient(180deg,#061d1878 0%,#061d1840 34%,#061d1878 78%,#061d18b5 100%)}}
 @media(prefers-reduced-motion:reduce){.opening-video{display:none!important}.opening-cinema::after{background:linear-gradient(180deg,#061d18a6,#061d18b5)}}
 .approved-benefits-strip{background:#f5f3ee;color:#18382d}.approved-benefit{color:#18382d}.approved-benefit span{color:#18382d}
+
+
+/* Full-screen responsive hero video, 2026-12-02. */
+.opening-cinema>.approved-hero{min-height:calc(100vh - var(--header));min-height:max(520px,calc(100svh - var(--header)));padding-block:clamp(20px,5vh,56px)}
+.opening-video-layer{inset:0 0 auto;height:calc(100vh - var(--header));height:max(520px,calc(100svh - var(--header)))}
+.opening-video{object-fit:cover;object-position:50% 54%;filter:saturate(.96) contrast(1.04)}
+.opening-cinema::after{background:linear-gradient(90deg,#061d18bd 0%,#061d1878 36%,#061d181c 69%,#061d1842 100%),linear-gradient(0deg,#061d18a8 0%,#061d1818 44%,#061d1866 100%)}
+@media(max-width:600px){
+.opening-cinema>.approved-hero{min-height:calc(100vh - var(--header));min-height:max(570px,calc(100svh - var(--header)));padding:20px 0 34px;align-items:flex-start}
+.opening-video-layer{height:calc(100vh - var(--header));height:max(570px,calc(100svh - var(--header)))}
+.opening-video{object-position:50% 50%;filter:saturate(.96) contrast(1.04)}
+.opening-cinema::after{background:linear-gradient(180deg,#061d1878 0%,#061d183a 32%,#061d1875 66%,#061d18b8 100%),linear-gradient(90deg,#061d1850,transparent 54%,#061d1840)}
+}
+@media(max-width:600px) and (max-height:560px){
+.opening-cinema>.approved-hero{min-height:calc(100vh - var(--header));min-height:calc(100svh - var(--header));padding:8px 0 12px;align-items:center}
+.opening-video-layer{height:calc(100vh - var(--header));height:calc(100svh - var(--header))}
+.approved-hero h1{font-size:clamp(26px,5vh,36px);margin-bottom:8px}
+.approved-hero__sub{margin-bottom:8px}
+.hero-work-description{font-size:13px;margin-bottom:10px}
+.approved-hero__actions{gap:6px}
+}
