@@ -62,7 +62,7 @@
 </header>
 <main>
 <div class="opening-cinema">
-<div class="opening-video-layer" aria-hidden="true"><video class="opening-video" id="openingBackground" autoplay muted loop playsinline preload="none" poster="assets/homepage-media/hero-background-20261202-poster.png?v=20261202" disablepictureinpicture data-src="assets/homepage-media/hero-background-20261202.mp4?v=20261202"></video></div>
+<div class="opening-video-layer" aria-hidden="true"><video class="opening-video" id="openingBackground" autoplay muted loop playsinline preload="none" poster="assets/homepage-media/hero-background-20261203-poster.jpg?v=20261203" disablepictureinpicture data-src-desktop="assets/homepage-media/hero-background-20261203-1440x2560.mp4?v=20261203" data-src-mobile="assets/homepage-media/hero-background-20261203-mobile-720x1280.mp4?v=20261203"></video></div>
 <section class="approved-hero" id="home">
 <div class="container">
     <div class="approved-hero__copy">
@@ -528,10 +528,21 @@ Promise.allSettled([
   if (!video || !stage) return;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const saveData = navigator.connection?.saveData === true;
-  let visible = false, loaded = false;
+  const mobileViewport = window.matchMedia('(max-width: 700px)');
+  let visible = false, currentSrc = '';
+  const sourceForViewport = () => mobileViewport.matches ? video.dataset.srcMobile : video.dataset.srcDesktop;
   const start = () => {
     if (!visible || reducedMotion.matches || saveData || document.hidden) return;
-    if (!loaded) { video.src = video.dataset.src; video.load(); loaded = true; }
+    const source = sourceForViewport();
+    if (source && source !== currentSrc) {
+      const resumeAt = Number.isFinite(video.currentTime) ? video.currentTime : 0;
+      currentSrc = source;
+      video.src = source;
+      video.load();
+      if (resumeAt > 0) video.addEventListener('loadedmetadata', () => {
+        if (Number.isFinite(video.duration)) video.currentTime = Math.min(resumeAt, video.duration);
+      }, {once:true});
+    }
     video.play().then(() => stage.classList.add('video-playing')).catch(() => {});
   };
   const stop = () => video.pause();
@@ -545,6 +556,9 @@ Promise.allSettled([
   document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
   const motionChange=()=>reducedMotion.matches?stop():start();
   if(reducedMotion.addEventListener)reducedMotion.addEventListener('change',motionChange);else reducedMotion.addListener(motionChange);
+  if(mobileViewport.addEventListener) mobileViewport.addEventListener('change', () => {
+    if (currentSrc) { currentSrc = ''; start(); }
+  });
 })();
 </script>
 </body>
