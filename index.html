@@ -35,7 +35,7 @@
 <!-- Approved competitor-inspired reference 2026-11-30 -->
 
 
-<link rel="stylesheet" href="assets/homepage-clean.css?v=20261203-three-videos">
+<link rel="stylesheet" href="assets/homepage-clean.css?v=20261203-no-video">
 </head>
 <body id="at-premium-typography">
 <noscript><div><img src="https://mc.yandex.ru/watch/114014724" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
@@ -62,7 +62,7 @@
 </header>
 <main>
 <div class="opening-cinema">
-<div class="opening-video-layer" aria-hidden="true"><video class="opening-video adaptive-background-video" id="openingBackground" autoplay muted loop playsinline preload="none" poster="assets/homepage-media/hero-background-20261203-poster.jpg?v=20261203" disablepictureinpicture data-src-desktop="assets/homepage-media/hero-background-20261203-1440x2560.mp4?v=20261203" data-src-mobile="assets/homepage-media/hero-background-20261203-mobile-720x1280.mp4?v=20261203"></video></div>
+
 <section class="approved-hero" id="home">
 <div class="container">
     <div class="approved-hero__copy">
@@ -98,12 +98,8 @@
 </div><!-- /opening-cinema -->
 
 
-<div class="pre-catalog-video" aria-hidden="true">
- <div class="pre-catalog-video-layer"><video class="pre-catalog-video-background adaptive-background-video" id="preCatalogBackground" autoplay muted loop playsinline preload="none" poster="assets/homepage-media/hero-background-20261203-poster.jpg?v=20261203" disablepictureinpicture data-src-desktop="assets/homepage-media/hero-background-20261203-1440x2560.mp4?v=20261203" data-src-mobile="assets/homepage-media/hero-background-20261203-mobile-720x1280.mp4?v=20261203"></video></div>
-</div>
-
 <section class="section catalog" id="catalog">
- <div class="catalog-video-layer" aria-hidden="true"><video class="catalog-background-video adaptive-background-video" id="catalogBackground" autoplay muted loop playsinline preload="none" poster="assets/homepage-media/hero-background-20261203-poster.jpg?v=20261203" disablepictureinpicture data-src-desktop="assets/homepage-media/hero-background-20261203-1440x2560.mp4?v=20261203" data-src-mobile="assets/homepage-media/hero-background-20261203-mobile-720x1280.mp4?v=20261203"></video></div>
+ <div class="catalog-photo-layer" aria-hidden="true"></div>
  <div class="container">
   <div class="catalog-layout">
    <div class="catalog-main-column">
@@ -498,46 +494,6 @@ fetchStockFeed('data/cars.json').then(available=>{
 <script src="assets/auto-import-calculator.js?v=20261203-cbr-rates" defer></script>
 <script src="assets/homepage-clean.js?v=20261203-no-budget-bridge" defer></script>
 
-<script>
-(() => {
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const saveData = navigator.connection?.saveData === true;
-  const mobileViewport = window.matchMedia('(max-width: 700px)');
-  document.querySelectorAll('.adaptive-background-video').forEach(video => {
-    const stage = video.closest('.opening-cinema, .pre-catalog-video, #catalog');
-    if (!stage) return;
-    let visible = false, currentSrc = '';
-    const sourceForViewport = () => mobileViewport.matches ? video.dataset.srcMobile : video.dataset.srcDesktop;
-    const start = () => {
-      if (!visible || reducedMotion.matches || saveData || document.hidden) return;
-      const source = sourceForViewport();
-      if (source && source !== currentSrc) {
-        const resumeAt = Number.isFinite(video.currentTime) ? video.currentTime : 0;
-        currentSrc = source;
-        video.src = source;
-        video.load();
-        if (resumeAt > 0) video.addEventListener('loadedmetadata', () => {
-          if (Number.isFinite(video.duration)) video.currentTime = Math.min(resumeAt, video.duration);
-        }, {once:true});
-      }
-      video.play().then(() => stage.classList.add('video-playing')).catch(() => {});
-    };
-    const stop = () => video.pause();
-    const observer = 'IntersectionObserver' in window ? new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting; if (visible) start(); else stop();
-    }, {rootMargin:'120px 0px',threshold:0.01}) : null;
-    if (observer) observer.observe(stage); else {visible=true;start();}
-    video.addEventListener('loadeddata',()=>stage.classList.add('video-playing'));
-    video.addEventListener('playing',()=>stage.classList.add('video-playing'));
-    video.addEventListener('error',()=>stage.classList.remove('video-playing'));
-    document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
-    const motionChange=()=>reducedMotion.matches?stop():start();
-    if(reducedMotion.addEventListener)reducedMotion.addEventListener('change',motionChange);else reducedMotion.addListener(motionChange);
-    if(mobileViewport.addEventListener) mobileViewport.addEventListener('change', () => {
-      if (currentSrc) { currentSrc = ''; start(); }
-    });
-  });
-})();
-</script>
+
 </body>
 </html>
