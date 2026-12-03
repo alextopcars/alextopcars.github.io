@@ -684,3 +684,9 @@
 .import-delivery-timing__item b{color:#f3cf82}.import-delivery-timing__item strong{font-size:15px;font-weight:800}
 .import-delivery-timing small{grid-column:1/-1;color:rgba(255,249,237,.72);font-size:12px}
 @media(max-width:600px){.header .brand--reference{width:190px;max-width:85%}.header .header-contacts{display:flex;grid-row:2;grid-column:1;justify-content:center;gap:7px;max-width:100%;min-width:0}.header .header-contacts .social-link{display:grid;place-items:center;width:29px;height:29px}.header .header-contacts .social-link svg{width:18px;height:18px}.header .phone-pill{font-size:clamp(12px,3.8vw,15px);gap:4px}.header .phone-pill svg{width:14px;height:14px}.header .reference-contact-copy{align-items:center;gap:0}.import-delivery-timing{grid-template-columns:1fr;justify-items:center;text-align:center;padding:13px}.import-delivery-timing__item{width:100%;justify-content:space-between}.import-delivery-timing small{font-size:11px}}
+
+
+/* Compact the first screen so the process panel enters view sooner. */
+.opening-cinema>.approved-hero{min-height:max(440px,calc(68svh - var(--header)));padding-block:20px}
+@media(max-width:600px){.opening-cinema>.approved-hero{min-height:clamp(400px,calc(68svh - var(--header)),470px);padding:18px 0 16px}}
+@media(max-width:600px) and (max-height:560px){.opening-cinema>.approved-hero{min-height:calc(100svh - var(--header))}}
