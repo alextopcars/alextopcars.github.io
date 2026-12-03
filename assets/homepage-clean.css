@@ -388,3 +388,86 @@
 #autoImportCalculator .calc-result {
   background: rgba(241, 245, 238, 0.75);
 }
+
+/* Dark translucent surface for the order catalog. */
+#catalog.section.catalog .catalog-main-column {
+  padding: clamp(16px, 2.4vw, 32px);
+  border: 1px solid rgba(232, 195, 111, 0.34);
+  border-radius: 20px;
+  background: rgba(5, 31, 24, 0.76);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.2);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+#catalog .section-head h2 {
+  color: #fff9ed;
+}
+#catalog .section-head p {
+  color: rgba(255, 249, 237, 0.82);
+}
+#catalog .kicker {
+  color: #ebce93;
+}
+#catalog .approved-catalog__panel {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(232, 195, 111, 0.3);
+  color: #fff9ed;
+}
+#catalog .approved-catalog__top h3 {
+  color: #fff9ed;
+}
+#catalog .approved-catalog__top p,
+#catalog .approved-catalog__count,
+#catalog .approved-filter label,
+#catalog .approved-search-note,
+#catalog .inventory-bar,
+#catalog .catalog-group__heading p,
+#catalog .catalog-group__count,
+#catalog .catalog-footnote,
+#catalog .catalog-sync-note {
+  color: rgba(255, 249, 237, 0.82);
+}
+#catalog .approved-catalog__filters select {
+  background: rgba(255, 253, 249, 0.94);
+  color: var(--ink);
+}
+#catalog .ref-reset-filter,
+#catalog .inventory-channel-link,
+#catalog .catalog-footnote a {
+  color: #f0d18a;
+}
+#catalog .inventory-live-dot {
+  background: #e8c36f;
+}
+#catalog .stock-empty {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(232, 195, 111, 0.3);
+  color: #fff9ed;
+}
+#catalog .stock-empty h3 {
+  color: #fff9ed;
+}
+#catalog .stock-empty p {
+  color: rgba(255, 249, 237, 0.86);
+}
+#catalog .btn-outline-dark {
+  border-color: rgba(255, 249, 237, 0.72);
+  background: rgba(5, 31, 24, 0.4);
+  color: #fff9ed;
+}
+#catalog .catalog-group__heading h3 {
+  color: #fff9ed;
+}
+@media (max-width: 600px) {
+  #catalog.section.catalog .catalog-main-column {
+    padding: 16px 12px;
+    border-radius: 16px;
+  }
+  #catalog .approved-catalog__top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  #catalog .approved-catalog__count {
+    white-space: nowrap;
+  }
+}
