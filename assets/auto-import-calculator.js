@@ -20,7 +20,6 @@
   const text = (name) => String($(name)?.value || '').trim();
   const validNumber = (name) => Number.isFinite(num(name)) && num(name) > 0;
   const targetCurrency = () => 'RUB';
-  const botUrl = 'https://t.me/AlexTopCarsLeadBot?start=lead';
   const personalUrl = 'https://t.me/+79192826666?text=';
   let cbrData = null;
   let cbrLoadState = 'loading';
@@ -305,7 +304,6 @@
     result.hidden = false;
     const message = makeQuoteText(data);
     quoteLink.href = personalUrl + encodeURIComponent(message);
-    quoteLink.dataset.fallback = botUrl;
     quoteLink.title = 'Открыть личные сообщения Telegram по номеру +7 919 282-66-66';
     return {total,complete,data};
   }
@@ -341,11 +339,4 @@
   updateVisibility();
   loadCbrRates();
 
-  quoteLink.addEventListener('click', (event) => {
-    // Phone deep links depend on the recipient's Telegram privacy settings; preserve a bot fallback.
-    if (!quoteLink.href || quoteLink.href === personalUrl) {
-      event.preventDefault();
-      window.open(botUrl, '_blank', 'noopener');
-    }
-  });
 })();
