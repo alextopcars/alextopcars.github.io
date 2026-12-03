@@ -20,5 +20,36 @@
     "drive": "Передний",
     "priceRub": 2850000,
     "priceNote": "В наличии — актуальность цены уточняется перед сделкой"
+  },
+  {
+    "title": "Kia Seltos",
+    "make": "Kia",
+    "model": "Seltos",
+    "images": [
+      "/assets/homepage-media/kia-seltos/photo_1_kia_seltos_catalog.jpg",
+      "/assets/homepage-media/kia-seltos/photo_2_kia_seltos_catalog.jpg",
+      "/assets/homepage-media/kia-seltos/photo_3_kia_seltos_catalog.jpg",
+      "/assets/homepage-media/kia-seltos/photo_4_kia_seltos_catalog.jpg",
+      "/assets/homepage-media/kia-seltos/photo_5_kia_seltos_catalog.jpg",
+      "/assets/homepage-media/kia-seltos/photo_6_kia_seltos_catalog.jpg",
+      "/assets/homepage-media/kia-seltos/photo_7_kia_seltos_catalog.jpg",
+      "/assets/homepage-media/kia-seltos/photo_8_kia_seltos_catalog.jpg",
+      "/assets/homepage-media/kia-seltos/photo_9_kia_seltos_catalog.jpg"
+    ],
+    "imageAlt": "Белый Kia Seltos 1.5, пример автомобиля под заказ",
+    "active": true,
+    "status": "order",
+    "year": 2026,
+    "mileageKm": 0,
+    "engine": "1.5",
+    "power": "115 л.с.",
+    "fuel": "Бензин",
+    "transmission": "Вариатор (CVT)",
+    "drive": "Передний",
+    "condition": "Новый",
+    "color": "Белый",
+    "deliveryTime": "До 14 дней",
+    "priceRub": null,
+    "priceNote": "Срок, комплектацию и условия заказа подтвердим перед покупкой"
   }
 ]
