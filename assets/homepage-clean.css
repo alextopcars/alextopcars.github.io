@@ -216,3 +216,27 @@
     font-size: 16px !important;
   }
 }
+
+/* Place the translucent process panel above the country cards. */
+.opening-cinema > #how.site-process {
+  position: relative;
+  z-index: 2;
+  padding: 18px 0 20px;
+  background: transparent;
+}
+.opening-cinema > #how .reference-process {
+  background: rgba(247, 244, 237, 0.84) !important;
+  border: 1px solid rgba(255, 255, 255, 0.56);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 26px rgba(4, 20, 14, 0.18);
+}
+@media (max-width: 600px) {
+  .opening-cinema > #how.site-process {
+    padding: 10px 0 16px;
+  }
+  .opening-cinema > #how .reference-process {
+    background: rgba(247, 244, 237, 0.88) !important;
+    padding: 18px 14px;
+  }
+}
