@@ -527,6 +527,11 @@
 #catalog .catalog-intro-actions .btn {
   white-space: nowrap;
 }
+#catalog .catalog-group__grid:has(> .stock-car-card:only-child),
+#catalog .stock-grid:has(> .stock-car-card:only-child) {
+  grid-template-columns: minmax(0, min(100%, 560px));
+  justify-content: center;
+}
 @media (max-width: 600px) {
   #catalog.section.catalog .catalog-main-column {
     padding: 16px 12px;
