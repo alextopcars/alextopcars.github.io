@@ -35,7 +35,7 @@
 <!-- Approved competitor-inspired reference 2026-11-30 -->
 
 
-<link rel="stylesheet" href="assets/homepage-clean.css?v=20261203-catalog-video-seltos">
+<link rel="stylesheet" href="assets/homepage-clean.css?v=20261203-three-videos">
 </head>
 <body id="at-premium-typography">
 <noscript><div><img src="https://mc.yandex.ru/watch/114014724" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
@@ -97,6 +97,10 @@
 <div class="cinema-fade" aria-hidden="true"></div>
 </div><!-- /opening-cinema -->
 
+
+<div class="pre-catalog-video" aria-hidden="true">
+ <div class="pre-catalog-video-layer"><video class="pre-catalog-video-background adaptive-background-video" id="preCatalogBackground" autoplay muted loop playsinline preload="none" poster="assets/homepage-media/hero-background-20261203-poster.jpg?v=20261203" disablepictureinpicture data-src-desktop="assets/homepage-media/hero-background-20261203-1440x2560.mp4?v=20261203" data-src-mobile="assets/homepage-media/hero-background-20261203-mobile-720x1280.mp4?v=20261203"></video></div>
+</div>
 
 <section class="section catalog" id="catalog">
  <div class="catalog-video-layer" aria-hidden="true"><video class="catalog-background-video adaptive-background-video" id="catalogBackground" autoplay muted loop playsinline preload="none" poster="assets/homepage-media/hero-background-20261203-poster.jpg?v=20261203" disablepictureinpicture data-src-desktop="assets/homepage-media/hero-background-20261203-1440x2560.mp4?v=20261203" data-src-mobile="assets/homepage-media/hero-background-20261203-mobile-720x1280.mp4?v=20261203"></video></div>
@@ -500,7 +504,7 @@ fetchStockFeed('data/cars.json').then(available=>{
   const saveData = navigator.connection?.saveData === true;
   const mobileViewport = window.matchMedia('(max-width: 700px)');
   document.querySelectorAll('.adaptive-background-video').forEach(video => {
-    const stage = video.closest('.opening-cinema, #catalog');
+    const stage = video.closest('.opening-cinema, .pre-catalog-video, #catalog');
     if (!stage) return;
     let visible = false, currentSrc = '';
     const sourceForViewport = () => mobileViewport.matches ? video.dataset.srcMobile : video.dataset.srcDesktop;
