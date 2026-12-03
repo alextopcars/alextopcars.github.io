@@ -458,6 +458,21 @@
 #catalog .catalog-group__heading h3 {
   color: #fff9ed;
 }
+#catalog .catalog-intro-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 610px;
+}
+#catalog .catalog-intro-actions p a {
+  color: #f0d18a;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#catalog .catalog-intro-actions .btn {
+  white-space: nowrap;
+}
 @media (max-width: 600px) {
   #catalog.section.catalog .catalog-main-column {
     padding: 16px 12px;
@@ -469,5 +484,21 @@
   }
   #catalog .approved-catalog__count {
     white-space: nowrap;
+  }
+  #catalog .catalog-intro-actions {
+    max-width: none;
+  }
+  #catalog .catalog-intro-actions .btn {
+    white-space: normal;
+  }
+}
+
+/* A slight pullback keeps the portrait footage comfortably inside the stage. */
+.opening-video {
+  transform: scale(0.97);
+}
+@media (max-width: 600px) {
+  .opening-video {
+    transform: scale(0.985);
   }
 }

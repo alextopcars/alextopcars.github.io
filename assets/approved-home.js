@@ -78,7 +78,7 @@
     const card = document.createElement('div');card.className='stock-empty';
     const title=document.createElement('h3');title.textContent='Примеров под заказ по этим параметрам пока нет';
     const p=document.createElement('p');p.textContent='Оставьте заявку — я подберу автомобиль из Кореи, Китая или Европы под ваш бюджет.';
-    const a=document.createElement('a');a.className='btn btn-gold';a.href='https://t.me/AlexTopCarsLeadBot?start=lead';a.target='_blank';a.rel='noopener';a.textContent='Оставить заявку на подбор ↗';
+    const a=document.createElement('a');a.className='btn btn-gold';a.href='https://t.me/+79192826666';a.target='_blank';a.rel='noopener';a.textContent='Оставить заявку на подбор ↗';
     card.append(title,p,a);list.appendChild(card);
   }
   function search(scroll, animate = false) {
@@ -100,7 +100,7 @@
     if (searchNote) {
       searchNote.textContent=selected.length
         ? 'Найдено: '+selected.length+' '+carsWord(selected.length)+'. Точную цену и сроки подтвердим после заявки.'
-        : (cars.length ? 'Совпадений нет. Измените фильтры или оставьте заявку на подбор.' : 'Добавьте фильтры или оставьте заявку — примеры под заказ появятся после пополнения каталога.');
+        : (cars.length ? 'Совпадений нет. Измените фильтры или оставьте заявку на подбор.' : 'Примеров авто под заказ пока нет. Оставьте заявку — подберу подходящий вариант.');
     }
     if (scroll) document.getElementById('catalog')?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
   }
