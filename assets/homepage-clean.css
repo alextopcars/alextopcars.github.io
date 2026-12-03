@@ -87,3 +87,24 @@
 .hero-work-description{font-size:13px;margin-bottom:10px}
 .approved-hero__actions{gap:6px}
 }
+
+/* Homepage hero position and translucent country cards, 2026-12-03. */
+.opening-cinema > .approved-hero .approved-hero__copy {
+  transform: translateY(-36px);
+}
+.opening-cinema #import .import-country-card {
+  background-color: rgba(11, 48, 36, 0.62) !important;
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+}
+.opening-cinema #import .import-country-card::before {
+  background: linear-gradient(90deg, rgba(5, 39, 29, 0.72) 0%, rgba(8, 40, 28, 0.32) 48%, rgba(6, 31, 23, 0.06) 76%);
+}
+@media (max-width: 600px) {
+  .opening-cinema > .approved-hero .approved-hero__copy {
+    transform: translateY(-12px);
+  }
+  .opening-cinema #import .import-country-card {
+    background-color: rgba(11, 48, 36, 0.58) !important;
+  }
+}
