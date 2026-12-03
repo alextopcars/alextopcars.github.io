@@ -160,7 +160,7 @@
   text-align: left;
   border: 1px solid rgba(232, 195, 111, 0.34);
   border-radius: 20px;
-  background: rgba(3, 24, 19, 0.62);
+  background: rgba(3, 24, 19, 0.42);
   -webkit-backdrop-filter: blur(7px);
   backdrop-filter: blur(7px);
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.25);
@@ -196,7 +196,7 @@
     max-width: none;
     padding: 16px;
     border-radius: 16px;
-    background: rgba(3, 24, 19, 0.68);
+    background: rgba(3, 24, 19, 0.5);
   }
   .opening-cinema > .approved-hero h1 {
     font-size: clamp(40px, 11vw, 52px) !important;
@@ -470,6 +470,12 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+#catalog .catalog-intro-actions p {
+  font-size: clamp(18px, 1.5vw, 21px);
+  font-weight: 600;
+  line-height: 1.55;
+  color: rgba(255, 249, 237, 0.94);
+}
 #catalog .catalog-intro-actions .btn {
   white-space: nowrap;
 }
@@ -488,6 +494,9 @@
   #catalog .catalog-intro-actions {
     max-width: none;
   }
+  #catalog .catalog-intro-actions p {
+    font-size: 18px;
+  }
   #catalog .catalog-intro-actions .btn {
     white-space: normal;
   }
@@ -497,8 +506,32 @@
 .opening-video {
   transform: scale(0.97);
 }
+.opening-video-layer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  -webkit-mask-image: radial-gradient(ellipse at center, transparent 82%, rgba(0, 0, 0, 0.38) 92%, #000 100%);
+  mask-image: radial-gradient(ellipse at center, transparent 82%, rgba(0, 0, 0, 0.38) 92%, #000 100%);
+}
+#calculator {
+  scroll-margin-top: calc(var(--header) + 18px);
+}
+.catalog-calculator-card {
+  border: 1px solid rgba(232, 195, 111, 0.66);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.18);
+}
 @media (max-width: 600px) {
   .opening-video {
     transform: scale(0.985);
+  }
+  .opening-video-layer::after {
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    -webkit-mask-image: radial-gradient(ellipse at center, transparent 78%, rgba(0, 0, 0, 0.42) 90%, #000 100%);
+    mask-image: radial-gradient(ellipse at center, transparent 78%, rgba(0, 0, 0, 0.42) 90%, #000 100%);
   }
 }
