@@ -306,3 +306,6 @@
   color: var(--green);
   line-height: 1.45;
 }
+
+/* Shorter transition from the benefits strip into the catalog. */
+.opening-cinema > .cinema-fade { height: clamp(28px, 3vw, 48px); }
