@@ -292,3 +292,17 @@
   isolation: isolate;
   background: var(--paper);
 }
+
+/* Order-only homepage catalog: keep the benefit strip close while retaining the fade. */
+#catalog.section.catalog { padding-top: 14px; }
+@media (min-width: 1101px) {
+  .approved-catalog__filters { grid-template-columns: repeat(4, minmax(0, 1fr)) auto; }
+}
+.calc-cbr-status {
+  padding: 10px 12px;
+  border-left: 3px solid var(--gold);
+  border-radius: 6px;
+  background: #f6f2e8;
+  color: var(--green);
+  line-height: 1.45;
+}

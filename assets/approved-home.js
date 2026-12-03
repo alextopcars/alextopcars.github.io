@@ -1,4 +1,4 @@
-/* Approved homepage interactions. Uses the same verified cars.json as existing inventory. */
+/* Homepage interactions for order-only examples from data/cars.json. */
 (() => {
   'use strict';
   const form = document.getElementById('approvedSearch');
@@ -76,9 +76,9 @@
   function showEmpty() {
     list.replaceChildren();
     const card = document.createElement('div');card.className='stock-empty';
-    const title=document.createElement('h3');title.textContent='По этим параметрам автомобили пока не найдены';
-    const p=document.createElement('p');p.textContent='Оставьте запрос — я предложу подходящие варианты под заказ.';
-    const a=document.createElement('a');a.className='btn btn-gold';a.href='https://t.me/+79192826666';a.target='_blank';a.rel='noopener';a.textContent='Подобрать под заказ ↗';
+    const title=document.createElement('h3');title.textContent='Примеров под заказ по этим параметрам пока нет';
+    const p=document.createElement('p');p.textContent='Оставьте заявку — я подберу автомобиль из Кореи, Китая или Европы под ваш бюджет.';
+    const a=document.createElement('a');a.className='btn btn-gold';a.href='https://t.me/AlexTopCarsLeadBot?start=lead';a.target='_blank';a.rel='noopener';a.textContent='Оставить заявку на подбор ↗';
     card.append(title,p,a);list.appendChild(card);
   }
   function search(scroll, animate = false) {
@@ -86,7 +86,7 @@
     const selected=filterCars();
     viewButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.catalogView === inputs.status?.value)));
     if (resultsCount) resultsCount.textContent=String(cars.length);
-    if (listingCount) listingCount.textContent=selected.length ? 'Найдено: '+selected.length+' '+carsWord(selected.length) : 'Нет предложений по выбранным параметрам';
+    if (listingCount) listingCount.textContent=selected.length ? 'Примеров под заказ: '+selected.length+' '+carsWord(selected.length) : (cars.length ? 'По выбранным параметрам примеров нет' : 'Примеров авто под заказ пока нет');
     window.__topcarsResetCatalogPages?.();
     const grouped=window.__topcarsRenderGroupedCatalog;
     const renderer=window.__topcarsRenderStockCar;
@@ -99,18 +99,18 @@
     }
     if (searchNote) {
       searchNote.textContent=selected.length
-        ? 'Найдено: '+selected.length+' '+carsWord(selected.length)+'. Нажмите на карточку, чтобы уточнить наличие.'
-        : 'Совпадений нет. Измените фильтры или оставьте заявку на подбор.';
+        ? 'Найдено: '+selected.length+' '+carsWord(selected.length)+'. Точную цену и сроки подтвердим после заявки.'
+        : (cars.length ? 'Совпадений нет. Измените фильтры или оставьте заявку на подбор.' : 'Добавьте фильтры или оставьте заявку — примеры под заказ появятся после пополнения каталога.');
     }
     if (scroll) document.getElementById('catalog')?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
   }
   function init(items) {
     cars=(Array.isArray(items)?items:[]).filter(car=>car && car.active===true &&
-      ['stock','order','offer'].includes(car.status) && car.title &&
+      car.status==='order' && car.title &&
       (car.priceRub==null || (Number.isFinite(Number(car.priceRub)) && Number(car.priceRub)>0)));
     ready=true;populate();
     if (viewSwitch) viewSwitch.hidden = !cars.length;
-    if (cars.length) search(false);
+    search(false);
   }
   viewButtons.forEach(button => button.addEventListener('click', () => {
     if (!ready || !inputs.status || inputs.status.value === button.dataset.catalogView) return;

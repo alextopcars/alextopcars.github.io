@@ -22,28 +22,54 @@
   const targetCurrency = () => 'RUB';
   const botUrl = 'https://t.me/AlexTopCarsLeadBot?start=lead';
   const personalUrl = 'https://t.me/+79192826666?text=';
+  let cbrData = null;
+  let cbrLoadState = 'loading';
+  const cbrRateFormat = new Intl.NumberFormat('ru-RU', {minimumFractionDigits:2, maximumFractionDigits:5});
+
+  function formatCbrDate(value) {
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value || ''));
+    return match ? match[3] + '.' + match[2] + '.' + match[1] : 'последняя опубликованная дата';
+  }
 
   function setRateDefaults() {
-    const local = targetCurrency();
-    const currency = text('currency');
-    const rate = $('priceRate');
-    if (!rate) return;
-    if (currency === local) {
-      rate.value = '1';
-      rate.readOnly = true;
-      rate.dataset.auto = 'true';
+    const currency = text('currency') || 'USD';
+    const priceRate = currency === 'RUB' ? 1 : Number(cbrData?.rates?.[currency]);
+    const eurRate = Number(cbrData?.rates?.EUR);
+    const priceField = $('priceRate');
+    const euroField = $('eurRate');
+    if (priceField) priceField.value = Number.isFinite(priceRate) && priceRate > 0 ? String(priceRate) : '';
+    if (euroField) euroField.value = Number.isFinite(eurRate) && eurRate > 0 ? String(eurRate) : '';
+
+    const status = dialog.querySelector('[data-cbr-status]');
+    if (!status) return;
+    if (cbrLoadState === 'loading') {
+      status.textContent = 'Загружаю последний опубликованный курс Банка России…';
+    } else if (cbrLoadState !== 'ready') {
+      status.textContent = 'Не удалось получить курс Банка России. Обновите страницу и попробуйте снова.';
     } else {
-      rate.readOnly = false;
-      if (rate.dataset.auto === 'true') rate.value = '';
-      rate.dataset.auto = 'false';
-      if (currency === 'EUR' && num('eurRate') > 0) rate.value = String(num('eurRate'));
+      const priceText = cbrRateFormat.format(priceRate);
+      const euroText = cbrRateFormat.format(eurRate);
+      status.textContent = 'Курс ЦБ РФ на ' + formatCbrDate(cbrData.date) + ': 1 ' + currency + ' = ' + priceText + ' ₽; 1 EUR = ' + euroText + ' ₽. Значения обновляются автоматически после публикации новых данных.';
     }
-    const label = dialog.querySelector('[data-local-currency]');
-    if (label) label.textContent = local;
-    const rateLabel = dialog.querySelector('[data-price-rate-label]');
-    if (rateLabel) rateLabel.textContent = 'Курс ' + currency + ' → ' + local;
-    const eurLabel = dialog.querySelector('[data-eur-rate-label]');
-    if (eurLabel) eurLabel.textContent = 'Курс EUR → ' + local;
+  }
+
+  async function loadCbrRates() {
+    try {
+      const response = await fetch('data/cbr-rates.json', {cache:'no-store'});
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const data = await response.json();
+      const rates = data?.rates;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(String(data?.date || '')) ||
+          !['USD','EUR','CNY','KRW'].every(code => Number.isFinite(Number(rates?.[code])) && Number(rates[code]) > 0)) {
+        throw new Error('Некорректные курсы ЦБ РФ');
+      }
+      cbrData = data;
+      cbrLoadState = 'ready';
+    } catch (error) {
+      cbrLoadState = 'error';
+    }
+    setRateDefaults();
+    calculate(false);
   }
 
   function ageAtReferenceYear(year) {
@@ -142,15 +168,15 @@
   function makeQuoteText(data) {
     const parts = [
       'Здравствуйте! Прошу подготовить точный расчёт автомобиля.',
-      'Автомобиль: ' + data.make + (data.model ? ' ' + data.model : ''),
+      'Автомобиль: ' + data.make,
       'Год выпуска: ' + data.year,
-      'Страна покупки: ' + data.origin,
+      'Страна покупки: уточняется по заявке',
       'Оформление: Россия',
       'Цель: ' + (data.purpose === 'personal' ? 'личное использование' : 'коммерческий ввоз'),
       'Двигатель: ' + data.engine + (data.cc ? ', ' + data.cc + ' см³' : '') + ', ' + data.hp + ' л.с.',
       'Цена: ' + data.price + ' ' + data.currency,
-      'Курс валюты: ' + data.priceRate + '; курс EUR: ' + (data.eurRate || 'не указан'),
-      'Доставка/страховка: ' + data.freight + ' ' + data.target,
+      'Курс ЦБ РФ на ' + formatCbrDate(data.cbrDate) + ': 1 ' + data.currency + ' = ' + data.priceRate + ' ₽; 1 EUR = ' + data.eurRate + ' ₽',
+      'Доставка, страхование и расходы после выпуска: рассчитываются отдельно',
       data.total ? 'Предварительный итог калькулятора: ' + fmt(data.total, data.target) : 'Нужен индивидуальный расчёт по документам.',
       'Прошу проверить код ТН ВЭД, таможенную стоимость, платежи и итоговую стоимость до Белгорода.'
     ];
@@ -159,7 +185,6 @@
 
   function calculate(showValidation) {
     const make = text('make');
-    const model = text('model');
     const year = num('year');
     const purpose = text('purpose');
     const engine = text('engine');
@@ -170,7 +195,6 @@
     const priceRate = num('priceRate');
     const eurRate = num('eurRate');
     const freight = Math.max(0, num('freight') || 0);
-    const origin = text('origin') || 'Не указана';
     const target = targetCurrency();
     const age = ageAtReferenceYear(year);
     const personalEligible = Boolean($('personalEligible')?.checked);
@@ -183,12 +207,12 @@
       [validNumber('hp'), 'Укажите мощность двигателя в л.с.'],
       [validNumber('price'), 'Укажите стоимость автомобиля.'],
       [Boolean(currency), 'Выберите валюту стоимости.'],
-      [validNumber('priceRate'), 'Укажите курс валюты к валюте оформления.']
+      [validNumber('priceRate'), 'Не удалось получить текущий курс выбранной валюты. Обновите страницу и попробуйте снова.']
     ];
     if (engine === 'petrol' || engine === 'diesel' || engine === 'hybrid') {
       required.push([validNumber('cc'), 'Укажите объём двигателя в см³.']);
     }
-    if (purpose === 'personal') required.push([validNumber('eurRate'), 'Для расчёта единой ставки укажите курс EUR к валюте оформления.']);
+    if (purpose === 'personal') required.push([validNumber('eurRate'), 'Не удалось получить официальный курс EUR для расчёта. Обновите страницу и попробуйте снова.']);
     const failed = required.find((item) => !item[0]);
     if (failed) {
       if (showValidation) {
@@ -208,14 +232,14 @@
     const customsValue = priceLocal + freight;
     const valueEur = eurRate > 0 ? customsValue / eurRate : 0;
     const yearsText = age <= 3 ? 'до 3 лет' : age <= 5 ? 'более 3, но не более 5 лет' : 'более 5 лет';
-    const data = {make,model,year,purpose,engine,cc,hp,price,currency,priceRate,eurRate,freight,target,origin};
+    const data = {make,year,purpose,engine,cc,hp,price,currency,priceRate,eurRate,freight,target,cbrDate:cbrData?.date};
     resultLines.replaceChildren();
     let total = null;
     let complete = true;
     let status = 'Ориентировочная стоимость';
     let warnings = [
       'Расчёт предварительный. Таможенная стоимость, классификация ТН ВЭД, курс на дату декларации, происхождение и документы могут изменить сумму.',
-      'Не включены доставка до конечного адреса, СВХ, СБКТС, ЭПТС, лаборатория, брокер, страхование сверх введённого значения и регистрационные расходы.'
+      'Не включены доставка до конечного адреса, страхование, СВХ, СБКТС, ЭПТС, лаборатория, брокер и регистрационные расходы.'
     ];
 
     addLine('Стоимость автомобиля', priceLocal, target);
@@ -308,19 +332,14 @@
     event.preventDefault();
     calculate(true);
   });
-  form.addEventListener('input', () => {
-    if (text('currency') === 'EUR' && num('eurRate') > 0) {
-      $('priceRate').value = String(num('eurRate'));
-      $('priceRate').dataset.auto = 'true';
-    }
-    calculate(false);
-  });
+  form.addEventListener('input', () => calculate(false));
   form.addEventListener('change', () => {
     updateVisibility();
     calculate(false);
   });
   $('currency')?.addEventListener('change', setRateDefaults);
   updateVisibility();
+  loadCbrRates();
 
   quoteLink.addEventListener('click', (event) => {
     // Phone deep links depend on the recipient's Telegram privacy settings; preserve a bot fallback.
