@@ -285,12 +285,12 @@
   background: linear-gradient(180deg, rgba(4, 28, 21, 0.10) 0%, rgba(245, 243, 238, 0.38) 46%, var(--paper) 100%);
 }
 
-/* Keep the vehicle catalog on its own solid surface after the video fade. */
+/* Keep the catalog separate from the video and layer its own photo background. */
 #catalog.section.catalog {
   position: relative;
   z-index: 1;
   isolation: isolate;
-  background: var(--paper);
+  background: transparent;
 }
 
 /* Order-only homepage catalog: keep the benefit strip close while retaining the fade. */
@@ -307,5 +307,84 @@
   line-height: 1.45;
 }
 
-/* Shorter transition from the benefits strip into the catalog. */
-.opening-cinema > .cinema-fade { height: clamp(28px, 3vw, 48px); }
+/* Blend the video section into the catalog photo without a hard color break. */
+.opening-cinema > .cinema-fade {
+  height: clamp(44px, 4.5vw, 64px);
+  background: linear-gradient(180deg, rgba(4, 28, 21, 0.12) 0%, rgba(245, 243, 238, 0.56) 52%, var(--paper) 100%);
+}
+
+/* Use the supplied photograph as a calm, full-section catalog backdrop. */
+#catalog.section.catalog::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(180deg, rgba(245, 243, 238, 0.94) 0%, rgba(245, 243, 238, 0.62) 22%, rgba(245, 243, 238, 0.7) 100%),
+    url("homepage-media/catalog-background-20261203.jpg");
+  background-position: center, center 68%;
+  background-size: cover, cover;
+  background-repeat: no-repeat, no-repeat;
+}
+
+@media (max-width: 700px) {
+  #catalog.section.catalog::before {
+    background-position: center, 68% 68%;
+  }
+}
+
+/* Bring the process panel closer to the first-screen headline. */
+.opening-cinema > .approved-hero {
+  min-height: max(500px, calc(84svh - var(--header)));
+}
+.opening-cinema > #how.site-process {
+  padding-top: 10px;
+}
+@media (max-width: 600px) {
+  .opening-cinema > .approved-hero {
+    min-height: max(450px, calc(74svh - var(--header)));
+  }
+  .opening-cinema > #how.site-process {
+    padding: 8px 0 14px;
+  }
+}
+@media (max-width: 600px) and (max-height: 560px) {
+  .opening-cinema > .approved-hero {
+    min-height: calc(100svh - var(--header));
+  }
+}
+
+/* Let the catalog filters and import forms show a little of the new backdrop. */
+.approved-catalog__panel {
+  background: rgba(255, 253, 249, 0.66);
+  border-color: rgba(220, 216, 206, 0.84);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.approved-catalog__filters select,
+.reference-estimate select {
+  background-color: rgba(255, 253, 249, 0.76);
+}
+#approvedCalculator.approved-calc-dialog {
+  background: rgba(255, 253, 249, 0.78);
+  border-color: rgba(220, 216, 206, 0.84);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+#approvedCalculator.approved-calc-dialog::backdrop {
+  background: rgba(4, 20, 15, 0.48);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+#autoImportCalculator .calc-section {
+  background: rgba(255, 253, 249, 0.25);
+  border-color: rgba(220, 216, 206, 0.84);
+}
+#autoImportCalculator .calc-field input,
+#autoImportCalculator .calc-field select {
+  background-color: rgba(255, 253, 249, 0.58);
+}
+#autoImportCalculator .calc-result {
+  background: rgba(241, 245, 238, 0.75);
+}
