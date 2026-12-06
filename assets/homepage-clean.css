@@ -729,3 +729,6 @@
 .opening-cinema>#home.approved-hero h1,.opening-cinema>#home.approved-hero .hero-work-description{text-shadow:0 2px 5px rgba(0,0,0,.88),0 3px 16px rgba(0,0,0,.65)}
 .opening-cinema>.at-hero-media .at-hero-viewport::after{background:linear-gradient(90deg,rgba(3,24,18,.36),rgba(3,24,18,.12) 52%,rgba(3,24,18,.02) 100%),linear-gradient(180deg,rgba(3,24,18,.04),rgba(3,24,18,.15))}
 @media(max-width:760px){.opening-cinema>#home.approved-hero>.container{width:calc(100% - 24px)}.opening-cinema>#home.approved-hero .approved-hero__copy{background:rgba(3,24,19,.26)}.opening-cinema>.at-hero-media .at-hero-viewport::after{background:linear-gradient(180deg,rgba(4,27,19,.35),rgba(4,27,19,.12) 65%,rgba(4,27,19,.24))}}
+
+/* Keep the longer headline readable on compact phones. */
+@media(max-width:365px){.opening-cinema>#home.approved-hero h1{font-size:32px!important;overflow-wrap:anywhere}}
