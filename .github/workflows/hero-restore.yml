@@ -1,0 +1,36 @@
+name: Restore hero footage
+on:
+  push:
+    branches: [media/hero-full-20261206]
+    paths: ['.github/workflows/hero-restore.yml']
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Restore directly from original footage
+        run: |
+          cat media-source-full/video.part1 media-source-full/video.part2 > /tmp/source.mp4
+          echo "7a70c247e9acdb46a467e873a97c751a3c7885ee3f1507a2a779b5333fd85b47  /tmp/source.mp4" | sha256sum -c -
+          base='crop=2160:1212:0:1314,deblock=filter=weak:block=8:alpha=0.07:beta=0.04:gamma=0.04:delta=0.04,hqdn3d=1.1:1.1:2:2'
+          ffmpeg -hide_banner -loglevel error -y -i /tmp/source.mp4 -an -vf "$base,unsharp=5:5:0.15:5:5:0" -c:v libx264 -preset slow -crf 14 -maxrate 25M -bufsize 50M -pix_fmt yuv420p -movflags +faststart assets/hero-restored-20261206-desktop.mp4
+          ffmpeg -hide_banner -loglevel error -y -i /tmp/source.mp4 -an -vf "$base,scale=1600:-2:flags=lanczos,unsharp=5:5:0.15:5:5:0" -c:v libx264 -preset slow -crf 16 -maxrate 9M -bufsize 18M -pix_fmt yuv420p -movflags +faststart assets/hero-restored-20261206-mobile.mp4
+          ffmpeg -hide_banner -loglevel error -y -ss 1.2 -i assets/hero-restored-20261206-desktop.mp4 -frames:v 1 -q:v 2 assets/hero-restored-20261206-poster.jpg
+          for file in assets/hero-restored-20261206-*.mp4; do
+            ffprobe -v error -show_entries stream=codec_name,width,height,avg_frame_rate -show_entries format=duration,size -of json "$file"
+            ffmpeg -v error -i "$file" -f null -
+            sha256sum "$file"
+            git hash-object "$file"
+          done
+          git hash-object assets/hero-restored-20261206-poster.jpg
+      - name: Save restored media
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/hero-restored-20261206-*
+          git commit -m "Restore original footage with deblocking and high-quality encoding"
+          git push
