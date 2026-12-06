@@ -735,7 +735,7 @@
 
 /* Unified translucent light surfaces for the four introductory sections. */
 .opening-cinema {
-  --opening-glass: rgba(250, 247, 239, .82);
+  --opening-glass: rgba(250, 247, 239, .62);
   --opening-glass-border: rgba(180, 143, 73, .58);
   --opening-glass-ink: #113b2b;
   --opening-glass-gold: #94671f;
@@ -765,7 +765,7 @@
 }
 .opening-cinema #import .import-country-card:hover,
 .opening-cinema #import .import-country-card:focus-within {
-  background: rgba(250, 247, 239, .94) !important;
+  background: rgba(250, 247, 239, .74) !important;
   border-color: var(--opening-glass-gold);
 }
 .opening-cinema #import .import-delivery-timing__item {
