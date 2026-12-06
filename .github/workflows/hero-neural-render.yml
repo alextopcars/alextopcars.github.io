@@ -1,0 +1,68 @@
+name: Restore full hero with neural super-resolution
+on:
+  push:
+    branches: [media/hero-full-20261206]
+    paths: ['.github/workflows/hero-neural-render.yml']
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: python -m pip install --quiet opencv-contrib-python-headless==4.11.0.86
+      - name: Reconstruct edges and encode every source frame
+        run: |
+          set -e
+          cat media-source-full/video.part1 media-source-full/video.part2 > /tmp/source.mp4
+          echo "7a70c247e9acdb46a467e873a97c751a3c7885ee3f1507a2a779b5333fd85b47  /tmp/source.mp4" | sha256sum -c -
+          curl -fLsS https://raw.githubusercontent.com/Saafke/FSRCNN_Tensorflow/master/models/FSRCNN_x3.pb -o /tmp/FSRCNN_x3.pb
+          python - <<'PY'
+          import cv2 as cv, subprocess, numpy as np
+          cv.setNumThreads(2)
+          sr=cv.dnn_superres.DnnSuperResImpl_create()
+          sr.readModel('/tmp/FSRCNN_x3.pb')
+          sr.setModel('fsrcnn',3)
+          src=cv.VideoCapture('/tmp/source.mp4')
+          fps=src.get(cv.CAP_PROP_FPS)
+          assert abs(fps-30)<0.01, fps
+          dst='assets/hero-neural-20261206-desktop.mp4'
+          cmd=['ffmpeg','-hide_banner','-loglevel','error','-y','-f','rawvideo','-pixel_format','bgr24','-video_size','2160x1212','-framerate','30','-i','-','-an','-c:v','libx264','-threads','2','-preset','medium','-crf','15','-maxrate','20M','-bufsize','40M','-pix_fmt','yuv420p','-color_primaries','bt709','-colorspace','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709:out_range=tv','-movflags','+faststart',dst]
+          enc=subprocess.Popen(cmd,stdin=subprocess.PIPE)
+          n=0
+          while True:
+              ok,frame=src.read()
+              if not ok: break
+              crop=frame[1314:2526,:,:]
+              assert crop.shape==(1212,2160,3)
+              low=cv.resize(crop,(720,404),interpolation=cv.INTER_AREA)
+              restored=sr.upsample(low)
+              enc.stdin.write(np.ascontiguousarray(restored).tobytes())
+              n+=1
+              if n%30==0: print('Rendered',n,flush=True)
+          enc.stdin.close()
+          assert enc.wait()==0
+          src.release()
+          assert n==344,n
+          print('All 344 frames restored',flush=True)
+          PY
+          ffmpeg -hide_banner -loglevel error -y -i assets/hero-neural-20261206-desktop.mp4 -an -vf 'scale=1600:-2:flags=lanczos' -c:v libx264 -preset medium -crf 17 -maxrate 9M -bufsize 18M -pix_fmt yuv420p -movflags +faststart assets/hero-neural-20261206-mobile.mp4
+          ffmpeg -hide_banner -loglevel error -y -ss 1.2 -i assets/hero-neural-20261206-desktop.mp4 -frames:v 1 -q:v 2 assets/hero-neural-20261206-poster.jpg
+          for file in assets/hero-neural-20261206-*.mp4; do
+            ffprobe -v error -show_entries stream=codec_name,width,height,avg_frame_rate,nb_frames -show_entries format=duration,size -of json "$file"
+            ffmpeg -v error -i "$file" -f null -
+            git hash-object "$file"
+          done
+          git hash-object assets/hero-neural-20261206-poster.jpg
+      - name: Save verified render to isolated branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/hero-neural-20261206-*
+          git commit -m "Restore all original video frames with neural super-resolution"
+          git push
