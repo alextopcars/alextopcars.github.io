@@ -709,3 +709,12 @@
 .header .header-contacts .social-link[aria-label="Instagram"] .brand-social-icon{border-radius:9px}
 @media(min-width:601px) and (max-width:1190px){.header .brand--reference{width:min(340px,100%);max-width:340px}.header .header-contacts .social-link{width:35px;height:35px}.header .header-contacts .social-link .brand-social-icon{width:30px;height:30px}.header .header-contacts{gap:8px}}
 @media(max-width:600px){:root{--header:121px}.header-inner{grid-template-rows:72px 49px}.header .brand--reference{width:260px;max-width:90%}.header .brand--reference .reference-logo-image{max-height:68px}.header .header-contacts{gap:6px}.header .header-contacts .social-link{width:32px;height:36px}.header .header-contacts .social-link .brand-social-icon{width:29px;height:29px}}
+
+/* Supplied landscape footage without letterboxing: only the opening hero is animated. */
+#home.approved-hero{position:relative;isolation:isolate;overflow:hidden}
+#home .at-hero-media{position:absolute;inset:0 0 0 auto;width:clamp(330px,62vw,960px);z-index:0;pointer-events:none;background:#0c3025 url("hero-20261206-poster.jpg") center 50% / cover no-repeat;overflow:hidden}
+#home .at-hero-media video{display:block;width:100%;height:100%;object-fit:cover;object-position:center 50%;border:0;pointer-events:none}
+#home .at-hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#103e30 0%,rgba(12,54,41,.88) 10%,rgba(10,45,35,.46) 29%,transparent 58%),linear-gradient(0deg,rgba(6,30,22,.36),transparent 46%);pointer-events:none}
+#home>.container{position:relative;z-index:1}
+@media(max-width:760px){#home.approved-hero{min-height:max(470px,calc(68svh - var(--header)))}#home .at-hero-media{width:100%;inset:auto 0 0;height:clamp(180px,56.25vw,430px)}#home .at-hero-media::after{background:linear-gradient(180deg,#103e30 0%,rgba(10,45,35,.68) 14%,transparent 52%,rgba(5,26,19,.18) 100%)}#home .at-hero-media video{object-position:center 50%}}
+@media(prefers-reduced-motion:reduce){#home .at-hero-media video{visibility:hidden}}
