@@ -1,0 +1,43 @@
+name: Prepare replacement full-screen ALEX.TOPCARS video
+on:
+  push:
+    branches: [media/hero-full-20261206]
+    paths: ['.github/workflows/prepare-full-hero.yml','media-source-full/**']
+permissions:
+  contents: write
+jobs:
+  encode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install FFmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Verify supplied source
+        run: |
+          cat media-source-full/video.part1 media-source-full/video.part2 > /tmp/source.mp4
+          test "$(stat -c%s /tmp/source.mp4)" = 13999577
+          echo "7a70c247e9acdb46a467e873a97c751a3c7885ee3f1507a2a779b5333fd85b47  /tmp/source.mp4" | sha256sum -c -
+          ffprobe -v error -show_streams -show_format /tmp/source.mp4
+      - name: Detect letterboxing and enhance the source
+        run: |
+          mkdir -p assets
+          ffmpeg -hide_banner -ss 2 -i /tmp/source.mp4 -t 8 -vf "cropdetect=24:2:0" -an -f null - 2> /tmp/crop.log
+          crop=$(grep -oE 'crop=[0-9]+:[0-9]+:[0-9]+:[0-9]+' /tmp/crop.log | tail -1)
+          echo "DETECTED $crop"
+          IFS=: read -r cw ch cx cy <<< "${crop#crop=}"
+          if [[ -z "$crop" ]] || (( cw < 1800 || ch < 900 )); then crop="crop=2160:3840:0:0"; fi
+          echo "USED $crop"
+          filter="$crop,eq=contrast=1.02:saturation=1.025,unsharp=5:5:0.24:5:5:0"
+          ffmpeg -hide_banner -y -i /tmp/source.mp4 -map 0:v:0 -an -vf "$filter" -c:v libx264 -preset medium -crf 17 -maxrate 13M -bufsize 26M -pix_fmt yuv420p -movflags +faststart assets/hero-full-20261206-desktop.mp4
+          ffmpeg -hide_banner -y -i /tmp/source.mp4 -map 0:v:0 -an -vf "$crop,scale=1440:-2:flags=lanczos,eq=contrast=1.02:saturation=1.025,unsharp=5:5:0.24:5:5:0" -c:v libx264 -preset medium -crf 18 -maxrate 6M -bufsize 12M -pix_fmt yuv420p -movflags +faststart assets/hero-full-20261206-mobile.mp4
+          ffmpeg -hide_banner -y -ss 4 -i assets/hero-full-20261206-desktop.mp4 -frames:v 1 -vf "scale=1440:-2:flags=lanczos" -q:v 2 assets/hero-full-20261206-poster.jpg
+          ffmpeg -hide_banner -y -i assets/hero-full-20261206-mobile.mp4 -vf "fps=1/2,scale=360:-2,tile=3x2" -frames:v 1 -q:v 3 assets/hero-full-20261206-sample.jpg
+          for file in assets/hero-full-20261206-*.mp4; do ffprobe -v error -show_entries stream=codec_name,width,height,avg_frame_rate -show_entries format=duration,size -of json "$file"; ffmpeg -v error -i "$file" -f null -; done
+      - name: Save verified media on isolated branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/hero-full-20261206-*
+          git commit -m "Encode verified replacement video for desktop and mobile"
+          git push
