@@ -37,6 +37,45 @@
 
 <link rel="stylesheet" href="assets/homepage-clean.css?v=20261206-glass62">
 <link rel="stylesheet" href="assets/service-tools.css?v=20261206-selection">
+<style id="at-interactive-showroom">
+/* Interactive order showcase — scoped to the live catalog only. */
+#catalog .catalog-group__grid:has(> .stock-car-card:only-child){grid-template-columns:minmax(0,1fr)}
+#catalog .stock-car-card.at-showroom{border-radius:20px;border:1px solid #cbbd9f;background:#faf8f2;box-shadow:0 12px 32px #0b2d2310;overflow:hidden}
+#catalog .at-showroom-media{min-width:0;background:#efede6;display:flex;flex-direction:column}
+#catalog .at-showroom .stock-car-gallery{aspect-ratio:16/10;background:#162e26;isolation:isolate}
+#catalog .at-showroom .stock-car-main-image{object-fit:contain;object-position:center;cursor:zoom-in}
+#catalog .at-showroom .stock-car-badge{top:14px;left:14px;background:#133f32;color:#fff9eb;border:1px solid #cfa35e55;padding:8px 12px;border-radius:100px}
+#catalog .at-showroom .stock-car-counter{top:14px;right:14px;background:#18382ee0;padding:8px 12px;border-radius:100px;font-variant-numeric:tabular-nums}
+#catalog .at-showroom .stock-car-gallery .stock-car-prev,#catalog .at-showroom .stock-car-gallery .stock-car-next{min-width:44px;height:44px;border-radius:50%;background:#0d2e24df;border-color:#e7c99580;font-size:30px;line-height:1}
+#catalog .at-showroom .stock-car-gallery .stock-car-prev{left:12px}
+#catalog .at-showroom .stock-car-gallery .stock-car-next{right:12px}
+#catalog .at-showroom .stock-car-gallery .at-showroom-expand{top:auto;bottom:12px;right:12px;transform:none;display:flex;align-items:center;gap:7px;min-height:44px;height:auto;padding:9px 13px;font-size:13px;border-radius:8px;background:#0b2d25e8}
+#catalog .at-showroom .stock-car-thumbs{padding:10px 12px;gap:7px;scrollbar-width:thin;overflow-x:auto}
+#catalog .at-showroom .stock-car-thumb{flex:0 0 72px;height:49px;border-radius:7px;opacity:.7;transition:opacity .2s,border-color .2s}
+#catalog .at-showroom .stock-car-thumb[aria-current=true]{border:2px solid #987036;opacity:1}
+#catalog .at-showroom .stock-car-thumb:hover{opacity:1}
+#catalog .at-showroom .stock-car-body{padding:clamp(16px,2.6vw,30px);gap:12px;min-width:0}
+#catalog .at-showroom .at-showroom-kicker{font:750 11px/1.4 Raleway,Arial,sans-serif;letter-spacing:.13em;color:#8a6329;text-transform:uppercase}
+#catalog .at-showroom .stock-car-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(34px,3.8vw,54px);line-height:1;color:#12392c;font-weight:650;letter-spacing:-.025em}
+#catalog .at-showroom .stock-car-subtitle{font-size:14px;color:#496056}
+#catalog .at-showroom .stock-car-price{font-size:24px;font-weight:750;color:#173f31}
+#catalog .at-showroom .stock-car-specs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;padding:12px 0}
+#catalog .at-showroom .stock-car-spec{font-size:13px;gap:3px}
+#catalog .at-showroom .stock-car-actions{gap:8px;grid-template-columns:1fr}
+#catalog .at-showroom .stock-car-contact{background:#103e30;border:1px solid #103e30;color:#fff9ed;font-size:14px}
+#catalog .at-showroom .stock-car-details{font-size:13px}
+#catalog .at-showroom .at-gallery-dialog{width:min(960px,calc(100% - 24px));max-width:none;max-height:calc(100% - 24px);padding:12px;border:1px solid #c7a568;border-radius:16px;background:#0a211a;color:#fff;overflow:auto}
+#catalog .at-showroom .at-gallery-dialog::backdrop{background:#050e0be8}
+#catalog .at-showroom .at-gallery-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 4px 12px}
+#catalog .at-showroom .at-gallery-toolbar strong{font-size:16px;overflow-wrap:anywhere}
+#catalog .at-showroom .at-gallery-dialog button{border:1px solid #e2c78b80;background:#183b2f;color:#fff;border-radius:8px;min-width:44px;min-height:44px}
+#catalog .at-showroom .at-gallery-dialog img{max-width:100%;width:100%;height:min(62vh,600px);object-fit:contain;touch-action:pan-y pinch-zoom}
+#catalog .at-showroom .at-gallery-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin:10px 0 2px}
+#catalog .at-showroom .at-gallery-nav button{font-size:24px}
+@media(min-width:850px){#catalog .catalog-group__grid>.at-showroom:only-child{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:stretch}#catalog .catalog-group__grid>.at-showroom:only-child .at-showroom-media{justify-content:center}#catalog .catalog-group__grid>.at-showroom:only-child .stock-car-gallery{aspect-ratio:4/3}#catalog .catalog-group__grid>.at-showroom:only-child .stock-car-actions{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){#catalog .at-showroom .stock-car-gallery{aspect-ratio:4/3}#catalog .at-showroom .stock-car-body{padding:16px;gap:10px}#catalog .at-showroom .stock-car-thumb{flex-basis:64px;height:45px}#catalog .at-showroom .stock-car-badge,#catalog .at-showroom .stock-car-counter{font-size:10px;top:8px;padding:6px 8px}#catalog .at-showroom .stock-car-gallery .at-showroom-expand{font-size:12px;bottom:8px;right:8px}}
+@media(prefers-reduced-motion:reduce){#catalog .at-showroom *{transition:none!important;animation:none!important}}
+</style>
 </head>
 <body id="at-premium-typography">
 <noscript><div><img src="https://mc.yandex.ru/watch/114014724" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
@@ -390,66 +429,53 @@ function stockSpec(label,value){
  item.append(cap,val);return item;
 }
 function renderStockCar(car){
- const card=document.createElement('article');card.className='stock-car-card';
- const gallery=document.createElement('div');gallery.className='stock-car-gallery';
- const images=(Array.isArray(car.images)?car.images:[]).filter(Boolean);
- let imageIndex=0;
- const img=document.createElement('img');img.className='stock-car-main-image';img.alt=car.imageAlt||car.title||'Автомобиль под заказ';img.loading='lazy';img.decoding='async';
+ const card=document.createElement('article');card.className='stock-car-card at-showroom';
+ const media=document.createElement('div');media.className='at-showroom-media';
+ const gallery=document.createElement('div');gallery.className='stock-car-gallery stock-car-swipe';
+ const images=(Array.isArray(car.images)?car.images:[]).filter(src=>typeof src==='string'&&src.trim());
+ const name=car.title||[car.make,car.model].filter(Boolean).join(' ')||'Автомобиль под заказ';
+ const img=document.createElement('img');img.className='stock-car-main-image';img.alt=car.imageAlt||name;img.loading='lazy';img.decoding='async';
  const badge=document.createElement('span');badge.className='stock-car-badge';badge.textContent='Авто под заказ';
- const counter=document.createElement('span');counter.className='stock-car-counter';
- const thumbs=document.createElement('div');thumbs.className='stock-car-thumbs';
- function setImage(index){if(!images.length)return;imageIndex=(index+images.length)%images.length;img.src=images[imageIndex];counter.textContent=(imageIndex+1)+' / '+images.length;thumbs.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',String(i===imageIndex)));}
- let imageFailures=0;
- img.addEventListener('error',()=>{
-  imageFailures++;
-  if(imageFailures<images.length){setImage(imageIndex+1);return;}
-  img.remove();
-  gallery.classList.add('stock-car-no-image');
-  gallery.style.background='linear-gradient(135deg,#e6e1d3,#c5c9bd)';
- });
- images.forEach((src,i)=>{const t=document.createElement('button');t.type='button';t.className='stock-car-thumb';t.setAttribute('aria-label','Фото '+(i+1));t.setAttribute('aria-current',String(i===0));const ti=document.createElement('img');ti.src=src;ti.alt='';ti.loading='lazy';ti.addEventListener('error',()=>{t.hidden=true;});t.append(ti);t.addEventListener('click',()=>setImage(i));thumbs.append(t);});
+ const counter=document.createElement('span');counter.className='stock-car-counter';counter.setAttribute('aria-live','polite');
+ const thumbs=document.createElement('div');thumbs.className='stock-car-thumbs';thumbs.setAttribute('aria-label','Фотографии автомобиля');
+ const failed=new Set();
+ let imageIndex=0,dialog,dialogImg,dialogCount,expand,prev,next,dPrev,dNext;
+ const animate=image=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)image.animate?.([{opacity:.5},{opacity:1}],{duration:240,easing:'ease-out'});};
+ function setImage(index,dir=1){
+  if(!images.length || failed.size===images.length)return;
+  let candidate=(index%images.length+images.length)%images.length;
+  for(let i=0;i<images.length&&failed.has(candidate);i++) candidate=(candidate+dir+images.length)%images.length;
+  imageIndex=candidate;
+  img.src=images[candidate];img.alt=(car.imageAlt||name)+' — фото '+(candidate+1);
+  counter.textContent=(candidate+1)+' / '+images.length;
+  thumbs.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',String(i===candidate)));
+  if(dialog?.open){dialogImg.src=images[candidate];dialogImg.alt=img.alt;dialogCount.textContent=counter.textContent;}
+  const current=thumbs.children[candidate];if(current){const bounds=thumbs.getBoundingClientRect(),item=current.getBoundingClientRect();if(item.left<bounds.left)thumbs.scrollLeft+=item.left-bounds.left;else if(item.right>bounds.right)thumbs.scrollLeft+=item.right-bounds.right;}
+ }
+ const step=dir=>setImage(imageIndex+dir,dir);
+ const button=(label,copy,className)=>{const b=document.createElement('button');b.type='button';b.className=className||'';b.setAttribute('aria-label',label);b.textContent=copy;return b;};
+ function disableGallery(){img.hidden=true;gallery.classList.add('stock-car-no-image');counter.hidden=true;thumbs.hidden=true;[expand,prev,next].forEach(el=>{if(el)el.hidden=true;});if(dialog?.open)dialog.close();}
+ img.addEventListener('load',()=>animate(img));
+ img.addEventListener('error',()=>{failed.add(imageIndex);if(thumbs.children[imageIndex])thumbs.children[imageIndex].hidden=true;if(failed.size>=images.length)disableGallery();else step(1);});
+ images.forEach((src,i)=>{const t=button('Фото '+(i+1),'','stock-car-thumb');t.setAttribute('aria-current',String(i===0));const ti=document.createElement('img');ti.src=src;ti.alt='';ti.loading='lazy';ti.decoding='async';ti.addEventListener('error',()=>{t.hidden=true;});t.append(ti);t.addEventListener('click',()=>setImage(i));thumbs.append(t);});
+ function addSwipe(element){let start=null;element.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null;},{passive:true});element.addEventListener('touchend',e=>{if(!start)return;const t=e.changedTouches[0];const x=t.clientX-start.clientX,y=t.clientY-start.clientY;start=null;if(Math.abs(x)>45&&Math.abs(x)>Math.abs(y)*1.5)step(x<0?1:-1);},{passive:true});element.addEventListener('touchcancel',()=>{start=null;});}
  if(images.length){
-  gallery.append(img,badge);
-  if (images.length > 1) {
-   gallery.classList.add('stock-car-swipe');
-   let start;
-   gallery.addEventListener('touchstart', event => {
-    start = event.touches.length === 1 ? event.touches[0] : null;
-   }, {passive:true});
-   gallery.addEventListener('touchend', event => {
-    if (!start) return;
-    const touch = event.changedTouches[0];
-    const x = touch.clientX - start.clientX;
-    const y = touch.clientY - start.clientY;
-    start = null;
-    if (Math.abs(x) > 40 && Math.abs(x) > Math.abs(y) * 1.5) setImage(imageIndex + (x < 0 ? 1 : -1));
-   }, {passive:true});
-   gallery.addEventListener('touchcancel', () => { start = null; });
-   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    let preview;
-    img.addEventListener('pointerenter', () => {
-     if (imageIndex !== 0 || preview) return;
-     preview = document.createElement('img');
-     preview.alt = '';
-     preview.className = 'stock-car-hover-preview';
-     preview.addEventListener('load', event => event.currentTarget.classList.add('is-loaded'), {once:true});
-     preview.src = images[1];
-     gallery.append(preview);
-    });
-    gallery.addEventListener('pointerleave', () => {
-     preview?.remove();
-     preview = null;
-    });
-    gallery.addEventListener('click', () => {
-     preview?.remove();
-     preview = null;
-    });
-   }
-  }
-  if(images.length>1){gallery.append(counter);const prev=document.createElement('button');prev.type='button';prev.className='stock-car-prev';prev.textContent='‹';prev.setAttribute('aria-label','Предыдущее фото');prev.addEventListener('click',()=>setImage(imageIndex-1));const next=document.createElement('button');next.type='button';next.className='stock-car-next';next.textContent='›';next.setAttribute('aria-label','Следующее фото');next.addEventListener('click',()=>setImage(imageIndex+1));gallery.append(prev,next);}
+  gallery.append(img,badge,counter);
+  dialog=document.createElement('dialog');dialog.className='at-gallery-dialog';dialog.setAttribute('aria-label','Фотогалерея: '+name);
+  const toolbar=document.createElement('div');toolbar.className='at-gallery-toolbar';const galleryTitle=document.createElement('strong');galleryTitle.textContent=name;const close=button('Закрыть галерею','✕');close.addEventListener('click',()=>dialog.close());toolbar.append(galleryTitle,close);
+  dialogImg=document.createElement('img');dialogImg.addEventListener('load',()=>animate(dialogImg));dialogImg.addEventListener('error',()=>{failed.add(imageIndex);if(failed.size>=images.length)disableGallery();else step(1);});
+  const nav=document.createElement('div');nav.className='at-gallery-nav';dPrev=button('Предыдущее фото в галерее','‹');dNext=button('Следующее фото в галерее','›');dialogCount=document.createElement('span');dialogCount.setAttribute('aria-live','polite');dPrev.addEventListener('click',()=>step(-1));dNext.addEventListener('click',()=>step(1));if(images.length<2){dPrev.hidden=true;dNext.hidden=true;}nav.append(dPrev,dialogCount,dNext);dialog.append(toolbar,dialogImg,nav);
+  function openGallery(){if(failed.size===images.length)return;dialogImg.src=images[imageIndex];dialogImg.alt=img.alt;dialogCount.textContent=counter.textContent;if(typeof dialog.showModal==='function'&&!dialog.open){dialog.showModal();close.focus();}}
+  expand=button('Открыть полноэкранную галерею','⤢  Все фото','at-showroom-expand');expand.addEventListener('click',openGallery);img.addEventListener('click',openGallery);gallery.append(expand);
+  dialog.addEventListener('close',()=>{if(expand.isConnected&&!expand.hidden)expand.focus();});
+  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
+  dialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowRight'?1:-1);}});
+  if(images.length>1){prev=button('Предыдущее фото','‹','stock-car-prev');next=button('Следующее фото','›','stock-car-next');prev.addEventListener('click',()=>step(-1));next.addEventListener('click',()=>step(1));gallery.append(prev,next);addSwipe(gallery);addSwipe(dialogImg);}
   setImage(0);
- }else{gallery.classList.add('stock-car-no-image');gallery.append(badge);gallery.style.background='linear-gradient(135deg,#e6e1d3,#c5c9bd)';}
+ }else{gallery.classList.add('stock-car-no-image');gallery.append(badge);gallery.style.background='#e6e1d3';}
+ media.append(gallery);if(images.length>1)media.append(thumbs);
  const body=document.createElement('div');body.className='stock-car-body';
+ const kicker=document.createElement('span');kicker.className='at-showroom-kicker';kicker.textContent='ПРИМЕР АВТОМОБИЛЯ ПОД ЗАКАЗ';body.append(kicker);
  const titleRow=document.createElement('div');titleRow.className='stock-car-title-row';const titleBox=document.createElement('div');
  const title=document.createElement('h3');title.className='stock-car-title';title.textContent=car.title||[car.make,car.model].filter(Boolean).join(' ');
  const subtitle=document.createElement('div');subtitle.className='stock-car-subtitle';subtitle.textContent=[car.year||'',car.engine?car.engine+' л':'',car.power||''].filter(Boolean).join(' · ');
@@ -466,7 +492,7 @@ function renderStockCar(car){
  [['Год',car.year],['Пробег',car.mileageKm!=null?new Intl.NumberFormat('ru-RU').format(car.mileageKm)+' км':''],['Двигатель',car.engine?car.engine+' л':''],['Мощность',car.power],['Топливо',car.fuel],['Коробка',car.transmission],['Привод',car.drive],['Состояние',car.condition],['Цвет',car.color],['Срок доставки',car.deliveryTime]].forEach(pair=>{const el=stockSpec(pair[0],pair[1]);if(el)specs.append(el);});
  body.append(specs);
  const actions=document.createElement('div');actions.className='stock-car-actions';
- const contact=document.createElement('a');contact.className='stock-car-contact';contact.href=leadContactUrl;contact.target='_blank';contact.rel='noopener';contact.textContent='Оставить заявку';
+ const contact=document.createElement('a');contact.className='stock-car-contact';contact.href=leadContactUrl+'?text='+encodeURIComponent('Здравствуйте! Интересует '+name+(car.year?' '+car.year:'')+' под заказ. Подскажите актуальную стоимость, комплектацию и условия доставки.');contact.target='_blank';contact.rel='noopener';contact.textContent='Узнать стоимость в Telegram ↗';
  const details=document.createElement('a');details.className='stock-car-details';details.href='#contacts';details.textContent='Уточнить условия';
  actions.append(contact,details);body.append(actions);
  const creditLink=document.createElement('a');
@@ -476,7 +502,7 @@ function renderStockCar(car){
   creditLink.textContent='Рассчитать покупку в кредит ↗';
   body.append(creditLink);
  }
- card.append(gallery);if(images.length>1)card.append(thumbs);card.append(body);return card;
+ card.append(media,body);if(dialog)card.append(dialog);return card;
 }
 /* The public catalog contains only order examples. */
 const catalogPageSize=6;
