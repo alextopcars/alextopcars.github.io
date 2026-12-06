@@ -694,7 +694,7 @@
  
 /* Original ALEX.TOPCARS artwork and revised first-screen copy. */
 .header .brand--reference .reference-logo-image{mix-blend-mode:lighten}
-.reference-footer-brand .reference-logo-image{mix-blend-mode:normal;background:#071c15;border-radius:5px}
+
 .approved-location{display:block;margin:0 0 12px;color:#f2ce82;font:750 clamp(10px,1vw,13px)/1.45 Onest,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-shadow:0 1px 8px #000b}
 .approved-hero h1 .hero-head-white{color:#fffaf0}
 .approved-hero h1 .hero-head-gold{color:#f2ce82;font-style:italic}
