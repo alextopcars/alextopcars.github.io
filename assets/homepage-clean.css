@@ -264,19 +264,19 @@
   z-index: 2;
 }
 .opening-cinema > .approved-benefits-strip {
-  background: linear-gradient(180deg, rgba(5, 35, 27, 0.74), rgba(4, 28, 21, 0.84));
-  border-top: 1px solid rgba(232, 195, 111, 0.32);
-  border-bottom: 1px solid rgba(232, 195, 111, 0.32);
-  color: #fff9ed;
-  -webkit-backdrop-filter: blur(5px);
-  backdrop-filter: blur(5px);
+  background: rgba(250, 247, 239, 0.74);
+  border-top: 1px solid rgba(180, 143, 73, 0.46);
+  border-bottom: 1px solid rgba(180, 143, 73, 0.46);
+  color: #113b2b;
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
 }
 .opening-cinema > .approved-benefits-strip .approved-benefit,
 .opening-cinema > .approved-benefits-strip .approved-benefit span {
-  color: #fff9ed;
+  color: #113b2b;
 }
 .opening-cinema > .approved-benefits-strip .approved-benefit svg {
-  stroke: #e8c36f;
+  stroke: #94671f;
 }
 .opening-cinema > .cinema-fade {
   position: relative;
