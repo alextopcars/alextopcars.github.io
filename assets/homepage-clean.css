@@ -714,7 +714,7 @@
 .opening-cinema{position:relative;isolation:isolate;overflow:visible!important}
 .opening-cinema::after{display:none}
 .opening-cinema>.at-hero-media{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:clip;clip-path:inset(0)}
-.opening-cinema>.at-hero-media .at-hero-viewport{position:sticky;top:0;width:100%;height:100vh;height:100svh;overflow:hidden;background:#0c3025 url("hero-restored-20261206-poster.jpg") center center / cover no-repeat}
+.opening-cinema>.at-hero-media .at-hero-viewport{position:sticky;top:0;width:100%;height:100vh;height:100svh;overflow:hidden;background:#0c3025 url("hero-neural-20261206-poster.jpg") center center / cover no-repeat}
 .opening-cinema>.at-hero-media video{display:block;width:100%;height:100%;object-fit:cover;object-position:center center;border:0;pointer-events:none}
 .opening-cinema>.at-hero-media .at-hero-viewport::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(3,24,18,.55),rgba(3,24,18,.20) 44%,rgba(3,24,18,.05) 80%),linear-gradient(180deg,rgba(3,24,18,.08),rgba(3,24,18,.24))}
 .opening-cinema>.approved-hero,.opening-cinema>#how,.opening-cinema>.order-destinations,.opening-cinema>.approved-benefits-strip{position:relative;z-index:2}
