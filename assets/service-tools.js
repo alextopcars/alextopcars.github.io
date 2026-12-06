@@ -1,20 +1,22 @@
 (()=>{"use strict";
-const zones={
-  body:["Кузов и лакокрасочное покрытие","Состояние панелей, равномерность зазоров, следы ремонта и коррозии. Толщину покрытия оценивают подходящим прибором."],
-  glass:["Стёкла и оптика","Сколы, трещины, запотевание, маркировка и совпадение дат выпуска деталей с историей автомобиля."],
-  interior:["Салон и системы безопасности","Износ салона, работа органов управления, индикаторы ошибок и доступные сведения о подушках безопасности."],
-  engine:["Двигатель и трансмиссия","Внешние утечки, посторонние шумы, запуск и доступная диагностика. Возможности зависят от доступа к автомобилю."],
-  chassis:["Ходовая часть","Состояние шин, тормозов, подвески и следы повреждений. Для полноценной оценки может потребоваться подъёмник."],
-  documents:["VIN и документы","Сверка идентификаторов с документами, доступные сведения об истории, ограничениях и статусе ввоза."]
-};
-function selectZone(key){
-  if(!zones[key])return;
-  document.getElementById("zoneTitle").textContent=zones[key][0];document.getElementById("zoneDescription").textContent=zones[key][1];
-  document.querySelectorAll(".at-diagram-zone").forEach(function(z){const on=z.dataset.zone===key;z.classList.toggle("at-is-selected",on);z.setAttribute("aria-pressed",String(on));});
-  document.querySelectorAll("[data-zone-button]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.zoneButton===key));});
+const selection=document.getElementById("atSelectionForm");
+if(selection){
+ const model=selection.elements.namedItem("model");
+ selection.querySelector("button[type=submit]").disabled=false;
+ const field=name=>String(selection.elements.namedItem(name).value||"").trim();
+ model.addEventListener("input",()=>{model.setCustomValidity("");});
+ selection.addEventListener("submit",event=>{
+   event.preventDefault();
+   const name=field("model"),budget=field("budget"),notes=field("notes");
+   if(!name){model.setCustomValidity("Укажите марку, модель или напишите, что нужна рекомендация.");model.reportValidity();return;}
+   model.setCustomValidity("");
+   if(!selection.reportValidity())return;
+   const message=["Здравствуйте! Хочу заказать автомобиль.","Марка и модель: "+name,"Страна покупки: "+field("country"),budget?"Бюджет: "+new Intl.NumberFormat("ru-RU").format(Number(budget))+" ₽":"Бюджет: обсуждается","Кузов: "+field("body"),notes?"Требования: "+notes:""].filter(Boolean).join("\n");
+   const href="https://t.me/+79192826666?text="+encodeURIComponent(message);
+   // Navigation is a user-initiated draft, not an automatic message.
+   window.location.assign(href);
+ });
 }
-document.querySelectorAll(".at-diagram-zone").forEach(function(z){z.addEventListener("click",function(){selectZone(z.dataset.zone);});z.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();selectZone(z.dataset.zone);}});});
-document.querySelectorAll("[data-zone-button]").forEach(function(b){b.addEventListener("click",function(){selectZone(b.dataset.zoneButton);});});
 const calc=document.getElementById("importCalculator"), calcValue=function(name){return calc.querySelector('[name="'+name+'"]');}, currency=calcValue("currency"), rate=calcValue("rate"), rateLabel=document.getElementById("rateLabel"), calcError=document.getElementById("calcError");
 const resetResult=()=>{document.getElementById("calcResult").hidden=true;calcError.hidden=true;};calc.addEventListener("input",resetResult);calc.addEventListener("change",resetResult);
 currency.addEventListener("change",function(){const rub=currency.value==="RUB";rate.required=!rub;rate.disabled=rub;rate.placeholder=rub?"Для RUB курс не нужен":"Введите курс вручную";rateLabel.firstChild.textContent=rub?"Курс не требуется":"Курс, ₽ за 1 единицу валюты";});
