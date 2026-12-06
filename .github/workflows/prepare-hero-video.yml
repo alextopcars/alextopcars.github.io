@@ -1,0 +1,32 @@
+name: Prepare ALEX.TOPCARS hero video
+on:
+  push:
+    branches: [media/hero-20261206]
+    paths: ['.github/workflows/prepare-hero-video.yml', 'media-source/**']
+permissions:
+  contents: write
+jobs:
+  encode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore and inspect original
+        run: |
+          cat media-source/video.part1 media-source/video.part2 > /tmp/source.mp4
+          test "$(stat -c%s /tmp/source.mp4)" = 14201037
+          ffprobe -v error -show_streams -show_format /tmp/source.mp4
+      - name: Create enhanced web video
+        run: |
+          mkdir -p assets
+          ffmpeg -hide_banner -y -i /tmp/source.mp4 -map 0:v:0 -an -vf "hflip,eq=contrast=1.025:saturation=1.035,unsharp=5:5:0.25:5:5:0.0" -c:v libx264 -preset medium -crf 19 -maxrate 10M -bufsize 20M -pix_fmt yuv420p -movflags +faststart assets/hero-20261206-4k.mp4
+          ffmpeg -hide_banner -y -i /tmp/source.mp4 -map 0:v:0 -an -vf "hflip,scale=1080:1920:flags=lanczos,eq=contrast=1.025:saturation=1.035,unsharp=5:5:0.25:5:5:0.0" -c:v libx264 -preset medium -crf 18 -maxrate 5M -bufsize 10M -pix_fmt yuv420p -movflags +faststart assets/hero-20261206-mobile.mp4
+          ffmpeg -hide_banner -y -ss 1 -i assets/hero-20261206-mobile.mp4 -frames:v 1 -vf "scale=720:1280:flags=lanczos" -q:v 3 assets/hero-20261206-poster.jpg
+          for file in assets/hero-20261206-*.mp4; do ffprobe -v error -show_entries stream=codec_name,width,height,avg_frame_rate -show_entries format=duration,size -of json "$file"; ffmpeg -v error -i "$file" -f null -; done
+      - name: Commit processed assets to isolated branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/hero-20261206-*
+          git commit -m "Prepare enhanced silent 4K and mobile hero video"
+          git push
