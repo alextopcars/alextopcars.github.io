@@ -1,0 +1,56 @@
+name: Compare source and neural restoration
+on:
+  push:
+    branches: [media/hero-full-20261206]
+    paths: ['.github/workflows/hero-neural-preview.yml']
+permissions:
+  contents: write
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: python -m pip install --quiet opencv-contrib-python-headless
+      - name: Compare true source detail
+        run: |
+          set -e
+          cat media-source-full/video.part1 media-source-full/video.part2 > /tmp/source.mp4
+          echo "7a70c247e9acdb46a467e873a97c751a3c7885ee3f1507a2a779b5333fd85b47  /tmp/source.mp4" | sha256sum -c -
+          curl -fLsS https://raw.githubusercontent.com/Saafke/FSRCNN_Tensorflow/master/models/FSRCNN_x2.pb -o /tmp/FSRCNN_x2.pb
+          curl -fLsS https://raw.githubusercontent.com/Saafke/FSRCNN_Tensorflow/master/models/FSRCNN_x3.pb -o /tmp/FSRCNN_x3.pb
+          python - <<'PY'
+          import cv2 as cv, numpy as np
+          cv.setNumThreads(2)
+          source=cv.VideoCapture('/tmp/source.mp4')
+          published=cv.VideoCapture('assets/hero-restored-20261206-desktop.mp4')
+          models=[]
+          for scale in (2,3):
+              sr=cv.dnn_superres.DnnSuperResImpl_create()
+              sr.readModel('/tmp/FSRCNN_x%d.pb'%scale)
+              sr.setModel('fsrcnn',scale)
+              models.append(sr)
+          def get(cap,t):
+              cap.set(cv.CAP_PROP_POS_MSEC,t*1000);ok,f=cap.read();assert ok;return f
+          rows=[]
+          for t in (1.5,5.5,8.5):
+              f=get(source,t)[1314:2526,:,:]
+              cur=get(published,t)
+              a=models[0].upsample(cv.resize(f,(1080,606),interpolation=cv.INTER_AREA))
+              b=models[1].upsample(cv.resize(f,(720,404),interpolation=cv.INTER_AREA))
+              imgs=[f,cur,a,b]
+              def panel(img,label):
+                  # Center detail crop, shown at 1:1 on the comparison.
+                  p=img[380:740,780:1380].copy()
+                  cv.rectangle(p,(0,0),(599,30),(0,0,0),-1)
+                  cv.putText(p,label,(10,21),cv.FONT_HERSHEY_SIMPLEX,.62,(255,255,255),1,cv.LINE_AA)
+                  return p
+              rows.append(np.hstack([panel(img,label) for img,label in zip(imgs,['SOURCE','CURRENT SITE','NEURAL x2','NEURAL x3'])]))
+          cv.imwrite('assets/hero-neural-comparison.jpg',np.vstack(rows),[cv.IMWRITE_JPEG_QUALITY,87])
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/hero-neural-comparison.jpg
+          git commit -m "Compare source and neural restoration samples"
+          git push
