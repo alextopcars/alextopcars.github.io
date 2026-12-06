@@ -76,6 +76,47 @@
 @media(max-width:480px){#catalog .at-showroom .stock-car-gallery{aspect-ratio:4/3}#catalog .at-showroom .stock-car-body{padding:16px;gap:10px}#catalog .at-showroom .stock-car-thumb{flex-basis:64px;height:45px}#catalog .at-showroom .stock-car-badge,#catalog .at-showroom .stock-car-counter{font-size:10px;top:8px;padding:6px 8px}#catalog .at-showroom .stock-car-gallery .at-showroom-expand{font-size:12px;bottom:8px;right:8px}}
 @media(prefers-reduced-motion:reduce){#catalog .at-showroom *{transition:none!important;animation:none!important}}
 </style>
+
+<style id="at-car-configurator">
+#catalog .at-config-open{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;padding:12px 14px;background:#e8dac0;color:#173e30;border:1px solid #c4a774;border-radius:9px;font:700 14px/1.4 Raleway,Arial,sans-serif;cursor:pointer;grid-column:1/-1}
+#catalog .at-config-open:hover{background:#decbab}
+#catalog .at-config{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(1100px,calc(100% - 24px));max-width:none;max-height:calc(100% - 24px);overflow:auto;overscroll-behavior:contain;border:1px solid #c6ac7c;background:#faf8f2;color:#173d30;border-radius:18px;padding:clamp(14px,2.4vw,28px);font:500 15px/1.45 Raleway,Arial,sans-serif}
+#catalog .at-config::backdrop{background:#071710dd}
+#catalog .at-config *,#catalog .at-config *::before,#catalog .at-config *::after{box-sizing:border-box}
+#catalog .at-config-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}
+#catalog .at-config-head h3{font:650 clamp(28px,4vw,44px)/1.1 'Cormorant Garamond',Georgia,serif;margin:4px 0;color:#173d30}
+#catalog .at-config-head small{color:#8a6329;font-weight:700;letter-spacing:.09em;font-size:11px}
+#catalog .at-config-close{min-width:44px;height:44px;border:1px solid #cbbd9f;background:#fff9ed;color:#173d30;border-radius:50%;cursor:pointer;font-size:20px}
+#catalog .at-config-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}
+#catalog .at-config-visual{min-width:0}
+#catalog .at-config-tabs{display:flex;gap:8px;margin-bottom:10px}
+#catalog .at-config-tabs button{flex:1;min-height:44px;border:1px solid #cbbd9f;border-radius:8px;background:#fff;color:#173d30;cursor:pointer;font-weight:700}
+#catalog .at-config-tabs button[aria-pressed=true]{background:#173d30;color:#fff}
+#catalog .at-config-photo{position:relative;isolation:isolate;aspect-ratio:4/3;background:#eae7de;overflow:hidden;border-radius:12px}
+#catalog .at-config-photo img{width:100%;height:100%;display:block;object-fit:contain}
+#catalog .at-config-photo svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .3s}
+#catalog .at-config-photo .at-config-paint{mix-blend-mode:multiply}
+#catalog .at-config-photo .at-config-seat{mix-blend-mode:screen}
+#catalog .at-config-photo [hidden]{display:none!important}
+#catalog .at-config-label{font-size:12px;color:#5e685f;margin:10px 0 0;line-height:1.5}
+#catalog .at-config-controls{min-width:0;display:grid;gap:14px}
+#catalog .at-config-controls fieldset{min-width:0;margin:0;padding:0 0 12px;border:0;border-bottom:1px solid #ddd4c3}
+#catalog .at-config-controls legend{font-weight:750;margin-bottom:8px;color:#173d30;font-size:14px}
+#catalog .at-config-swatches{display:flex;flex-wrap:wrap;gap:8px}
+#catalog .at-config-swatch{display:flex;align-items:center;gap:7px;min-height:44px;padding:6px 9px;border:1px solid #d8cebb;border-radius:8px;background:#fff;color:#29443a;font-size:12px;cursor:pointer}
+#catalog .at-config-swatch[aria-pressed=true]{border-color:#173d30;box-shadow:inset 0 0 0 1px #173d30;background:#f1eee4}
+#catalog .at-config-swatch i{width:22px;height:22px;border:1px solid #aaa69b;border-radius:50%;flex:none;background:var(--swatch)}
+#catalog .at-config-select{width:100%;min-height:44px;padding:8px;border:1px solid #d5c7ab;border-radius:8px;background:white;color:#173d30;font:inherit}
+#catalog .at-config-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px}
+#catalog .at-config-options label{display:flex;align-items:center;gap:8px;font-size:13px;min-height:36px;cursor:pointer}
+#catalog .at-config-options input{width:18px;height:18px;accent-color:#173d30;flex:none}
+#catalog .at-config-summary{margin:0;padding:12px;border-radius:9px;background:#eee9dc;font-size:13px;overflow-wrap:anywhere}
+#catalog .at-config-send{display:block;text-align:center;text-decoration:none;min-height:48px;background:#173d30;color:#fff!important;border-radius:8px;padding:14px 12px;font-weight:750}
+#catalog .at-config-reset{min-height:44px;background:transparent;border:0;color:#6d542c;text-decoration:underline;cursor:pointer;font:inherit;font-size:13px}
+#catalog .at-config button:focus-visible,#catalog .at-config a:focus-visible,#catalog .at-config input:focus-visible,#catalog .at-config select:focus-visible,#catalog .at-config-open:focus-visible{outline:3px solid #a77e36;outline-offset:3px}
+@media(max-width:760px){#catalog .at-config-grid{grid-template-columns:minmax(0,1fr);gap:16px}#catalog .at-config-head{margin-bottom:12px}#catalog .at-config-options{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){#catalog .at-config-photo svg{transition:none}}
+</style>
 </head>
 <body id="at-premium-typography">
 <noscript><div><img src="https://mc.yandex.ru/watch/114014724" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
@@ -428,6 +469,85 @@ function stockSpec(label,value){
  const val=document.createElement('b');val.textContent=String(value);
  item.append(cap,val);return item;
 }
+
+/* Photo-based trial configurator: specific to the verified Kia catalog assets. */
+function createKiaConfigurator(car,images){
+ const base='/assets/homepage-media/kia-seltos/';
+ if(!images.includes(base+'photo_1_kia_seltos_catalog.jpg')||!images.includes(base+'photo_8_kia_seltos_catalog.jpg'))return null;
+ const open=document.createElement('button');open.type='button';open.className='at-config-open';open.textContent='✦  Настроить автомобиль';
+ const panel=document.createElement('dialog');panel.className='at-config';panel.setAttribute('aria-label','Конфигуратор Kia Seltos');
+ panel.innerHTML=`
+ <div class="at-config-head"><div><small>ПОДБОР ПОД ЗАКАЗ · ТЕСТ</small><h3>Ваш Kia Seltos</h3><span>Настройте пожелания к автомобилю</span></div><button class="at-config-close" type="button" aria-label="Закрыть конфигуратор">×</button></div>
+ <div class="at-config-grid">
+  <div class="at-config-visual">
+   <div class="at-config-tabs" aria-label="Вид автомобиля"><button type="button" data-view="body" aria-pressed="true">Кузов</button><button type="button" data-view="seat" aria-pressed="false">Салон</button></div>
+   <div class="at-config-photo">
+    <img alt="Kia Seltos — оригинальное фото из каталога" width="1280" height="960">
+    <svg class="at-config-paint" viewBox="0 0 1280 960" aria-hidden="true" style="opacity:0">
+      <g fill="#ffffff" fill-rule="evenodd">
+       <path d="M100 527 Q101 508 151 487 Q218 458 373 436 Q451 445 500 448 L625 450 Q624 486 616 500 Q531 525 396 538 Q219 557 118 534Z"/>
+       <path d="M620 450 L708 450 L705 461 Q721 469 730 473 L738 462 L824 450 L903 428 L1044 407 Q1096 394 1128 360 L1145 342 Q1160 378 1184 397 L1198 407 L1180 429 L1215 427 Q1228 466 1228 508 L1222 554 L1213 559 Q1210 520 1174 502 Q1128 485 1101 513 Q1082 538 1073 593 L959 620 L827 654 L780 679 L728 700 L715 590 Q687 559 645 556 Q571 549 527 582 Q483 615 455 759 L410 777 Q380 790 326 780 L301 778 L260 727 Q217 710 171 704 L170 665 Q230 669 268 653 Q278 647 294 592 L320 594 L317 628 Q348 647 421 616 Q459 602 473 556 L526 536 L561 514 L611 503 Z M891 473 Q907 464 934 466 Q946 467 940 478 L916 486 Q892 491 891 473 Z M1079 442 Q1092 434 1110 437 Q1123 439 1118 448 Q1098 458 1081 454 Z M347 683 Q368 674 397 686 Q407 690 407 747 Q394 766 370 756 Q350 740 347 722 Z"/>
+       <path d="M68 608 Q92 631 133 646 Q159 658 170 661 L171 704 L85 682 Q67 683 67 666 Z M73 718 L88 734 L238 780 L247 748 L260 753 L282 783 L304 790 L289 794 L79 739 Z"/>
+       <path d="M762 710 Q784 691 822 674 L958 639 L1072 611 Q1068 628 1058 638 L961 661 L825 694 Z"/>
+      </g>
+    </svg>
+    <svg class="at-config-seat" viewBox="0 0 1280 960" aria-hidden="true" hidden style="opacity:0">
+      <g fill="#eee0bd">
+       <path d="M345 420 Q347 396 378 391 Q483 372 607 392 Q680 408 695 460 L711 508 Q673 507 653 521 L525 507 L356 499 Q340 488 345 420Z"/>
+       <path d="M350 504 Q423 484 524 515 L654 528 Q659 561 707 568 L713 604 Q665 606 639 616 Q483 604 451 642 Q388 632 316 647 L305 652 Q315 555 350 504Z"/>
+       <path d="M304 655 Q326 632 449 648 Q508 640 558 650 L753 641 Q805 697 837 829 L855 863 Q826 906 714 900 L432 866 Q369 851 290 862 L248 879 Q256 779 304 655Z M250 890 Q284 864 309 868 Q357 932 533 943 L829 947 L848 960 L280 960 Q253 936 250 890Z"/>
+       <path d="M805 52 Q854 60 872 37 Q901 4 970 0 L938 84 L770 424 L733 465 Q706 440 701 393 L714 317 L793 67Z"/>
+       <path d="M818 0 Q877 -6 859 50 L813 55 Q787 37 798 9Z"/>
+       <path d="M989 25 Q1014 5 1030 0 L1025 72 Q1024 107 1089 118 L1184 113 L1149 203 L1116 267 L930 226 L960 149 Q984 90 989 25Z"/>
+       <path d="M1032 0 L1190 0 Q1193 42 1174 90 Q1144 119 1089 104 Q1041 93 1032 50Z"/>
+       <path d="M925 237 L1106 279 L1010 470 L964 556 L948 586 L933 618 Q873 581 822 526 Q816 468 855 385Z"/>
+       <path d="M805 535 Q854 583 931 626 L909 701 L892 721 Q845 699 796 635 L768 609Z"/>
+      </g>
+    </svg>
+   </div>
+   <p class="at-config-label" aria-live="polite"></p>
+   <p class="at-config-label">Оттенки — приблизительная визуализация на оригинальном фото. Это не подтверждение заводской комплектации или наличия.</p>
+  </div>
+  <div class="at-config-controls">
+   <fieldset><legend>01 / Цвет кузова</legend><div class="at-config-swatches" data-group="body"></div></fieldset>
+   <fieldset><legend>02 / Цвет салона</legend><div class="at-config-swatches" data-group="seat"></div></fieldset>
+   <fieldset><legend>03 / Желаемая комплектация</legend><select class="at-config-select" aria-label="Желаемая комплектация"><option>Без предпочтений</option><option>Базовая</option><option>Расширенная</option><option>Максимальная</option></select></fieldset>
+   <fieldset><legend>04 / Пожелания к оснащению</legend><div class="at-config-options"><label><input type="checkbox" value="Подогрев сидений">Подогрев сидений</label><label><input type="checkbox" value="Камеры кругового обзора">Камеры 360°</label><label><input type="checkbox" value="Панорамная крыша">Панорамная крыша</label><label><input type="checkbox" value="Адаптивный круиз-контроль">Адаптивный круиз</label></div></fieldset>
+   <p class="at-config-summary" aria-live="polite"></p>
+   <a class="at-config-send" target="_blank" rel="noopener noreferrer">Рассчитать под ключ в Telegram ↗</a>
+   <button class="at-config-reset" type="button">Сбросить пожелания</button>
+  </div>
+ </div>`;
+ const colors={body:[['Белый','#f7f8f4',0],['Чёрный','#272d30',.86],['Серебристый','#a1a8af',.58],['Тёмно-зелёный','#244b3c',.8],['Тёмно-синий','#273d58',.78]],seat:[['Чёрный','#262c30',0],['Бежевый','#e3c99e',.67],['Коричневый','#b07b50',.53]]};
+ const state={body:0,seat:0,view:'body'};
+ const img=panel.querySelector('img'),paint=panel.querySelector('.at-config-paint'),seat=panel.querySelector('.at-config-seat'),select=panel.querySelector('select'),send=panel.querySelector('.at-config-send');
+ function update(){
+  const body=colors.body[state.body],inside=colors.seat[state.seat],isBody=state.view==='body';
+  const source=base+(isBody?'photo_1':'photo_8')+'_kia_seltos_catalog.jpg';
+  if(img.getAttribute('src')!==source)img.src=source;
+  img.alt=isBody?'Kia Seltos — кузов, исходное фото':'Kia Seltos — задний ряд сидений, исходное фото';
+  paint.toggleAttribute('hidden',!isBody);seat.toggleAttribute('hidden',isBody);
+  paint.querySelector('g').setAttribute('fill',body[1]);paint.style.opacity=body[2];
+  seat.querySelector('g').setAttribute('fill',inside[1]);seat.style.opacity=inside[2];
+  panel.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===state.view)));
+  panel.querySelectorAll('[data-group]').forEach(group=>Array.from(group.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===state[group.dataset.group]))));
+  panel.querySelector('.at-config-label').textContent=(isBody?'Кузов: '+body[0]:'Салон: '+inside[0])+((isBody?body[2]:inside[2])?' (визуализация)':' (исходное фото)');
+  const options=Array.from(panel.querySelectorAll('input:checked')).map(x=>x.value);
+  const line='Кузов: '+body[0]+' · Салон: '+inside[0]+' · '+select.value+(options.length?' · '+options.join(', '):'');
+  panel.querySelector('.at-config-summary').textContent=line+'. Точная стоимость и доступность — по запросу.';
+  send.href=leadContactUrl+'?text='+encodeURIComponent('Здравствуйте! Хочу подобрать Kia Seltos '+(car.year||'')+' под заказ.\nПожелания: '+line+'.\nПодскажите доступные варианты и стоимость под ключ.');
+ }
+ Object.keys(colors).forEach(key=>colors[key].forEach((item,i)=>{
+  const b=document.createElement('button');b.type='button';b.className='at-config-swatch';b.setAttribute('aria-pressed','false');const dot=document.createElement('i');dot.setAttribute('aria-hidden','true');dot.style.setProperty('--swatch',item[1]);b.append(dot,document.createTextNode(item[0]));b.addEventListener('click',()=>{state[key]=i;state.view=key;update();});panel.querySelector('[data-group="'+key+'"]').append(b);
+ }));
+ panel.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{state.view=b.dataset.view;update();}));
+ panel.addEventListener('change',update);
+ panel.querySelector('.at-config-reset').addEventListener('click',()=>{state.body=0;state.seat=0;state.view='body';select.selectedIndex=0;panel.querySelectorAll('input:checked').forEach(x=>x.checked=false);update();});
+ const close=panel.querySelector('.at-config-close');close.addEventListener('click',()=>panel.close());
+ panel.addEventListener('close',()=>{if(open.isConnected)open.focus();});panel.addEventListener('click',e=>{if(e.target===panel)panel.close();});
+ open.addEventListener('click',()=>{update();if(!panel.open){panel.showModal();close.focus();}});
+ return {open,panel};
+}
 function renderStockCar(car){
  const card=document.createElement('article');card.className='stock-car-card at-showroom';
  const media=document.createElement('div');media.className='at-showroom-media';
@@ -502,7 +622,8 @@ function renderStockCar(car){
   creditLink.textContent='Рассчитать покупку в кредит ↗';
   body.append(creditLink);
  }
- card.append(media,body);if(dialog)card.append(dialog);return card;
+ const config=createKiaConfigurator(car,images);if(config)actions.prepend(config.open);
+ card.append(media,body);if(dialog)card.append(dialog);if(config)card.append(config.panel);return card;
 }
 /* The public catalog contains only order examples. */
 const catalogPageSize=6;
