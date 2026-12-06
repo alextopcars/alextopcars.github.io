@@ -732,3 +732,56 @@
 
 /* Keep the longer headline readable on compact phones. */
 @media(max-width:365px){.opening-cinema>#home.approved-hero h1{font-size:32px!important;overflow-wrap:anywhere}}
+
+/* Unified translucent light surfaces for the four introductory sections. */
+.opening-cinema {
+  --opening-glass: rgba(250, 247, 239, .82);
+  --opening-glass-border: rgba(180, 143, 73, .58);
+  --opening-glass-ink: #113b2b;
+  --opening-glass-gold: #94671f;
+  --opening-glass-radius: 22px;
+}
+.opening-cinema > #how .reference-process,
+.opening-cinema #import .import-country-card,
+.opening-cinema #import .import-delivery-timing,
+.opening-cinema > .approved-benefits-strip .approved-benefits-grid {
+  background: var(--opening-glass) !important;
+  border: 1px solid var(--opening-glass-border);
+  border-radius: var(--opening-glass-radius);
+  color: var(--opening-glass-ink);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  box-shadow: 0 6px 20px rgba(4, 24, 18, .12);
+}
+.opening-cinema #import .import-country-card::before { content: none; }
+.opening-cinema #import .import-country-card h3,
+.opening-cinema #import .import-country-card p,
+.opening-cinema #import .import-delivery-timing__title,
+.opening-cinema #import .import-delivery-timing__item b,
+.opening-cinema #import .import-delivery-timing__item strong,
+.opening-cinema #import .import-delivery-timing small {
+  color: var(--opening-glass-ink);
+  text-shadow: none;
+}
+.opening-cinema #import .import-country-card:hover,
+.opening-cinema #import .import-country-card:focus-within {
+  background: rgba(250, 247, 239, .94) !important;
+  border-color: var(--opening-glass-gold);
+}
+.opening-cinema #import .import-delivery-timing__item {
+  background: rgba(255, 253, 249, .46);
+  border-color: rgba(148, 103, 31, .32);
+}
+.opening-cinema > .approved-benefits-strip {
+  background: transparent;
+  border: 0;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.opening-cinema > .approved-benefits-strip .approved-benefits-grid {
+  padding: 12px 10px;
+}
+@media (max-width: 600px) {
+  .opening-cinema { --opening-glass-radius: 18px; }
+  .opening-cinema > .approved-benefits-strip .approved-benefits-grid { padding: 12px 8px; }
+}
