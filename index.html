@@ -35,7 +35,7 @@
 <!-- Approved competitor-inspired reference 2026-11-30 -->
 
 
-<link rel="stylesheet" href="assets/homepage-clean.css?v=20261206-hero-video">
+<link rel="stylesheet" href="assets/homepage-clean.css?v=20261206-full-video">
 <link rel="stylesheet" href="assets/service-tools.css?v=20261206-selection">
 </head>
 <body id="at-premium-typography">
@@ -63,11 +63,12 @@
 </header>
 <main>
 <div class="opening-cinema">
+  <div class="at-hero-media" aria-hidden="true">
+    <div class="at-hero-viewport"><video id="atHeroVideo" muted loop playsinline preload="none" poster="assets/hero-full-20261206-poster.jpg" data-desktop="assets/hero-full-20261206-desktop.mp4" data-mobile="assets/hero-full-20261206-mobile.mp4" tabindex="-1"></video></div>
+  </div>
+
 
 <section class="approved-hero" id="home">
-  <div class="at-hero-media" aria-hidden="true">
-    <video id="atHeroVideo" muted loop playsinline preload="none" poster="assets/hero-20261206-poster.jpg" data-desktop="assets/hero-20261206-desktop.mp4" data-mobile="assets/hero-20261206-mobile.mp4" tabindex="-1"></video>
-  </div>
 <div class="container">
     <div class="approved-hero__copy">
       <div class="approved-location">ALEX.TOPCARS · БЕЛГОРОД · ВСЯ РОССИЯ</div>
@@ -552,6 +553,6 @@ fetchStockFeed('data/cars.json').then(available=>{
 
 
 <script src="assets/service-tools.js?v=20261206-selection" defer></script>
-<script src="assets/hero-video.js?v=20261206" defer></script>
+<script src="assets/hero-video.js?v=20261206-full" defer></script>
 </body>
 </html>

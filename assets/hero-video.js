@@ -1,4 +1,4 @@
-/* Keep the high-resolution hero on desktop, a lighter version on mobile, and a still image for reduced motion. */
+/* One continuous viewport video for the pre-catalog area; pause when that area leaves view. */
 (()=>{'use strict';
  const video=document.getElementById('atHeroVideo');if(!video)return;
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
