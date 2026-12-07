@@ -47,9 +47,12 @@ document.getElementById("calculate").addEventListener("click",function(){
 const full=document.getElementById("atFullCalc");if(full)full.addEventListener("click",()=>{
  const target=document.getElementById("autoImportCalculator"), opener=document.querySelector("[data-open-calculator]");
  if(!target||!opener)return;
+ // Open first: the country selector sets a default currency on the opener click.
+ // The listing's explicit currency and price must take precedence.
+ opener.click();
  const price=calcValue("price").valueAsNumber;if(Number.isFinite(price)&&price>0&&price<=1e12)target.elements.namedItem("price").value=String(price);
  if(currency.value)target.elements.namedItem("currency").value=currency.value;
- target.dispatchEvent(new Event("change",{bubbles:true}));opener.click();
+ target.dispatchEvent(new Event("change",{bubbles:true}));
 });
 // Use the same published CBR feed as the existing calculator; manual override is allowed.
 let listingRates=null;let rateEdited=false;
