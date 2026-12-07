@@ -35,7 +35,7 @@
 <!-- Approved competitor-inspired reference 2026-11-30 -->
 
 
-<link rel="stylesheet" href="assets/homepage-clean.css?v=20261207-footer">
+<link rel="stylesheet" href="assets/homepage-clean.css?v=20261207-compact-catalog">
 <link rel="stylesheet" href="assets/service-tools.css?v=20261206-selection">
 </head>
 <body id="at-premium-typography">
@@ -470,36 +470,41 @@ function renderStockCar(car){
  const titleRow=document.createElement('div');titleRow.className='stock-car-title-row';const titleBox=document.createElement('div');
  const title=document.createElement('h3');title.className='stock-car-title';title.textContent=car.title||[car.make,car.model].filter(Boolean).join(' ');
  const subtitle=document.createElement('div');subtitle.className='stock-car-subtitle';subtitle.textContent=[car.year||'',car.engine?car.engine+' л':'',car.power||''].filter(Boolean).join(' · ');
+ if(!subtitle.textContent)subtitle.textContent='Индивидуальный подбор';
  titleBox.append(title,subtitle);titleRow.append(titleBox);body.append(titleRow);
  const price=document.createElement('div');price.className='stock-car-price';
  const listedPrice=car.priceRub!==null&&car.priceRub!==undefined&&Number.isFinite(Number(car.priceRub))&&Number(car.priceRub)>0?Number(car.priceRub):null;
  price.textContent=listedPrice===null?'Цена по запросу':rubles.format(listedPrice);
  body.append(price);
+ const detailsPanel=document.createElement('details');detailsPanel.className='stock-car-expand';
+ const detailsSummary=document.createElement('summary');detailsSummary.textContent='Характеристики и комплектация';detailsPanel.append(detailsSummary);
+ const detailsContent=document.createElement('div');detailsContent.className='stock-car-expand-content';
  if(car.priceNote){
-  const note=document.createElement('p');note.className='stock-car-price-note';note.textContent=car.priceNote;body.append(note);
+  const note=document.createElement('p');note.className='stock-car-price-note';note.textContent=car.priceNote;detailsContent.append(note);
  }
 
  const specs=document.createElement('div');specs.className='stock-car-specs';
  [['Год',car.year],['Пробег',car.mileageKm!=null?new Intl.NumberFormat('ru-RU').format(car.mileageKm)+' км':''],['Двигатель',car.engine?car.engine+' л':''],['Мощность',car.power],['Топливо',car.fuel],['Коробка',car.transmission],['Привод',car.drive],['Состояние',car.condition],['Цвет',car.color],['Страна поставки',car.country],['Срок доставки',car.deliveryTime]].forEach(pair=>{const el=stockSpec(pair[0],pair[1]);if(el)specs.append(el);});
- if(specs.childElementCount)body.append(specs);
+ if(specs.childElementCount)detailsContent.append(specs);
  if(car.description){
-  const description=document.createElement('p');description.className='stock-car-price-note stock-car-description';description.textContent=car.description;body.append(description);
+  const description=document.createElement('p');description.className='stock-car-price-note stock-car-description';description.textContent=car.description;detailsContent.append(description);
  }
  const actions=document.createElement('div');actions.className='stock-car-actions';
  const contact=document.createElement('a');contact.className='stock-car-contact';contact.href=leadContactUrl;contact.target='_blank';contact.rel='noopener';contact.textContent='Оставить заявку';
  const details=document.createElement('a');details.className='stock-car-details';details.href='#contacts';details.textContent='Уточнить условия';
- actions.append(contact,details);body.append(actions);
+ actions.append(contact);body.append(actions);
+ details.classList.add('stock-car-conditions');detailsContent.append(details);detailsPanel.append(detailsContent);body.append(detailsPanel);
  const creditLink=document.createElement('a');
  creditLink.className='stock-car-credit';
  if(listedPrice!==null){
   creditLink.href='/credit/?car='+encodeURIComponent(car.title||[car.make,car.model].filter(Boolean).join(' '))+'&price='+encodeURIComponent(String(listedPrice));
   creditLink.textContent='Рассчитать покупку в кредит ↗';
-  body.append(creditLink);
+  detailsContent.append(creditLink);
  }
  card.append(gallery);if(images.length>1)card.append(thumbs);card.append(body);return card;
 }
 /* The public catalog contains only order examples. */
-const catalogPageSize=6;
+const catalogPageSize=8;
 const catalogPageState={abroad:1};
 window.__topcarsResetCatalogPages=()=>{catalogPageState.abroad=1;};
 function renderGroupedCatalog(items){
