@@ -59,6 +59,43 @@
 @media(max-width:600px){#service-formats .at-service-grid{grid-template-columns:minmax(0,1fr);gap:8px}#service-formats .at-service-card{padding:12px 14px 4px;row-gap:5px}#service-formats .at-service-card h3{font-size:17px}#service-formats .at-section-heading{margin-bottom:12px}#service-formats .at-section-heading>p{max-width:none}}
 @media(prefers-reduced-motion:reduce){#service-formats .at-service-card{transition:none}}
 </style>
+<style id="at-unified-cost">
+/* Unified import-cost section: both original calculators share one customer journey. */
+#calculator.at-cost-section{padding:clamp(18px,2.4vw,32px) 0;background:var(--paper)}
+#calculator .at-cost-shell{background:linear-gradient(125deg,#0a3024,#143f31);border:1px solid #b99b5e;border-radius:18px;padding:clamp(18px,2.7vw,36px);color:#fffaf0;box-shadow:0 8px 25px #08251d18}
+#calculator .at-cost-heading{margin-bottom:20px}
+#calculator .at-cost-kicker{color:#e8c36f;font-size:11px;font-weight:800;letter-spacing:.12em;margin-bottom:6px}
+#calculator .at-cost-heading h2{color:#fffaf0;font-size:clamp(27px,3vw,39px);letter-spacing:-.035em;line-height:1.12}
+#calculator .at-cost-heading p:last-child{color:#e2e9df;font-size:14px;margin-top:7px;line-height:1.45}
+#calculator .at-cost-grid{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:clamp(18px,3vw,42px);align-items:start}
+#calculator .at-cost-customs{min-width:0;padding:12px 0}
+#calculator .at-cost-label{display:block;font-size:10px;font-weight:800;letter-spacing:.11em;color:#ebce93;margin-bottom:8px}
+#calculator .at-cost-customs h3{font-size:clamp(20px,2vw,27px);color:#fffaf0;font-weight:750;line-height:1.2;letter-spacing:-.02em;margin:0 0 9px}
+#calculator .at-cost-customs p{max-width:500px;font-size:14px;color:#e3e9e1;line-height:1.55}
+#calculator .quick-estimate{margin-top:17px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;max-width:480px}
+#calculator .quick-estimate label{font-size:13px;color:#fffaf0;gap:6px}
+#calculator .quick-estimate select{background:#fdfbf6;color:#14251e;min-height:44px;border:1px solid #dacaac;border-radius:7px}
+#calculator .quick-estimate button{width:100%;min-height:46px;white-space:normal;text-align:center}
+#calculator p.at-cost-small{font-size:12px;color:#cbd8cf;margin-top:10px}
+#calculator .at-cost-contact{margin-top:22px;padding-top:19px;border-top:1px solid #d5b16b50}
+#calculator .at-cost-contact h3{font-size:21px;margin-bottom:5px}
+#calculator .at-cost-telegram{border:1px solid #d8bc80;color:#fff5db;background:#ffffff08;margin-top:12px;max-width:100%;white-space:normal}
+#calculator .at-cost-telegram:hover{background:#ffffff16}
+#calculator .at-cost-listing{min-width:0;scroll-margin-top:calc(var(--header) + 18px)}
+#calculator .at-calc-card{padding:clamp(15px,2vw,24px);border:1px solid #dfd4bf;border-radius:12px;background:#fffdf9;color:var(--ink)}
+#calculator .at-cost-form-header{margin-bottom:16px}
+#calculator .at-cost-form-header .at-cost-label{color:#795a29;margin-bottom:5px}
+#calculator .at-cost-form-header h3{font-size:clamp(19px,1.75vw,25px);line-height:1.2;color:var(--green);letter-spacing:-.025em;margin-bottom:5px}
+#calculator .at-cost-form-header p{font-size:13px;line-height:1.45;color:var(--muted)}
+#calculator .at-calc-card label{margin-bottom:9px;gap:4px;line-height:1.3}
+#calculator .at-calc-card input,#calculator .at-calc-card select{min-height:44px;padding:8px 10px;border-radius:7px;background:#fff}
+#calculator .at-calc-card .at-form-row{gap:10px}
+#calculator .at-calc-card .at-form-note{font-size:12px;line-height:1.45;margin:6px 0 9px}
+#calculator .at-calc-card .at-button{min-height:46px;white-space:normal}
+#calculator #atFullCalc{margin-top:4px;min-height:44px;font-size:13px;white-space:normal}
+@media(max-width:850px){#calculator .at-cost-grid{grid-template-columns:minmax(0,1fr);gap:18px}#calculator .at-cost-customs{padding:0}#calculator .quick-estimate{max-width:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#calculator .at-cost-contact{margin-top:14px;padding-top:14px}#calculator .at-cost-telegram{margin-top:10px}}
+@media(max-width:560px){#calculator .at-cost-shell{padding:15px;border-radius:13px}#calculator .at-cost-heading{margin-bottom:16px}#calculator .quick-estimate{grid-template-columns:minmax(0,1fr)}#calculator .at-cost-telegram{width:100%}#calculator .at-calc-card{padding:14px}#calculator .at-calc-card .at-form-row{grid-template-columns:minmax(0,1fr);gap:0}}
+</style>
 </head>
 <body id="at-premium-typography">
 <noscript><div><img src="https://mc.yandex.ru/watch/114014724" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
@@ -188,21 +225,21 @@
   </form>
 </div></section>
 
-<section class="reference-estimate" id="calculator" aria-labelledby="calculatorHeading"><div class="container">  <aside class="catalog-calculator-card" aria-label="Калькулятор утильсбора и стоимости автомобиля">
-    <span class="calc-kicker">КАЛЬКУЛЯТОР УТИЛЬСБОРА</span>
-    <h2 id="calculatorHeading">Расчёт утильсбора и стоимости автомобиля</h2>
-    <p>Укажите марку, год и стоимость автомобиля — я покажу предварительный расчёт расходов при оформлении в России.</p>
-    <div class="quick-estimate"><label>Страна покупки<select id="quickOrigin"><option value="Корея">Корея</option><option value="Китай">Китай</option><option value="Европа">Европа</option></select></label><button type="button" data-open-calculator>Открыть калькулятор <span aria-hidden="true">→</span></button></div>
-    <small>Предварительная оценка. Точную сумму я смогу назвать после проверки автомобиля, документов и условий ввоза.</small>
-   </aside></div></section>
-
-  <section class="at-section at-calc-section" id="listing-calc"><div class="container at-calc-layout">
-    <div class="at-calc-intro"><p class="at-eyebrow at-eyebrow-dark">ПРЕДВАРИТЕЛЬНАЯ ОЦЕНКА</p><h2>Расчёт по ссылке на объявление</h2>
-      <p>Добавьте ссылку, цену, курс и известные расходы. Цена переносится из объявления вручную. Курс подставляется из опубликованных данных ЦБ РФ, его можно изменить вручную.</p>
-      <div class="at-calc-steps"><span>01 <b>Ссылка и цена</b></span><span>02 <b>Курс ЦБ или ручной ввод</b></span><span>03 <b>Известные расходы</b></span></div>
-      <p class="at-notice-inline">Итог — сумма введённых значений, а не оферта и не полный расчёт таможенных платежей.</p>
-    </div>
-    <div class="at-calc-card ym-disable-keys" id="importCalculator" role="group" aria-label="Калькулятор по объявлению">
+<section class="reference-estimate at-cost-section" id="calculator" aria-labelledby="calculatorHeading">
+  <div class="container"><div class="at-cost-shell">
+    <div class="at-cost-heading"><div><p class="at-cost-kicker">ALEX.TOPCARS · РАСЧЁТ АВТОМОБИЛЯ</p><h2 id="calculatorHeading">Сколько будет стоить ваш автомобиль?</h2><p>Выберите удобный способ расчёта — по характеристикам автомобиля или по найденному объявлению.</p></div></div>
+    <div class="at-cost-grid">
+      <div class="at-cost-customs">
+        <span class="at-cost-label">01 / НЕТ ОБЪЯВЛЕНИЯ</span>
+        <h3>Расчёт таможни и утильсбора</h3>
+        <p>Укажите страну покупки, характеристики и стоимость автомобиля. Калькулятор покажет предварительную оценку расходов при оформлении в России.</p>
+        <div class="quick-estimate"><label>Страна покупки<select id="quickOrigin"><option value="Корея">Корея</option><option value="Китай">Китай</option><option value="Европа">Европа</option></select></label><button type="button" class="btn btn-gold" data-open-calculator>Рассчитать таможню и утильсбор <span aria-hidden="true">→</span></button></div>
+        <p class="at-cost-small">Точная сумма зависит от автомобиля, документов и условий ввоза.</p>
+        <div class="at-cost-contact"><span class="at-cost-label">ПЕРСОНАЛЬНЫЙ РАСЧЁТ</span><h3>Нужна точная стоимость?</h3><p>Напишите мне — проверю предложение и уточню условия покупки и доставки.</p><a class="btn at-cost-telegram" href="https://t.me/+79192826666" target="_blank" rel="noopener noreferrer">Запросить индивидуальный расчёт <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div id="listing-calc" class="at-cost-listing" aria-labelledby="listingCalcHeading">
+        <div class="at-calc-card ym-disable-keys" id="importCalculator" role="group" aria-label="Калькулятор по объявлению">
+      <div class="at-cost-form-header"><span class="at-cost-label">02 / ЕСТЬ ОБЪЯВЛЕНИЕ</span><h3 id="listingCalcHeading">Расчёт по ссылке на объявление</h3><p>Введите ссылку и цену вручную, добавьте известные расходы. Курс ЦБ РФ подставляется автоматически при наличии данных.</p></div>
       <label>Ссылка на зарубежное объявление<input name="listingUrl" type="url" inputmode="url" placeholder="https://…"></label>
       <div class="at-form-row"><label>Цена из объявления<input name="price" type="number" min="0.01" step="any" placeholder="Введите цену"></label>
         <label>Валюта<select name="currency"><option value="">Выберите</option><option value="KRW">KRW · вона</option><option value="CNY">CNY · юань</option><option value="EUR">EUR · евро</option><option value="USD">USD · доллар</option><option value="RUB">RUB · рубль</option></select></label></div>
@@ -210,12 +247,15 @@
       <div class="at-form-row"><label>Доставка, ₽<input name="delivery" type="number" min="0" step="any" placeholder="Необязательно"></label><label>Таможня и сборы, ₽<input name="duties" type="number" min="0" step="any" placeholder="Необязательно"></label></div>
       <label>Другие известные расходы, ₽<input name="other" type="number" min="0" step="any" placeholder="Необязательно"></label>
       <p class="at-form-error" id="calcError" role="alert" hidden></p>
-      <button class="at-button at-button-gold at-button-full" id="calculate" type="button">Рассчитать введённые суммы</button>
-      <p class="at-form-note">Расчёт выполняется в браузере. Запрос в Telegram отправляется только по вашему действию.</p>
+      <button class="at-button at-button-gold at-button-full" id="calculate" type="button">Рассчитать стоимость по объявлению</button>
+      <p class="at-form-note">Итог включает только введённые расходы и не является стоимостью под ключ. Данные не отправляются без вашего действия.</p>
       <div class="at-calc-result" id="calcResult" role="status" aria-live="polite" hidden><div class="at-result-top"><span>Сумма известных расходов</span><strong id="calcTotal"></strong></div><div class="at-result-lines" id="calcLines"></div><p id="atCostNote" class="at-form-note"></p><a class="btn btn-gold" id="atQuote" href="https://t.me/+79192826666" target="_blank" rel="noopener noreferrer">Получить точный расчёт</a><a id="openListing" href="#" target="_blank" rel="noopener noreferrer" hidden>Открыть объявление ↗</a></div>
-      <button type="button" class="btn btn-outline-dark at-full-calc" id="atFullCalc">Подробный расчёт таможни и утильсбора</button><a class="btn btn-outline-dark at-full-calc" href="https://t.me/+79192826666" target="_blank" rel="noopener noreferrer">Запросить индивидуальный расчёт</a>
+      <button type="button" class="btn btn-outline-dark at-full-calc" id="atFullCalc">Уточнить таможню и утильсбор <span aria-hidden="true">→</span></button>
     </div>
-  </div></section>
+      </div>
+    </div>
+  </div></div>
+</section>
 <section class="section steps site-process" id="how"><div class="container reference-process"><div class="reference-process-copy"><h2>Как я работаю</h2><p>Полный контроль на каждом этапе — от подбора до передачи автомобиля</p></div><div class="steps-grid"><article class="step"><div class="step-top"><span class="step-number" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M7 18v3l4-3M7 9h10M7 13h7"/></svg></span></div><h3>1. Заявка</h3><p>Обсуждаем задачу и требования</p></article><article class="step"><div class="step-top"><span class="step-number" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg></span></div><h3>2. Подбор</h3><p>Ищу лучшие варианты</p></article><article class="step"><div class="step-top"><span class="step-number" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2 20 6v6c0 5-4 8-8 10-4-2-8-5-8-10V6z"/><path d="m8 12 3 3 5-6"/></svg></span></div><h3>3. Проверка</h3><p>Диагностика, фото и видео</p></article><article class="step"><div class="step-top"><span class="step-number" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3h9l5 5v13H5zM14 3v5h5M8 12h8M8 16h8"/></svg></span></div><h3>4. Оформление</h3><p>Покупка, документы и экспорт</p></article><article class="step"><div class="step-top"><span class="step-number" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 5h13v13H2zM15 10h4l3 4v4h-7"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></svg></span></div><h3>5. Доставка</h3><p>Логистика и контроль на всех этапах</p></article><article class="step"><div class="step-top"><span class="step-number" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4"/><path d="m11 11 10 10m-4-4 3-3m-6 0 3-3"/></svg></span></div><h3>6. Передача</h3><p>Вы получаете готовый автомобиль</p></article></div></div></section>
   <section class="at-section at-services-section" id="service-formats"><div class="container">
     <div class="at-section-heading"><div><p class="at-eyebrow at-eyebrow-dark">УСЛОВИЯ ДО НАЧАЛА РАБОТЫ</p><h2>Услуги и условия работы</h2></div><p>Стоимость и состав работ согласовываю индивидуально до начала работы.</p></div>
@@ -593,7 +633,7 @@ fetchStockFeed('data/cars.json').then(available=>{
 <script src="assets/homepage-clean.js?v=20261207-origin-fix" defer></script>
 
 
-<script src="assets/service-tools.js?v=20261206-selection" defer></script>
+<script src="assets/service-tools.js?v=20261207-unified-cost" defer></script>
 <script src="assets/hero-video.js?v=20261207-audit" defer></script>
 </body>
 </html>
