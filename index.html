@@ -480,8 +480,11 @@ function renderStockCar(car){
  }
 
  const specs=document.createElement('div');specs.className='stock-car-specs';
- [['Год',car.year],['Пробег',car.mileageKm!=null?new Intl.NumberFormat('ru-RU').format(car.mileageKm)+' км':''],['Двигатель',car.engine?car.engine+' л':''],['Мощность',car.power],['Топливо',car.fuel],['Коробка',car.transmission],['Привод',car.drive],['Состояние',car.condition],['Цвет',car.color],['Срок доставки',car.deliveryTime]].forEach(pair=>{const el=stockSpec(pair[0],pair[1]);if(el)specs.append(el);});
- body.append(specs);
+ [['Год',car.year],['Пробег',car.mileageKm!=null?new Intl.NumberFormat('ru-RU').format(car.mileageKm)+' км':''],['Двигатель',car.engine?car.engine+' л':''],['Мощность',car.power],['Топливо',car.fuel],['Коробка',car.transmission],['Привод',car.drive],['Состояние',car.condition],['Цвет',car.color],['Страна поставки',car.country],['Срок доставки',car.deliveryTime]].forEach(pair=>{const el=stockSpec(pair[0],pair[1]);if(el)specs.append(el);});
+ if(specs.childElementCount)body.append(specs);
+ if(car.description){
+  const description=document.createElement('p');description.className='stock-car-price-note stock-car-description';description.textContent=car.description;body.append(description);
+ }
  const actions=document.createElement('div');actions.className='stock-car-actions';
  const contact=document.createElement('a');contact.className='stock-car-contact';contact.href=leadContactUrl;contact.target='_blank';contact.rel='noopener';contact.textContent='Оставить заявку';
  const details=document.createElement('a');details.className='stock-car-details';details.href='#contacts';details.textContent='Уточнить условия';
