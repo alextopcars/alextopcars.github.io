@@ -5,8 +5,9 @@
   if(!origin||!form)return;
   document.querySelectorAll('.quick-estimate [data-open-calculator]').forEach(button=>{
     button.addEventListener('click',()=>{
-      form.elements.origin.value=origin.value;
-      form.elements.origin.dispatchEvent(new Event('change',{bubbles:true}));
+      const currency=form.elements.namedItem('currency');
+      const value={'Корея':'KRW','Китай':'CNY','Европа':'EUR'}[origin.value];
+      if(currency&&value){currency.value=value;currency.dispatchEvent(new Event('change',{bubbles:true}));}
     },true);
   });
   const nav=document.getElementById('mainNav');
