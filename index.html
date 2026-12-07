@@ -96,6 +96,67 @@
 @media(max-width:850px){#calculator .at-cost-grid{grid-template-columns:minmax(0,1fr);gap:18px}#calculator .at-cost-customs{padding:0}#calculator .quick-estimate{max-width:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#calculator .at-cost-contact{margin-top:14px;padding-top:14px}#calculator .at-cost-telegram{margin-top:10px}}
 @media(max-width:560px){#calculator .at-cost-shell{padding:15px;border-radius:13px}#calculator .at-cost-heading{margin-bottom:16px}#calculator .quick-estimate{grid-template-columns:minmax(0,1fr)}#calculator .at-cost-telegram{width:100%}#calculator .at-calc-card{padding:14px}#calculator .at-calc-card .at-form-row{grid-template-columns:minmax(0,1fr);gap:0}}
 </style>
+<style id="at-showroom-style">
+.opening-cinema.at-showroom-opening{background:linear-gradient(145deg,#082d25,#143e32 60%,#092b24)!important;min-height:0!important}
+.opening-cinema.at-showroom-opening::before,.opening-cinema.at-showroom-opening::after{background:none!important}
+#home.at-showroom{color:#f8f4e9;padding:26px 0 22px;position:relative;z-index:2;min-height:0!important;background:none!important;scroll-margin-top:100px}
+.at-showroom *{box-sizing:border-box}
+.at-showroom-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:19px}
+.at-showroom-kicker{font-size:10px;letter-spacing:.15em;font-weight:700;color:#dcba78}
+#home.at-showroom h1{font:600 clamp(25px,3.2vw,43px)/1.05 'Cormorant Garamond',Georgia,serif!important;color:#fff!important;letter-spacing:-.02em;margin:7px 0 6px!important;max-width:940px}
+#home.at-showroom h1 em{font-style:normal;color:#e8ca8c}
+.at-showroom-head p{font-size:13px!important;line-height:1.45;margin:0;color:#e1e5d9}
+.at-showroom-textlink{white-space:nowrap;color:#e7c98b!important;font-size:12px;font-weight:700;text-decoration:none}
+.at-showroom-card{background:#f7f5ef;color:#143a30;border:1px solid #d2b579;border-radius:16px;padding:18px;box-shadow:0 14px 35px #02161038;scroll-margin-top:100px}
+.at-showroom-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.at-showroom-top .at-showroom-kicker{color:#926b31}
+.at-showroom-count{font-size:11px;color:#68756d}
+.at-showroom-models{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:13px}
+.at-showroom-models button{font:600 12px/1.2 inherit;font-family:inherit;font-size:12px;font-weight:650;flex:1 1 auto;background:transparent;border:1px solid #d8d6cc;border-radius:6px;color:#24463b;padding:10px 9px;min-height:38px;cursor:pointer;white-space:nowrap}
+.at-showroom-models button[aria-pressed=true]{background:#123f32;border-color:#123f32;color:#fff;box-shadow:inset 0 -2px #d4b477}
+.at-showroom-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px;align-items:start}
+.at-showroom-media,.at-showroom-details{min-width:0}
+.at-photo-stage{position:relative;overflow:hidden;border-radius:10px;background:#e3e3dc;aspect-ratio:16/10}
+.at-photo-open{border:0;background:none;display:block;padding:0;width:100%;height:100%;cursor:zoom-in;color:white}
+.at-photo-open img{display:block;width:100%;height:100%;object-fit:contain}
+.at-photo-zoom,.at-photo-count{position:absolute;background:#102c25d9;color:#fff;border-radius:5px;font-size:11px;padding:7px 10px;pointer-events:none}
+.at-photo-zoom{bottom:10px;right:10px}.at-photo-count{bottom:10px;left:10px}
+.at-photo-arrow{position:absolute;top:50%;transform:translateY(-50%);border:1px solid #ffffff70;border-radius:50%;width:36px;height:36px;background:#14382eda;color:white;font-size:27px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.at-photo-prev{left:10px}.at-photo-next{right:10px}
+.at-photo-thumbs{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding:1px 1px 5px;scrollbar-width:thin}
+.at-photo-thumbs button{flex:0 0 61px;height:45px;border:2px solid transparent;background:#d9dad3;padding:0;border-radius:6px;overflow:hidden;cursor:pointer}
+.at-photo-thumbs button[aria-pressed=true]{border-color:#a47b39}
+.at-photo-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.at-photo-note,.at-config-note{font-size:10px!important;line-height:1.45;color:#68756d;margin:5px 0 0}
+.at-showroom-details{padding:3px 0}
+.at-model-origin{font-size:11px;font-weight:650;letter-spacing:.06em;color:#946d35;text-transform:uppercase}
+.at-showroom-details h2{font:600 clamp(25px,3.4vw,39px)/1.1 'Cormorant Garamond',Georgia,serif!important;margin:3px 0!important;letter-spacing:-.02em;color:#153b30!important}
+#at-model-spec{font-size:12px;color:#58665e;margin:4px 0 14px}
+.at-option{border-top:1px solid #dedbd1;padding:11px 0 8px}
+.at-option-title{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:12px;color:#183c32;font-weight:700;margin-bottom:8px}
+.at-option-title strong{font-size:11px;color:#767263;text-align:right;font-weight:500}
+.at-swatches{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.at-swatches button{height:30px;width:30px;flex:none;border-radius:50%;border:1px solid #a6a69b;outline:2px solid transparent;outline-offset:2px;cursor:pointer;box-shadow:inset 0 0 0 2px #ffffff36;padding:0}
+.at-trims button{border-radius:5px;width:42px}
+.at-swatches button[aria-pressed=true]{outline:2px solid #ac803e;border-color:#fff}
+.at-swatches button:focus-visible,.at-showroom button:focus-visible,.at-showroom a:focus-visible{outline:2px solid #bf8d40;outline-offset:3px}
+.at-showroom-actions{margin-top:12px;display:grid;gap:8px}
+.at-showroom-cta{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:12px 14px;background:linear-gradient(110deg,#efdbad,#d8ad60);color:#12392e!important;font-size:13px;font-weight:750;border:1px solid #c6a160;border-radius:7px;text-decoration:none!important;min-height:43px}
+.at-showroom-secondary{font-size:12px;font-weight:650;text-decoration:none!important;color:#20473a!important;text-align:center;padding:5px}
+.at-palette-source{margin-top:7px;border-top:1px solid #dedbd1;padding-top:9px;font-size:11px;color:#62736a}
+.at-palette-source summary{cursor:pointer;color:#4a6559;font-weight:650}
+.at-palette-source p{margin:6px 0;font-size:11px;line-height:1.4}
+.at-palette-source a{display:block;word-break:break-word;color:#285a48;margin:4px 0;text-decoration:underline}
+.at-photo-dialog{border:1px solid #bda36c;border-radius:12px;background:#112c25;color:#fff;width:min(94vw,1130px);max-height:94vh;padding:12px;overflow:hidden;margin:auto}
+.at-photo-dialog::backdrop{background:#071b17e6}
+.at-dialog-bar,.at-dialog-nav{display:flex;align-items:center;gap:12px;padding:4px 0 9px}
+.at-dialog-bar strong{flex:1;font-size:14px}.at-dialog-bar button,.at-dialog-nav button{border:1px solid #a8baa7;background:#183f33;color:#fff;border-radius:5px;padding:8px 12px;cursor:pointer}
+.at-dialog-image{overflow:auto;max-height:72vh;background:#0b201b;text-align:center}
+.at-dialog-image img{display:block;width:100%;height:min(68vh,720px);object-fit:contain;margin:auto}
+.at-dialog-image.is-zoomed img{width:160%;height:auto;max-width:none}
+.at-dialog-nav{justify-content:center;padding:9px 0 0;font-size:12px}
+@media(max-width:760px){#home.at-showroom{padding:20px 0 16px}.at-showroom-head{flex-direction:column;align-items:flex-start;gap:7px;margin-bottom:12px}.at-showroom-card{padding:12px;border-radius:11px}.at-showroom-grid{grid-template-columns:minmax(0,1fr);gap:12px}.at-showroom-models{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-bottom:10px}.at-showroom-models button{white-space:normal;padding:8px 4px;font-size:11px;min-height:35px}.at-photo-stage{aspect-ratio:16/10}.at-photo-note{font-size:10px!important}.at-option{padding:9px 0 7px}.at-swatches button{width:32px;height:32px}.at-trims button{width:42px}.at-model-origin{font-size:10px}.at-showroom-cta{font-size:12px}.at-showroom-details h2{font-size:31px!important}.at-dialog-bar{gap:5px}.at-dialog-bar button{padding:8px}.at-dialog-image img{height:auto;max-height:64vh}.at-dialog-image.is-zoomed img{max-height:none}.at-dialog-bar strong{font-size:12px}}
+</style>
 </head>
 <body id="at-premium-typography">
 <noscript><div><img src="https://mc.yandex.ru/watch/114014724" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
@@ -107,7 +168,7 @@
     <div class="reference-header-region"><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></svg>Белгород</span><i></i><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>Вся Россия</span></div><a class="brand brand--reference" href="#home" aria-label="ALEX.TOPCARS — Автомобили под заказ"><img class="reference-logo-image" src="assets/alex-topcars-original-logo.jpg" alt="ALEX.TOPCARS — автомобили под заказ" decoding="async" fetchpriority="high"></a>
     <nav class="nav" id="mainNav" aria-label="Главное меню">
       <a href="#home" class="reference-nav-home">Главная</a>
-      <a href="#catalog">Каталог</a>
+      <a href="#showroom">Каталог</a>
       <a href="#selection">Подбор авто</a>
       <details class="nav-more"><summary>Услуги ▾</summary><div class="nav-more-links"><a href="/vykup/">Выкуп автомобилей</a><a href="#services">Комиссионная продажа</a><a href="/credit/">Автокредит</a><a href="/check/">Отчёт Автотеки об автомобиле</a><a href="#dogovor-kupli-prodazhi">Договор купли-продажи</a><a href="https://t.me/+79192826666" target="_blank" rel="noopener">Trade-in</a></div></details>
       <a href="#how">О компании</a>
@@ -122,25 +183,131 @@
   </div>
 </header>
 <main id="mainContent" tabindex="-1">
-<div class="opening-cinema">
-  <div class="at-hero-media" aria-hidden="true">
-    <div class="at-hero-viewport"><video id="atHeroVideo" muted loop playsinline preload="none" poster="assets/hero-neural-20261206-poster.jpg" data-desktop="assets/hero-neural-20261207-desktop.mp4" data-mobile="assets/hero-neural-20261207-mobile.mp4" tabindex="-1"></video></div>
-  </div>
-
-
-<section class="approved-hero" id="home">
+<div class="opening-cinema at-showroom-opening">
+<section class="at-showroom" id="home" aria-labelledby="at-showroom-title">
 <div class="container">
-    <div class="approved-hero__copy">
-      <div class="approved-location">ALEX.TOPCARS · БЕЛГОРОД · ВСЯ РОССИЯ</div>
-      <h1><span class="hero-head-white">Хороший автомобиль&nbsp;—</span><span class="hero-head-gold">начинается с правильного выбора!</span></h1>
-      <p class="hero-work-description">Подбираю, проверяю и сопровождаю заказ автомобилей из Кореи, Китая и Европы.</p>
-      <div class="approved-hero__actions">
-        <a class="btn btn-gold" href="#selection"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 10 2-5h10l2 5M3 11h18v7H3zM5 18v3m14-3v3M6 14h2m8 0h2"/></svg>Подобрать автомобиль <span aria-hidden="true">→</span></a>
-        <a class="btn btn-outline" href="https://t.me/+79192826666" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 3 3 10l5 2 2 6 3-4 5 4zM8 12 21 3"/></svg>Написать в Telegram</a>
-      </div>
-      </div>
+  <div class="at-showroom-head">
+    <div><div class="at-showroom-kicker">ALEX.TOPCARS · БЕЛГОРОД · ВСЯ РОССИЯ</div>
+    <h1 id="at-showroom-title">Хороший автомобиль — <em>начинается с правильного выбора!</em></h1>
+    <p>Подбираю, проверяю и сопровождаю заказ автомобилей из Кореи, Китая и Европы.</p></div>
+    <a class="at-showroom-textlink" href="#catalog">Реальные фотографии <span aria-hidden="true">↓</span></a>
   </div>
+  <div class="at-showroom-card" id="showroom">
+    <div class="at-showroom-top"><span class="at-showroom-kicker">ИНТЕРАКТИВНЫЙ КАТАЛОГ</span><span class="at-showroom-count">08 моделей · под заказ</span></div>
+    <div class="at-showroom-models" id="at-models" role="group" aria-label="Выбор автомобиля"><button type="button" data-at-model="0" aria-pressed="false">Kia Seltos</button><button type="button" data-at-model="1" aria-pressed="false">Toyota RAV4</button><button type="button" data-at-model="2" aria-pressed="false">Hyundai Elantra</button><button type="button" data-at-model="3" aria-pressed="false">Mazda 3</button><button type="button" data-at-model="4" aria-pressed="false">Kia Sportage</button><button type="button" data-at-model="5" aria-pressed="false">Geely Monjaro</button><button type="button" data-at-model="6" aria-pressed="false">Audi Q3</button><button type="button" data-at-model="7" aria-pressed="true">Volkswagen Touareg</button></div>
+    <div class="at-showroom-grid">
+      <div class="at-showroom-media">
+        <div class="at-photo-stage">
+          <button type="button" class="at-photo-open" id="at-photo-open" aria-label="Увеличить фотографию"><img id="at-photo" src="/assets/homepage-media/catalog-20261207/touareg-korea/2.jpg" alt="Volkswagen Touareg — оригинальное фото" fetchpriority="high" decoding="async"><span class="at-photo-zoom" aria-hidden="true">⌕ &nbsp; Увеличить фото</span></button>
+          <button type="button" class="at-photo-arrow at-photo-prev" id="at-prev" aria-label="Предыдущее фото">‹</button>
+          <button type="button" class="at-photo-arrow at-photo-next" id="at-next" aria-label="Следующее фото">›</button>
+          <span class="at-photo-count" id="at-photo-count">01 / 10</span>
+        </div>
+        <div id="at-thumbs" class="at-photo-thumbs" role="group" aria-label="Фотографии автомобиля"></div>
+        <p class="at-photo-note">Оригинальные фото автомобиля из каталога · нажмите для просмотра вблизи</p>
+      </div>
+      <div class="at-showroom-details">
+        <div class="at-model-origin" id="at-model-origin">Корея · 2024</div>
+        <h2 id="at-model-name">Volkswagen Touareg</h2>
+        <p id="at-model-spec">3.0 · 286 л.с.</p>
+        <div class="at-option">
+          <div class="at-option-title"><span>Цвет кузова</span><strong id="at-paint-name">Выберите оттенок</strong></div>
+          <div class="at-swatches" id="at-paint" role="group" aria-label="Цвет кузова"></div>
+        </div>
+        <div class="at-option">
+          <div class="at-option-title"><span>Цвет салона</span><strong id="at-trim-name">Выберите отделку</strong></div>
+          <div class="at-swatches at-trims" id="at-trim" role="group" aria-label="Цвет салона"></div>
+        </div>
+        <div class="at-config-note">Образцы оттенков ориентировочные; фотографии не перекрашиваются. Наличие цветов зависит от комплектации.</div>
+        <div class="at-showroom-actions">
+          <a class="at-showroom-cta" id="at-request" href="https://t.me/+79192826666" target="_blank" rel="noopener noreferrer">Узнать стоимость этой модели <span aria-hidden="true">↗</span></a>
+          <a class="at-showroom-secondary" href="#selection">Подобрать другой автомобиль →</a>
+        </div>
+        <details class="at-palette-source"><summary>О палитре и комплектации</summary><p id="at-model-basis"></p><div id="at-sources"></div></details>
+      </div>
+    </div>
+  </div>
+</div>
+<dialog id="at-photo-dialog" class="at-photo-dialog" aria-label="Фотография автомобиля">
+  <div class="at-dialog-bar"><strong id="at-dialog-title"></strong><button id="at-dialog-zoom" type="button" aria-pressed="false">Увеличить</button><button id="at-dialog-close" type="button" aria-label="Закрыть просмотр">✕</button></div>
+  <div class="at-dialog-image"><img id="at-dialog-img" alt=""></div>
+  <div class="at-dialog-nav"><button id="at-dialog-prev" type="button" aria-label="Предыдущее фото">←</button><span id="at-dialog-count"></span><button id="at-dialog-next" type="button" aria-label="Следующее фото">→</button></div>
+</dialog>
 </section>
+<script type="application/json" id="at-showroom-data">[{"title":"Kia Seltos","year":2026,"country":"Китай","engine":"1.5","power":"115 л.с.","color":"Белый","images":["/assets/homepage-media/kia-seltos/photo_1_kia_seltos_catalog.jpg","/assets/homepage-media/kia-seltos/photo_2_kia_seltos_catalog.jpg","/assets/homepage-media/kia-seltos/photo_3_kia_seltos_catalog.jpg","/assets/homepage-media/kia-seltos/photo_4_kia_seltos_catalog.jpg","/assets/homepage-media/kia-seltos/photo_5_kia_seltos_catalog.jpg","/assets/homepage-media/kia-seltos/photo_6_kia_seltos_catalog.jpg","/assets/homepage-media/kia-seltos/photo_7_kia_seltos_catalog.jpg","/assets/homepage-media/kia-seltos/photo_8_kia_seltos_catalog.jpg","/assets/homepage-media/kia-seltos/photo_9_kia_seltos_catalog.jpg"],"basis":"Китай · 2026 · 1.5 CVT, варианты по комплектации","paint":[["Белый перламутр","#f0efe7"],["Чёрный","#171c1d"],["Тёмно-серый","#656a6d"],["Оливковый зелёный","#68765c"],["Ледяной синий","#6c8fa5"],["Жёлтый","#d6ae45"],["Красный","#a92531"],["Белый перламутр / чёрная крыша","#f0efe7","#1c2224"],["Тёмно-серый / чёрная крыша","#656a6d","#1c2224"],["Оливковый зелёный / чёрная крыша","#68765c","#1c2224"],["Ледяной синий / чёрная крыша","#6c8fa5","#1c2224"],["Жёлтый / чёрная крыша","#d6ae45","#1c2224"],["Красный / чёрная крыша","#a92531","#1c2224"]],"trim":[["Чёрный","#171c1d"],["Чёрно-серый","#55595d","#1e2325"]],"sources":[["Kia China — модельный год 2026","https://www.kia.cn/brand/news/official-news/2025/20250702/"],["Конкретная версия 1.5 CVT","https://dealer.yiche.com/100019359/price_detail/182184.html?leads_source=p032006"]]},{"title":"Toyota RAV4","year":2026,"country":"Китай","engine":"2.0","power":"171 л.с.","color":"Белый","images":["/assets/homepage-media/catalog-20261207/toyota-rav4/1.jpg","/assets/homepage-media/catalog-20261207/toyota-rav4/2.jpg","/assets/homepage-media/catalog-20261207/toyota-rav4/3.jpg","/assets/homepage-media/catalog-20261207/toyota-rav4/4.jpg","/assets/homepage-media/catalog-20261207/toyota-rav4/5.jpg","/assets/homepage-media/catalog-20261207/toyota-rav4/6.jpg","/assets/homepage-media/catalog-20261207/toyota-rav4/7.jpg","/assets/homepage-media/catalog-20261207/toyota-rav4/8.jpg"],"basis":"Китай · 2026 · 2.0 AWD, версия Luxury","paint":[["Платиновый белый","#efeee6"],["Ночной чёрный","#191f21"],["Каменно-серый","#777c7f"],["Звёздный серый","#4e585d"],["Лесной зелёный","#3e5149"],["Бронзовый металлик","#a49b88"],["Платиновый белый / чёрная крыша","#efeee6","#1c2224"],["Каменно-серый / чёрная крыша","#777c7f","#1c2224"]],"trim":[["Чёрный с золотистыми акцентами","#25282a","#a18a65"]],"sources":[["Китайская версия 2.0 AWD","https://dealer.m.yiche.com/100028808/price_detail_185656.html?fromCMT=3A99D1C6-0DAF-4FD5-8D98-69E1949A38A9&leads_source=m002010"]]},{"title":"Hyundai Elantra","year":2026,"country":"Китай","engine":"1.5","power":"115 л.с.","color":"Белый","images":["/assets/homepage-media/catalog-20261207/hyundai-elantra/1.jpg","/assets/homepage-media/catalog-20261207/hyundai-elantra/2.jpg","/assets/homepage-media/catalog-20261207/hyundai-elantra/3.jpg","/assets/homepage-media/catalog-20261207/hyundai-elantra/4.jpg","/assets/homepage-media/catalog-20261207/hyundai-elantra/5.jpg","/assets/homepage-media/catalog-20261207/hyundai-elantra/6.jpg","/assets/homepage-media/catalog-20261207/hyundai-elantra/7.jpg","/assets/homepage-media/catalog-20261207/hyundai-elantra/8.jpg","/assets/homepage-media/catalog-20261207/hyundai-elantra/9.jpg"],"basis":"Китай · 2026 · 1.5 LUX","paint":[["Полярный белый","#f5f5f0"],["Фантомный чёрный","#1b1d22"],["Amazon Gray","#6a7270"],["Лазерный синий","#3c5380"]],"trim":[["Чёрный","#171c1d"]],"sources":[["Китайская версия 1.5 LUX","https://dealer.m.yiche.com/100015839/price_detail_190053.html?leads_source=m003008"]]},{"title":"Mazda 3","year":2023,"country":"Китай","engine":"2.0","power":"155 л.с.","color":"Серый","images":["/assets/homepage-media/catalog-20261207/mazda-3/1.jpg","/assets/homepage-media/catalog-20261207/mazda-3/2.jpg","/assets/homepage-media/catalog-20261207/mazda-3/3.jpg","/assets/homepage-media/catalog-20261207/mazda-3/4.jpg","/assets/homepage-media/catalog-20261207/mazda-3/5.jpg","/assets/homepage-media/catalog-20261207/mazda-3/6.jpg"],"basis":"Китай · 2023 · Mazda3 2.0, палитра модельного ряда","paint":[["Pearl White","#f3f0e8"],["Machine Gray","#65696e"],["Soul Red","#a92531"],["Jet Black","#1c1e21"],["Коричневый","#766557"],["Серебристый","#b4bbc1"]],"trim":[["Чёрный","#171c1d"],["Чёрно-белый","#f0ede4","#1e2325"],["Бордовый","#72373c"]],"sources":[["Каталог Mazda3 2023 у китайского дилера","https://www.bjgqhc.com/cars/5ec4feb1bd3e0"]]},{"title":"Kia Sportage","year":2026,"country":"Китай","engine":"2.0","power":"200 л.с.","color":"Серый","images":["/assets/homepage-media/catalog-20261207/kia-sportage/1.jpg","/assets/homepage-media/catalog-20261207/kia-sportage/2.jpg","/assets/homepage-media/catalog-20261207/kia-sportage/3.jpg","/assets/homepage-media/catalog-20261207/kia-sportage/4.jpg","/assets/homepage-media/catalog-20261207/kia-sportage/5.jpg","/assets/homepage-media/catalog-20261207/kia-sportage/6.jpg","/assets/homepage-media/catalog-20261207/kia-sportage/7.jpg","/assets/homepage-media/catalog-20261207/kia-sportage/8.jpg","/assets/homepage-media/catalog-20261207/kia-sportage/9.jpg"],"basis":"Китай · 2026 · 2.0T, палитра модельного ряда","paint":[["Белый перламутр","#f0efe7"],["Чёрный","#171c1d"],["Frost Gray","#a3abaf"],["Star Gray","#636b70"],["Jungle Green","#42594b"],["Diamond Blue","#325879"],["Матовый серый","#81878a"],["Белый перламутр / чёрная крыша","#f0efe7","#1c2224"],["Frost Gray / чёрная крыша","#a3abaf","#1c2224"],["Star Gray / чёрная крыша","#636b70","#1c2224"],["Jungle Green / чёрная крыша","#42594b","#1c2224"]],"trim":[["Чёрный","#171c1d"],["Чёрно-кофейный","#523c31","#1e2325"],["Чёрно-красный","#a03b3f","#1d2022"],["Чёрно-коричневый","#715140","#242426"]],"sources":[["Kia China — Sportage 2026","https://www.kia.cn/brand/news/official-news/2026/20260305/"],["Версия 2.0T AWD","https://dealer.m.yiche.com/100044353/price_detail_187322.html?fromCMT=3A99D1C6-0DAF-4FD5-8D98-69E1949A38A9"]]},{"title":"Geely Monjaro","year":null,"country":"Китай","engine":"","power":"","color":"Тёмно-серый","images":["/assets/homepage-media/catalog-20261207/geely-monjaro/1.jpg","/assets/homepage-media/catalog-20261207/geely-monjaro/2.jpg","/assets/homepage-media/catalog-20261207/geely-monjaro/3.jpg","/assets/homepage-media/catalog-20261207/geely-monjaro/4.jpg","/assets/homepage-media/catalog-20261207/geely-monjaro/5.jpg","/assets/homepage-media/catalog-20261207/geely-monjaro/6.jpg","/assets/homepage-media/catalog-20261207/geely-monjaro/7.jpg","/assets/homepage-media/catalog-20261207/geely-monjaro/8.jpg","/assets/homepage-media/catalog-20261207/geely-monjaro/9.jpg"],"basis":"Китай · Xingyue L / Monjaro, палитра модельного ряда; год и версия уточняются","paint":[["Oyster White","#efebe5"],["Jade Black","#171d1e"],["Basalt Gray","#575d60"],["Aurora Silver","#aeb8bc"],["Moon Silver","#c3c9ca"],["Mogao Blue","#496478"],["Oriental Green","#607d72"]],"trim":[["Чёрный","#171c1d"],["Тёмно-коричневый","#4e3931"],["Тёплый коричневый","#956747"],["Коричнево-белый","#845b40","#efe8dc"]],"sources":[["Geely Xingyue L — палитра кузова","https://xingyue.geely.com/xingyuel"],["Geely — таблица комплектаций 2025","https://www.geely.com/-/media/project/web-portal/parallel-car/xingyuel-01/geely-xingyue-l-dongfangyao-specification-table.pdf"],["Geely — варианты салона","https://matrix.geely.com/geely-shop/?id=1561612087509311490"]]},{"title":"Audi Q3","year":null,"country":"Китай","engine":"","power":"","color":"Белый","images":["/assets/homepage-media/catalog-20261207/audi-q3/10.jpg","/assets/homepage-media/catalog-20261207/audi-q3/1.jpg","/assets/homepage-media/catalog-20261207/audi-q3/2.jpg","/assets/homepage-media/catalog-20261207/audi-q3/3.jpg","/assets/homepage-media/catalog-20261207/audi-q3/4.jpg","/assets/homepage-media/catalog-20261207/audi-q3/5.jpg","/assets/homepage-media/catalog-20261207/audi-q3/6.jpg","/assets/homepage-media/catalog-20261207/audi-q3/7.jpg","/assets/homepage-media/catalog-20261207/audi-q3/8.jpg","/assets/homepage-media/catalog-20261207/audi-q3/9.jpg"],"basis":"Китай · Q3, поколение 2020–2024; год/комплектация конкретного заказа уточняются","paint":[["Glacier White","#eeeef0"],["Chronos Gray","#7a7e80"],["Quantum Gray","#535b61"],["Matte Gray","#676c70"],["Sepang Blue","#244b79"],["Avalon Green","#3b665e"],["Camouflage Green","#596451"]],"trim":[["Чёрный","#171c1d"],["Чёрно-серый","#55595d","#1e2325"],["Чёрно-коричневый","#715140","#242426"],["Тёмно-серый","#656a6d"]],"sources":[["Audi China — палитра Q3 2024","https://www.audi.cn/content/dam/OneWeb/faw_vw/pdf/2024%E6%9B%B4%E6%96%B0%E8%BD%A6%E5%9E%8B%E9%A1%B5/rename/Q3_%E8%BD%A6%E5%9E%8B%E6%8A%98%E9%A1%B5.pdf"],["Q3 2020 — поколения и комплектации","https://www.autohome.com.cn/news/202003/982631.html"],["Q3 — каталог интерьеров","https://price.pcauto.com.cn/cars/image/7735941-1.html"]]},{"title":"Volkswagen Touareg","year":2024,"country":"Корея","engine":"3.0","power":"286 л.с.","color":"Серебристый","images":["/assets/homepage-media/catalog-20261207/touareg-korea/2.jpg","/assets/homepage-media/catalog-20261207/touareg-korea/1.jpg","/assets/homepage-media/catalog-20261207/touareg-korea/3.jpg","/assets/homepage-media/catalog-20261207/touareg-korea/4.jpg","/assets/homepage-media/catalog-20261207/touareg-korea/5.jpg","/assets/homepage-media/catalog-20261207/touareg-korea/6.jpg","/assets/homepage-media/catalog-20261207/touareg-korea/7.jpg","/assets/homepage-media/catalog-20261207/touareg-korea/8.jpg","/assets/homepage-media/catalog-20261207/touareg-korea/9.jpg","/assets/homepage-media/catalog-20261207/touareg-korea/10.jpg"],"basis":"Корея · 2024 · Prestige / R-Line (цвета зависят от версии)","paint":[["Pure White (Prestige)","#f6f7f2"],["Oryx White (R-Line)","#eeede5"],["Grenadilla Black","#1b2021"],["Oyster Silver","#b9c1c5"],["Silicon Gray","#646a70"],["Sechura Beige (Prestige)","#b9ad96"],["Meloe Blue","#273d56"],["Tamarind Brown (Prestige)","#4d4238"]],"trim":[["Soul Black (Prestige)","#202325"],["Atacama Beige (Prestige, белый/чёрный кузов)","#c2ad91"],["Panthera Black (R-Line)","#181b1e"]],"sources":[["Volkswagen Korea — каталог 2024, стр. 4, 6","https://www.volkswagen.co.kr/idhub/content/dam/onehub_pkw/importers/kr/models/2024-touareg/leaflet/The%20new%20Touareg_Price%20List_240716_web.pdf"]]}]</script>
+<script id="at-showroom-script">
+(function(){
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const models=JSON.parse($('at-showroom-data').textContent);
+  let model=7,photo=0,paint=-1,trim=-1;
+  const dialog=$('at-photo-dialog'), img=$('at-photo'), thumbs=$('at-thumbs');
+  function makeButton(label,fn){
+    const b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label',label); b.addEventListener('click',fn);return b;
+  }
+  function setLink(){
+    const m=models[model], lines=['Здравствуйте! Интересует '+m.title+' под заказ.'];
+    if(paint>=0)lines.push('Цвет кузова: '+m.paint[paint][0]);
+    if(trim>=0)lines.push('Цвет салона: '+m.trim[trim][0]);
+    lines.push('Подскажите доступность комплектации и стоимость.');
+    $('at-request').href='https://t.me/+79192826666?text='+encodeURIComponent(lines.join('\n'));
+  }
+  function swatches(kind,items){
+    const group=$(kind==='paint'?'at-paint':'at-trim'), label=$(kind==='paint'?'at-paint-name':'at-trim-name');
+    group.replaceChildren();
+    label.textContent=kind==='paint'?'Выберите оттенок':'Выберите отделку';
+    items.forEach((s,i)=>{
+      const b=makeButton(s[0],()=>{
+        if(kind==='paint')paint=i;else trim=i;
+        label.textContent=s[0]; Array.from(group.children).forEach((v,k)=>v.setAttribute('aria-pressed',String(k===i)));setLink();
+      });
+      b.title=s[0];b.setAttribute('aria-pressed','false');
+      b.style.background=s[2]?'linear-gradient(150deg,'+s[2]+' 0%,'+s[2]+' 35%,'+s[1]+' 36%,'+s[1]+' 100%)':'radial-gradient(circle at 30% 20%,#ffffff40,transparent 63%),'+s[1];
+      group.append(b);
+    });
+  }
+  function setPhoto(i){
+    const m=models[model];photo=(i+m.images.length)%m.images.length;
+    img.src=m.images[photo];img.alt=m.title+' — оригинальное фото '+(photo+1);
+    $('at-photo-count').textContent=String(photo+1).padStart(2,'0')+' / '+String(m.images.length).padStart(2,'0');
+    Array.from(thumbs.children).forEach((b,k)=>b.setAttribute('aria-pressed',String(k===photo)));
+    if(dialog.open){$('at-dialog-img').src=img.src;$('at-dialog-img').alt=img.alt;$('at-dialog-count').textContent=$('at-photo-count').textContent;setZoom(false);}
+  }
+  function setModel(i){
+    model=i;photo=0;paint=-1;trim=-1;
+    const m=models[i];
+    document.querySelectorAll('[data-at-model]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.atModel)===i)));
+    $('at-model-origin').textContent=[m.country,m.year].filter(Boolean).join(' · ');
+    $('at-model-name').textContent=m.title;
+    $('at-model-spec').textContent=[m.engine,m.power].filter(Boolean).join(' · ');
+    $('at-model-basis').textContent=m.basis;
+    const sources=$('at-sources');sources.replaceChildren();
+    m.sources.forEach(s=>{const a=document.createElement('a');a.href=s[1];a.textContent=s[0]+' ↗';a.target='_blank';a.rel='noopener noreferrer';sources.append(a);});
+    thumbs.replaceChildren();
+    m.images.forEach((src,k)=>{const b=makeButton('Фото '+(k+1),()=>setPhoto(k));const t=document.createElement('img');t.src=src;t.alt='';t.loading='lazy';t.decoding='async';b.append(t);thumbs.append(b);});
+    swatches('paint',m.paint);swatches('trim',m.trim);setPhoto(0);setLink();
+  }
+  function setZoom(yes){
+    dialog.querySelector('.at-dialog-image').classList.toggle('is-zoomed',yes);
+    $('at-dialog-zoom').setAttribute('aria-pressed',String(yes));
+    $('at-dialog-zoom').textContent=yes?'Уменьшить':'Увеличить';
+  }
+  $('at-models').addEventListener('click',e=>{const b=e.target.closest('[data-at-model]');if(b)setModel(Number(b.dataset.atModel));});
+  $('at-prev').addEventListener('click',()=>setPhoto(photo-1));$('at-next').addEventListener('click',()=>setPhoto(photo+1));
+  $('at-photo-open').addEventListener('click',()=>{
+    if(typeof dialog.showModal!=='function'){window.open(img.src,'_blank','noopener');return;}
+    $('at-dialog-title').textContent=models[model].title;
+    dialog.showModal();setPhoto(photo);setZoom(false);$('at-dialog-close').focus();
+  });
+  $('at-dialog-close').addEventListener('click',()=>dialog.close());
+  $('at-dialog-zoom').addEventListener('click',()=>setZoom($('at-dialog-zoom').getAttribute('aria-pressed')!=='true'));
+  $('at-dialog-prev').addEventListener('click',()=>setPhoto(photo-1));$('at-dialog-next').addEventListener('click',()=>setPhoto(photo+1));
+  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
+  dialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();setPhoto(photo+(e.key==='ArrowLeft'?-1:1));}});
+  dialog.addEventListener('close',()=> $('at-photo-open').focus());
+  setModel(model);
+})();
+</script>
 
 
 <section class="section import-ad order-destinations" id="import">
@@ -169,8 +336,8 @@
   <div class="catalog-layout">
    <div class="catalog-main-column">
   <div class="section-head">
-   <div><div class="kicker">КАТАЛОГ ALEX.TOPCARS</div><h2 id="catalogTitle">Авто под заказ из-за рубежа</h2></div>
-   <div class="catalog-intro-actions"><p>Здесь размещаются примеры автомобилей под заказ. Автомобили в наличии можно посмотреть в моём <a href="https://t.me/alex_topcars" target="_blank" rel="noopener noreferrer">Telegram-канале</a>.</p></div>
+   <div><div class="kicker">ALEX.TOPCARS · ФОТОГАЛЕРЕЯ</div><h2 id="catalogTitle">Реальные фотографии автомобилей</h2></div>
+   <div class="catalog-intro-actions"><p>Оригинальные фотографии автомобилей из каталога под заказ. Конкретный автомобиль и его комплектацию уточняю индивидуально. Автомобили в наличии можно посмотреть в моём <a href="https://t.me/alex_topcars" target="_blank" rel="noopener noreferrer">Telegram-канале</a>.</p></div>
   </div>
   <div class="ref-catalog-columns"><div class="approved-catalog approved-catalog--merged" id="quick-catalog">
   <div class="container">
@@ -634,6 +801,5 @@ fetchStockFeed('data/cars.json').then(available=>{
 
 
 <script src="assets/service-tools.js?v=20261207-unified-cost" defer></script>
-<script src="assets/hero-video.js?v=20261207-audit" defer></script>
 </body>
 </html>
