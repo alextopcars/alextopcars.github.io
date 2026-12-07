@@ -225,5 +225,38 @@
     "priceNote": "Актуальную комплектацию и стоимость уточним.",
     "modelReferenceUrl": "https://t.me/alex_topcars/470",
     "sourceVerified": "model_only"
+  },
+  {
+    "title": "Volkswagen Touareg",
+    "make": "Volkswagen",
+    "model": "Touareg",
+    "images": [
+      "/assets/homepage-media/catalog-20261207/touareg-korea/2.jpg",
+      "/assets/homepage-media/catalog-20261207/touareg-korea/1.jpg",
+      "/assets/homepage-media/catalog-20261207/touareg-korea/3.jpg",
+      "/assets/homepage-media/catalog-20261207/touareg-korea/4.jpg",
+      "/assets/homepage-media/catalog-20261207/touareg-korea/5.jpg",
+      "/assets/homepage-media/catalog-20261207/touareg-korea/6.jpg",
+      "/assets/homepage-media/catalog-20261207/touareg-korea/7.jpg",
+      "/assets/homepage-media/catalog-20261207/touareg-korea/8.jpg",
+      "/assets/homepage-media/catalog-20261207/touareg-korea/9.jpg",
+      "/assets/homepage-media/catalog-20261207/touareg-korea/10.jpg"
+    ],
+    "imageAlt": "Серебристый Volkswagen Touareg 2024 — автомобиль под заказ из Кореи",
+    "active": true,
+    "status": "order",
+    "year": 2024,
+    "mileageKm": 27000,
+    "engine": "3.0",
+    "power": "286 л.с.",
+    "fuel": "Дизель",
+    "country": "Корея",
+    "countryBadge": "КОРЕЯ",
+    "color": "Серебристый",
+    "condition": "С пробегом",
+    "priceRub": null,
+    "priceNote": "Цена и актуальную доступность автомобиля подтвердим по запросу.",
+    "description": "Максимальная комплектация. По публикации автомобиль осмотрен в Корее, состояние как у нового, готов к отправке на дату публикации. Полный осмотр автомобиля предоставляется по запросу.",
+    "sourceUrl": "https://t.me/alex_topcars/491"
   }
 ]

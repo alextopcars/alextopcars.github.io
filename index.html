@@ -412,7 +412,7 @@ function renderStockCar(car){
  const images=(Array.isArray(car.images)?car.images:[]).filter(Boolean);
  let imageIndex=0;
  const img=document.createElement('img');img.className='stock-car-main-image';img.alt=car.imageAlt||car.title||'Автомобиль под заказ';img.loading='lazy';img.decoding='async';
- const badge=document.createElement('span');badge.className='stock-car-badge';badge.textContent='Авто под заказ';
+ const badge=document.createElement('span');badge.className='stock-car-badge';badge.textContent=car.countryBadge?String(car.countryBadge)+' · Авто под заказ':'Авто под заказ';
  const counter=document.createElement('span');counter.className='stock-car-counter';
  const thumbs=document.createElement('div');thumbs.className='stock-car-thumbs';
  function setImage(index){if(!images.length)return;imageIndex=(index+images.length)%images.length;img.src=images[imageIndex];counter.textContent=(imageIndex+1)+' / '+images.length;thumbs.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',String(i===imageIndex)));}
