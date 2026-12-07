@@ -62,7 +62,9 @@
       if (m && String(car.model) !== m) return false;
       if (y && Number(car.year) !== Number(y)) return false;
       const price = car.priceRub==null ? null : Number(car.priceRub);
-      if (p && (price===null || !Number.isFinite(price) || price<=0)) return false;
+      const known = price!==null && Number.isFinite(price) && price>0;
+      if (p === 'request' && known) return false;
+      if (p && p !== 'request' && !known) return false;
       if (p === 'under2' && price > 2000000) return false;
       if (p === 'under3' && price > 3000000) return false;
       if (p === 'under5' && price > 5000000) return false;
@@ -99,7 +101,7 @@
     }
     if (searchNote) {
       searchNote.textContent=selected.length
-        ? 'Найдено: '+selected.length+' '+carsWord(selected.length)+'. Точную цену и сроки подтвердим после заявки.'
+        ? 'Найдено: '+selected.length+' '+carsWord(selected.length)+'. Точную цену и сроки подтвержу после заявки.'
         : (cars.length ? 'Совпадений нет. Измените фильтры или оставьте заявку на подбор.' : 'Примеров авто под заказ пока нет. Оставьте заявку — подберу подходящий вариант.');
     }
     if (scroll) document.getElementById('catalog')?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
@@ -109,6 +111,8 @@
       car.status==='order' && car.title &&
       (car.priceRub==null || (Number.isFinite(Number(car.priceRub)) && Number(car.priceRub)>0)));
     ready=true;populate();
+    const panel=document.getElementById('catalogFilterPanel');
+    if(panel && cars.length>=4) panel.open=true;
     if (viewSwitch) viewSwitch.hidden = !cars.length;
     search(false);
   }
@@ -118,7 +122,7 @@
     search(false, true);
   }));
   if (inputs.brand) inputs.brand.addEventListener('change',updateModels);
-  form.addEventListener('submit',e=>{e.preventDefault();search(true)});
+  form.addEventListener('submit',e=>{e.preventDefault();search(false)});
   window.addEventListener('topcars:catalog-ready',e=>init(e.detail?.items||[]));
   if (window.__topcarsCatalog) init(window.__topcarsCatalog);
   else if (resultsCount) resultsCount.textContent='…';
