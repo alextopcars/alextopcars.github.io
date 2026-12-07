@@ -50,7 +50,9 @@
     "color": "Белый",
     "deliveryTime": "30–45 дней",
     "priceRub": null,
-    "priceNote": "Срок, комплектацию и условия заказа подтвердим перед покупкой"
+    "priceNote": "Срок, комплектацию и условия заказа подтвердим перед покупкой",
+    "country": "Китай",
+    "countryBadge": "КИТАЙ"
   },
   {
     "title": "Toyota RAV4",
@@ -77,12 +79,14 @@
     "power": "171 л.с.",
     "transmission": "Вариатор",
     "drive": "Полный",
-    "deliveryTime": "10–12 дней по публикации",
-    "country": "Кыргызстан",
+    "country": "Китай",
     "description": "Максимальная комплектация: бесключевой доступ, адаптивный круиз-контроль, удержание в полосе, мониторинг слепых зон, предупреждение о столкновении, круговой обзор и панорамная крыша.",
-    "priceNote": "Под заказ из Кыргызстана. Актуальную стоимость и срок доставки подтвердим.",
+    "priceNote": "Актуальную стоимость и срок доставки из Китая подтвердим по запросу.",
     "sourceUrl": "https://t.me/alex_topcars/513",
-    "sourceVerified": "exact_photos"
+    "sourceVerified": "exact_photos",
+    "originalSourceCountry": "Кыргызстан",
+    "originalSourceDeliveryTime": "10–12 дней по публикации",
+    "countryBadge": "КИТАЙ"
   },
   {
     "title": "Hyundai Elantra",
@@ -113,7 +117,9 @@
     "description": "Максимальная комплектация: люк, кожаный салон, подогрев руля и сидений, бесключевой доступ, климат-контроль, камера и круиз-контроль.",
     "priceNote": "Ориентир по публикации от 09.11.2026 — 2 160 000 ₽ под ключ. Актуальную цену уточним.",
     "sourceUrl": "https://t.me/alex_topcars/341",
-    "sourceVerified": "exact_photos"
+    "sourceVerified": "exact_photos",
+    "country": "Китай",
+    "countryBadge": "КИТАЙ"
   },
   {
     "title": "Mazda 3",
@@ -142,7 +148,8 @@
     "description": "Круиз-контроль, люк, подогрев сидений, электропривод и память сидений, камера заднего вида и передние/задние парктроники.",
     "priceNote": "Ориентир по публикации от 05.12.2026 — 2 360 000 ₽ до Белгорода. Актуальную цену уточним.",
     "sourceUrl": "https://t.me/alex_topcars/536",
-    "sourceVerified": "exact_photos"
+    "sourceVerified": "exact_photos",
+    "countryBadge": "КИТАЙ"
   },
   {
     "title": "Kia Sportage",
@@ -173,7 +180,9 @@
     "description": "Максимальная комплектация: адаптивный круиз-контроль, удержание в полосе, контроль слепых зон, предупреждение о столкновении, камеры кругового обзора, панорамная крыша.",
     "priceNote": "Ориентир по публикации — 3 990 000 ₽. Стоимость автомобиля под заказ уточним.",
     "sourceUrl": "https://t.me/alex_topcars/503",
-    "sourceVerified": "exact_photos"
+    "sourceVerified": "exact_photos",
+    "country": "Китай",
+    "countryBadge": "КИТАЙ"
   },
   {
     "title": "Geely Monjaro",
@@ -198,7 +207,9 @@
     "description": "Кроссовер Geely Monjaro с цифровой панелью приборов и мультимедийным экраном — пример модели для индивидуального подбора. Год, двигатель, комплектацию и пробег конкретного автомобиля подтвердим перед заказом.",
     "priceNote": "Актуальную комплектацию и стоимость уточним.",
     "modelReferenceUrl": "https://t.me/alex_topcars/247",
-    "sourceVerified": "model_only"
+    "sourceVerified": "model_only",
+    "country": "Китай",
+    "countryBadge": "КИТАЙ"
   },
   {
     "title": "Audi Q3",
@@ -224,7 +235,9 @@
     "description": "Компактный премиальный кроссовер Audi Q3. На фото — белый кузов, спортивные сиденья и мультимедийная система. Год, двигатель, комплектацию и пробег подтвердим перед заказом.",
     "priceNote": "Актуальную комплектацию и стоимость уточним.",
     "modelReferenceUrl": "https://t.me/alex_topcars/470",
-    "sourceVerified": "model_only"
+    "sourceVerified": "model_only",
+    "country": "Китай",
+    "countryBadge": "КИТАЙ"
   },
   {
     "title": "Volkswagen Touareg",
