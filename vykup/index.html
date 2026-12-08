@@ -79,6 +79,16 @@ summary{font-size:18px;font-weight:650;line-height:1.45}
 /* Crop the former logo caption and preserve the compact header at narrow widths. */
 .brand-crop{height:auto;aspect-ratio:435/47}
 @media(max-width:350px){.brand{width:122px}.nav-phone{font-size:16px}.hero h1{font-size:29px}.nav-menu{gap:5px}.brand-tag{font-size:6.8px;letter-spacing:.06em}.brand-tag:before,.brand-tag:after{width:10px}.mobile-cta .button-gold{font-size:13px;white-space:nowrap}}
+
+/* Continuous emerald background: section edges use the same color. */
+:root{--section-seam:#092b22}
+body{background:var(--section-seam)}
+.estimate{background:linear-gradient(180deg,var(--section-seam) 0%,#10392e 30%,#10382d 65%,var(--section-seam) 100%);border-block:0}
+.comparison{background:linear-gradient(180deg,var(--section-seam) 0%,#164235 46%,#12372c 70%,var(--section-seam) 100%);color:var(--cream);color-scheme:dark}
+.comparison .section-head>p{color:var(--muted)}
+.compare-card{color:var(--ink);color-scheme:light}
+.contact{background:linear-gradient(125deg,#194639 0%,#0c3026 65%,var(--section-seam) 100%)}
+.footer{background:linear-gradient(180deg,var(--section-seam) 0%,#081f19 100%);border-top:0}
 </style>
 </head>
 <body>
