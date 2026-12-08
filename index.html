@@ -96,66 +96,31 @@
 @media(max-width:850px){#calculator .at-cost-grid{grid-template-columns:minmax(0,1fr);gap:18px}#calculator .at-cost-customs{padding:0}#calculator .quick-estimate{max-width:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#calculator .at-cost-contact{margin-top:14px;padding-top:14px}#calculator .at-cost-telegram{margin-top:10px}}
 @media(max-width:560px){#calculator .at-cost-shell{padding:15px;border-radius:13px}#calculator .at-cost-heading{margin-bottom:16px}#calculator .quick-estimate{grid-template-columns:minmax(0,1fr)}#calculator .at-cost-telegram{width:100%}#calculator .at-calc-card{padding:14px}#calculator .at-calc-card .at-form-row{grid-template-columns:minmax(0,1fr);gap:0}}
 </style>
-<style id="at-showroom-style">
-.opening-cinema.at-showroom-opening{background:linear-gradient(145deg,#082d25,#143e32 60%,#092b24)!important;min-height:0!important}
-.opening-cinema.at-showroom-opening::before,.opening-cinema.at-showroom-opening::after{background:none!important}
-#home.at-showroom{color:#f8f4e9;padding:26px 0 22px;position:relative;z-index:2;min-height:0!important;background:none!important;scroll-margin-top:100px}
-.at-showroom *{box-sizing:border-box}
-.at-showroom-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:19px}
-.at-showroom-kicker{font-size:10px;letter-spacing:.15em;font-weight:700;color:#dcba78}
-#home.at-showroom h1{font:600 clamp(25px,3.2vw,43px)/1.05 'Cormorant Garamond',Georgia,serif!important;color:#fff!important;letter-spacing:-.02em;margin:7px 0 6px!important;max-width:940px}
-#home.at-showroom h1 em{font-style:normal;color:#e8ca8c}
-.at-showroom-head p{font-size:13px!important;line-height:1.45;margin:0;color:#e1e5d9}
-.at-showroom-textlink{white-space:nowrap;color:#e7c98b!important;font-size:12px;font-weight:700;text-decoration:none}
-.at-showroom-card{background:#f7f5ef;color:#143a30;border:1px solid #d2b579;border-radius:16px;padding:18px;box-shadow:0 14px 35px #02161038;scroll-margin-top:100px}
-.at-showroom-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-.at-showroom-top .at-showroom-kicker{color:#926b31}
-.at-showroom-count{font-size:11px;color:#68756d}
-.at-showroom-models{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:13px}
-.at-showroom-models button{font:600 12px/1.2 inherit;font-family:inherit;font-size:12px;font-weight:650;flex:1 1 auto;background:transparent;border:1px solid #d8d6cc;border-radius:6px;color:#24463b;padding:10px 9px;min-height:38px;cursor:pointer;white-space:nowrap}
-.at-showroom-models button[aria-pressed=true]{background:#123f32;border-color:#123f32;color:#fff;box-shadow:inset 0 -2px #d4b477}
-.at-showroom-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px;align-items:start}
-.at-showroom-media,.at-showroom-details{min-width:0}
-.at-photo-stage{position:relative;overflow:hidden;border-radius:10px;background:#e3e3dc;aspect-ratio:16/10}
-.at-photo-open{border:0;background:none;display:block;padding:0;width:100%;height:100%;cursor:zoom-in;color:white}
-.at-photo-open img{display:block;width:100%;height:100%;object-fit:contain}
-.at-photo-zoom,.at-photo-count{position:absolute;background:#102c25d9;color:#fff;border-radius:5px;font-size:11px;padding:7px 10px;pointer-events:none}
-.at-photo-zoom{bottom:10px;right:10px}.at-photo-count{bottom:10px;left:10px}
-.at-photo-arrow{position:absolute;top:50%;transform:translateY(-50%);border:1px solid #ffffff70;border-radius:50%;width:36px;height:36px;background:#14382eda;color:white;font-size:27px;line-height:1;cursor:pointer;display:grid;place-items:center}
-.at-photo-prev{left:10px}.at-photo-next{right:10px}
-.at-photo-thumbs{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding:1px 1px 5px;scrollbar-width:thin}
-.at-photo-thumbs button{flex:0 0 61px;height:45px;border:2px solid transparent;background:#d9dad3;padding:0;border-radius:6px;overflow:hidden;cursor:pointer}
-.at-photo-thumbs button[aria-pressed=true]{border-color:#a47b39}
-.at-photo-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
-.at-photo-note,.at-config-note{font-size:10px!important;line-height:1.45;color:#68756d;margin:5px 0 0}
-.at-showroom-details{padding:3px 0}
-.at-model-origin{font-size:11px;font-weight:650;letter-spacing:.06em;color:#946d35;text-transform:uppercase}
-.at-showroom-details h2{font:600 clamp(25px,3.4vw,39px)/1.1 'Cormorant Garamond',Georgia,serif!important;margin:3px 0!important;letter-spacing:-.02em;color:#153b30!important}
-#at-model-spec{font-size:12px;color:#58665e;margin:4px 0 14px}
-.at-option{border-top:1px solid #dedbd1;padding:11px 0 8px}
-.at-option-title{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:12px;color:#183c32;font-weight:700;margin-bottom:8px}
-.at-option-title strong{font-size:11px;color:#767263;text-align:right;font-weight:500}
-.at-swatches{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
-.at-swatches button{height:30px;width:30px;flex:none;border-radius:50%;border:1px solid #a6a69b;outline:2px solid transparent;outline-offset:2px;cursor:pointer;box-shadow:inset 0 0 0 2px #ffffff36;padding:0}
-.at-trims button{border-radius:5px;width:42px}
-.at-swatches button[aria-pressed=true]{outline:2px solid #ac803e;border-color:#fff}
-.at-swatches button:focus-visible,.at-showroom button:focus-visible,.at-showroom a:focus-visible{outline:2px solid #bf8d40;outline-offset:3px}
-.at-showroom-actions{margin-top:12px;display:grid;gap:8px}
-.at-showroom-cta{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:12px 14px;background:linear-gradient(110deg,#efdbad,#d8ad60);color:#12392e!important;font-size:13px;font-weight:750;border:1px solid #c6a160;border-radius:7px;text-decoration:none!important;min-height:43px}
-.at-showroom-secondary{font-size:12px;font-weight:650;text-decoration:none!important;color:#20473a!important;text-align:center;padding:5px}
-.at-palette-source{margin-top:7px;border-top:1px solid #dedbd1;padding-top:9px;font-size:11px;color:#62736a}
-.at-palette-source summary{cursor:pointer;color:#4a6559;font-weight:650}
-.at-palette-source p{margin:6px 0;font-size:11px;line-height:1.4}
-.at-palette-source a{display:block;word-break:break-word;color:#285a48;margin:4px 0;text-decoration:underline}
-.at-photo-dialog{border:1px solid #bda36c;border-radius:12px;background:#112c25;color:#fff;width:min(94vw,1130px);max-height:94vh;padding:12px;overflow:hidden;margin:auto}
-.at-photo-dialog::backdrop{background:#071b17e6}
-.at-dialog-bar,.at-dialog-nav{display:flex;align-items:center;gap:12px;padding:4px 0 9px}
-.at-dialog-bar strong{flex:1;font-size:14px}.at-dialog-bar button,.at-dialog-nav button{border:1px solid #a8baa7;background:#183f33;color:#fff;border-radius:5px;padding:8px 12px;cursor:pointer}
-.at-dialog-image{overflow:auto;max-height:72vh;background:#0b201b;text-align:center}
-.at-dialog-image img{display:block;width:100%;height:min(68vh,720px);object-fit:contain;margin:auto}
-.at-dialog-image.is-zoomed img{width:160%;height:auto;max-width:none}
-.at-dialog-nav{justify-content:center;padding:9px 0 0;font-size:12px}
-@media(max-width:760px){#home.at-showroom{padding:20px 0 16px}.at-showroom-head{flex-direction:column;align-items:flex-start;gap:7px;margin-bottom:12px}.at-showroom-card{padding:12px;border-radius:11px}.at-showroom-grid{grid-template-columns:minmax(0,1fr);gap:12px}.at-showroom-models{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-bottom:10px}.at-showroom-models button{white-space:normal;padding:8px 4px;font-size:11px;min-height:35px}.at-photo-stage{aspect-ratio:16/10}.at-photo-note{font-size:10px!important}.at-option{padding:9px 0 7px}.at-swatches button{width:32px;height:32px}.at-trims button{width:42px}.at-model-origin{font-size:10px}.at-showroom-cta{font-size:12px}.at-showroom-details h2{font-size:31px!important}.at-dialog-bar{gap:5px}.at-dialog-bar button{padding:8px}.at-dialog-image img{height:auto;max-height:64vh}.at-dialog-image.is-zoomed img{max-height:none}.at-dialog-bar strong{font-size:12px}}
+<style id="at-photo-hero-style">
+/* Photo-led first screen, scoped to the homepage hero. */
+.opening-cinema.at-photo-opening{background:linear-gradient(145deg,#082d25,#143e32 60%,#092b24)!important;min-height:0!important}
+.opening-cinema.at-photo-opening::before,.opening-cinema.at-photo-opening::after{background:none!important}
+#home.at-photo-hero{position:relative;z-index:2;min-height:0!important;background:none!important;color:#fffaf0;padding:clamp(28px,4vw,62px) 0;scroll-margin-top:100px}
+#home.at-photo-hero .at-photo-grid{display:grid;grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);align-items:center;gap:clamp(24px,4vw,62px)}
+#home.at-photo-hero .at-photo-copy{min-width:0}
+#home.at-photo-hero .at-photo-kicker{font:700 11px/1.5 Raleway,Arial,sans-serif;letter-spacing:.19em;text-transform:uppercase;color:#e6c88b;margin:0 0 20px}
+#home.at-photo-hero h1{font-family:"Cormorant Garamond",Georgia,serif!important;font-size:clamp(42px,4.7vw,76px)!important;font-weight:600;line-height:.98!important;letter-spacing:-.035em!important;color:#fffaf0!important;margin:0 0 24px;text-wrap:balance}
+#home.at-photo-hero h1 em{display:block;color:#eacb8a;font-weight:600;font-style:italic}
+#home.at-photo-hero .at-photo-copy>p:not(.at-photo-kicker){font:500 clamp(15px,1.3vw,19px)/1.7 Raleway,Arial,sans-serif;color:#e1e9e2;max-width:460px;margin:0 0 28px}
+#home.at-photo-hero .at-photo-actions{display:flex;flex-wrap:wrap;gap:12px}
+#home.at-photo-hero .at-photo-actions a{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font:700 14px/1.3 Raleway,Arial,sans-serif;min-height:52px;padding:12px 20px;border-radius:7px;box-sizing:border-box;transition:background .2s,border-color .2s;color:#112d23}
+#home.at-photo-hero .at-photo-primary{background:#eacb8a;border:1px solid #eacb8a}
+#home.at-photo-hero .at-photo-primary:hover{background:#f2dcae;border-color:#f2dcae}
+#home.at-photo-hero .at-photo-actions .at-photo-secondary{color:#fffaf0;border:1px solid #eacb8a85;background:transparent}
+#home.at-photo-hero .at-photo-secondary:hover{background:#ffffff13;border-color:#eacb8a}
+#home.at-photo-hero .at-photo-actions a:focus-visible{outline:2px solid #f2dcae;outline-offset:4px}
+#home.at-photo-hero .at-photo-actions svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
+#home.at-photo-hero figure{margin:0;position:relative;min-width:0;overflow:hidden;aspect-ratio:4/3;border:1px solid #eacb8a45;border-radius:12px;box-shadow:0 18px 48px #001c1766;background:#16362c}
+#home.at-photo-hero figure img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;max-width:none;filter:none;opacity:1}
+@media(max-width:900px){#home.at-photo-hero .at-photo-grid{gap:24px}#home.at-photo-hero h1{font-size:clamp(38px,5.4vw,54px)!important}}
+@media(max-width:700px){#home.at-photo-hero{padding:26px 0 24px}#home.at-photo-hero .at-photo-grid{grid-template-columns:minmax(0,1fr);gap:22px}#home.at-photo-hero h1{font-size:clamp(38px,8.6vw,56px)!important;max-width:600px;margin-bottom:16px}#home.at-photo-hero .at-photo-kicker{margin-bottom:13px;font-size:10px}#home.at-photo-hero .at-photo-copy>p:not(.at-photo-kicker){margin-bottom:18px;font-size:15px}#home.at-photo-hero .at-photo-actions{gap:8px}#home.at-photo-hero .at-photo-actions a{min-height:48px;padding:11px 14px;font-size:13px}#home.at-photo-hero figure{border-radius:9px}}
+@media(max-width:360px){#home.at-photo-hero .at-photo-actions a{width:100%}}
+@media(prefers-reduced-motion:reduce){#home.at-photo-hero .at-photo-actions a{transition:none}}
 </style>
 </head>
 <body id="at-premium-typography">
@@ -168,7 +133,7 @@
     <div class="reference-header-region"><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></svg>Белгород</span><i></i><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>Вся Россия</span></div><a class="brand brand--reference" href="#home" aria-label="ALEX.TOPCARS — Автомобили под заказ"><img class="reference-logo-image" src="assets/alex-topcars-original-logo.jpg" alt="ALEX.TOPCARS — автомобили под заказ" decoding="async" fetchpriority="high"></a>
     <nav class="nav" id="mainNav" aria-label="Главное меню">
       <a href="#home" class="reference-nav-home">Главная</a>
-      <a href="#showroom">Каталог</a>
+      <a href="#catalog">Каталог</a>
       <a href="#selection">Подбор авто</a>
       <details class="nav-more"><summary>Услуги ▾</summary><div class="nav-more-links"><a href="/vykup/">Выкуп автомобилей</a><a href="#services">Комиссионная продажа</a><a href="/credit/">Автокредит</a><a href="/check/">Отчёт Автотеки об автомобиле</a><a href="#dogovor-kupli-prodazhi">Договор купли-продажи</a><a href="https://t.me/+79192826666" target="_blank" rel="noopener">Trade-in</a></div></details>
       <a href="#how">О компании</a>
@@ -183,122 +148,21 @@
   </div>
 </header>
 <main id="mainContent" tabindex="-1">
-<div class="opening-cinema at-showroom-opening">
-<section class="at-showroom" id="home" aria-labelledby="at-showroom-title">
-<div class="container">
-  <div class="at-showroom-head">
-    <div><div class="at-showroom-kicker">ALEX.TOPCARS · БЕЛГОРОД · ВСЯ РОССИЯ</div>
-    <h1 id="at-showroom-title">Хороший автомобиль — <em>начинается с правильного выбора!</em></h1>
-    <p>Подбираю, проверяю и сопровождаю заказ автомобилей из Кореи, Китая и Европы.</p></div>
-    <a class="at-showroom-textlink" href="#catalog">Реальные фотографии <span aria-hidden="true">↓</span></a>
-  </div>
-  <div class="at-showroom-card" id="showroom">
-    <div class="at-showroom-top"><span class="at-showroom-kicker">ИНТЕРАКТИВНЫЙ КАТАЛОГ</span><span class="at-showroom-count">Фотомодель · 360°</span></div>
-    <div class="at-showroom-models at360-tabs" role="group" aria-label="Вид автомобиля">
-      <button type="button" id="at360-out" aria-pressed="true">Экстерьер · 360°</button><button type="button" id="at360-in" aria-pressed="false">Салон</button>
-    </div>
-    <div class="at-showroom-grid">
-      <div class="at-showroom-media">
-        <div class="at-photo-stage at360-stage" id="at360-stage" tabindex="0" aria-label="Вращение автомобиля: перетаскивайте или используйте стрелки">
-          <img id="at360-image" src="https://panovr.autoimg.cn/pano/g33/M0A/1B/A1/2400x0_autohomecar__ChxpVWqO0LyAcw_cAA_4ILASC1U647.png.png" alt="Kia Seltos — белый перламутр" fetchpriority="high" decoding="async" draggable="false">
-          <span class="at-photo-count" id="at360-count">01 / 36</span><span class="at-photo-zoom" id="at360-hint">↔ Вращайте автомобиль</span>
-        </div>
-        <div id="at360-ext">
-          <div class="at360-controls"><button type="button" id="at360-prev" aria-label="Повернуть влево">←</button><button type="button" id="at360-play" aria-pressed="false">▶ Автовращение</button><button type="button" id="at360-next" aria-label="Повернуть вправо">→</button><button type="button" id="at360-reset" aria-label="Сбросить ракурс и масштаб">↺</button></div>
-          <label class="at360-range">Ракурс <input id="at360-angle" type="range" min="0" max="35" value="0"><output id="at360-angle-value">0°</output></label>
-          <label class="at360-range">Масштаб <input id="at360-zoom" type="range" min="100" max="180" value="100" step="5"><output id="at360-zoom-value">100%</output></label>
-        </div>
-        <div class="at360-controls" id="at360-int" hidden><button type="button" data-at360-int="0" aria-pressed="true">Панель</button><button type="button" data-at360-int="1" aria-pressed="false">Передние сиденья</button><button type="button" data-at360-int="2" aria-pressed="false">Задние сиденья</button></div>
-        <p id="at360-status" class="at-photo-note" role="status">36 ракурсов · 7 цветов кузова · фото салона высокого разрешения</p>
-      </div>
-      <div class="at-showroom-details">
-        <div class="at-model-origin">Китай · 2027 модельный год</div>
-        <h2 id="at-model-name">Kia Seltos 2026–2027</h2><p id="at-model-spec">Новое поколение · левый руль · 1.5 л</p>
-        <div class="at-option"><div class="at-option-title"><span>Цвет кузова</span><strong id="at360-color">Белый перламутр</strong></div>
-          <div class="at-swatches" id="at360-paint" role="group" aria-label="Цвет кузова">
-            <button type="button" data-at360-color="0" style="background:#F1F1F1" aria-label="Белый перламутр" title="Белый перламутр" aria-pressed="true"></button>
-            <button type="button" data-at360-color="1" style="background:#91B1DA" aria-label="Голубой" title="Голубой" aria-pressed="false"></button>
-            <button type="button" data-at360-color="2" style="background:#000000" aria-label="Чёрный" title="Чёрный" aria-pressed="false"></button>
-            <button type="button" data-at360-color="3" style="background:#B4B5B9" aria-label="Серебристый" title="Серебристый" aria-pressed="false"></button>
-            <button type="button" data-at360-color="4" style="background:#829AA4" aria-label="Бирюзово-серый" title="Бирюзово-серый" aria-pressed="false"></button>
-            <button type="button" data-at360-color="5" style="background:linear-gradient(145deg,#000000 0 36%,#F1F1F1 37% 100%)" aria-label="Белый / чёрная крыша" title="Белый / чёрная крыша" aria-pressed="false"></button>
-            <button type="button" data-at360-color="6" style="background:linear-gradient(145deg,#000000 0 36%,#91B1DA 37% 100%)" aria-label="Голубой / чёрная крыша" title="Голубой / чёрная крыша" aria-pressed="false"></button>
-          </div>
-        </div>
-        <p class="at-config-note">Китайская версия нового поколения, модельный год 2027 (представлена в 2026 году). Фото салона — комплектация 1.5L Prestige; конкретные цвета и оснащение уточняются при заказе.</p>
-        <div class="at-showroom-actions"><a class="at-showroom-cta" id="at-request" href="https://t.me/+79192826666" target="_blank" rel="noopener noreferrer">Узнать стоимость этой модели <span aria-hidden="true">↗</span></a><a class="at-showroom-secondary" href="#selection">Подобрать другой автомобиль →</a></div>
-        <details class="at-palette-source"><summary>Источник фотомодели</summary><p>Фотомодель и фотографии китайской версии предоставлены публичным каталогом Autohome. Изображения загружаются с сайта источника.</p><a href="https://pano.autohome.com.cn/car/ext/78661" target="_blank" rel="noopener noreferrer">Autohome · Kia Seltos 2027 ↗</a><a href="https://www.autohome.com.cn/cars/imgs-7201-78661-10-x/13299528.html/" target="_blank" rel="noopener noreferrer">Фотографии салона ↗</a></details>
+<div class="opening-cinema at-photo-opening">
+<section class="at-photo-hero" id="home" aria-labelledby="at-hero-title">
+  <div class="container at-photo-grid">
+    <div class="at-photo-copy">
+      <p class="at-photo-kicker">ALEX.TOPCARS · БЕЛГОРОД · ВСЯ РОССИЯ</p>
+      <h1 id="at-hero-title">Хороший автомобиль — <em>начинается с правильного выбора!</em></h1>
+      <p>Подбираю, проверяю и сопровождаю покупку автомобилей из Кореи, Китая и Европы.</p>
+      <div class="at-photo-actions">
+        <a class="at-photo-primary" href="https://t.me/+79192826666" target="_blank" rel="noopener noreferrer">Подобрать автомобиль <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <a class="at-photo-secondary" href="#catalog">Смотреть каталог</a>
       </div>
     </div>
+    <figure><img src="assets/homepage-media/porsche-911-sunset.webp" alt="Тёмно-зелёный Porsche 911 Turbo S на фоне заката" width="1448" height="1086" fetchpriority="high" decoding="async"></figure>
   </div>
-</div>
 </section>
-<style id="at360-style">
-#showroom .at360-tabs{display:grid;grid-template-columns:1fr 1fr}
-#showroom .at360-stage{aspect-ratio:2/1;display:grid;place-items:center;touch-action:pan-y;cursor:grab;user-select:none;--at360-fit:2.02;background:radial-gradient(ellipse at 50% 48%,rgba(255,255,255,.26) 12%,rgba(188,207,192,.28) 64%,rgba(63,103,81,.16));border:1px solid rgba(69,103,81,.12)}
-#showroom .at360-stage:active{cursor:grabbing}
-#showroom .at360-stage img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;transform:scale(calc(var(--at360-fit,1) * var(--at360-scale,1)));transform-origin:50% 50%;user-select:none;image-rendering:auto;opacity:1}
-#showroom .at360-stage.is-interior{cursor:default;--at360-fit:1;aspect-ratio:4/3;background:rgba(24,52,41,.10)}
-#showroom .at360-stage.is-interior img{object-fit:contain;transform:scale(1)}
-#showroom .at360-stage .at-photo-count,#showroom .at360-stage .at-photo-zoom{z-index:2}
-#showroom .at360-controls{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
-#showroom .at360-controls button{font-family:inherit;font-size:12px;font-weight:600;min-height:36px;flex:1;border:1px solid #d8d6cc;border-radius:6px;background:#fffdf8;color:#183c32;cursor:pointer;padding:7px 10px}
-#showroom .at360-controls button[aria-pressed=true],#showroom #at360-play{background:#123f32;color:white;border-color:#123f32}
-#showroom #at360-play{flex:4}
-#showroom .at360-range{display:grid;grid-template-columns:65px minmax(0,1fr) 43px;gap:8px;align-items:center;font-size:12px;color:#52665b;margin:9px 0}
-#showroom .at360-range input{width:100%;min-width:0;accent-color:#123f32}
-#showroom .at360-range output{text-align:right}
-#showroom [hidden]{display:none!important}#showroom button:disabled{opacity:.5;cursor:not-allowed}
-@media(max-width:760px){#showroom .at360-stage{aspect-ratio:1.65;--at360-fit:1.68}#showroom .at360-stage.is-interior{aspect-ratio:4/3;--at360-fit:1}#showroom .at360-controls button{min-height:40px}#showroom .at-photo-zoom{font-size:10px;padding:5px 7px}}
-</style>
-<script id="at-showroom-script">
-(function(){
-"use strict";
-const $=id=>document.getElementById(id),root=$('showroom'),stage=$('at360-stage'),img=$('at360-image');
-const base="https://panovr.autoimg.cn/pano/";
-const colors=[[["g33/M0A/1B/A1/2400x0_autohomecar__ChxpVWqO0LyAcw_cAA_4ILASC1U647.png.png","g33/M07/1B/A1/2400x0_autohomecar__ChxpVmqO0LyAX9xKAA1g2E4LMjU339.png.png","g33/M04/1B/A1/2400x0_autohomecar__ChxpVmqO0L6AM8_sAAttWP-1JUw480.png.png","g33/M06/1B/A1/2400x0_autohomecar__ChxpVmqO0LyAfqiRAAlzk3XmFps054.png.png","g33/M0B/1B/A1/2400x0_autohomecar__ChxpVWqO0LyAQ-rdAAt-exs-8cY858.png.png","g33/M04/1B/BC/2400x0_autohomecar__Chto52qO0L-AQPY4AA2KNLq3WGE475.png.png","g33/M01/1B/BC/2400x0_autohomecar__Chto52qO0L6ABmh7AA9TuCVB-BQ286.png.png","g33/M05/1B/A1/2400x0_autohomecar__ChxpVWqO0L6AUZ5_ABDb44FQH7Q354.png.png","g33/M00/1B/A1/2400x0_autohomecar__ChxpVmqO0L2AMgFAABJAz80pXjk072.png.png","g33/M08/1B/BC/2400x0_autohomecar__Chto52qO0LyALaC8ABMsHfO7zRs920.png.png","g33/M02/1B/A1/2400x0_autohomecar__ChxpVWqO0L2AU2jDABOESHraSi8016.png.png","g33/M00/1B/A1/2400x0_autohomecar__ChxpVWqO0LyAFsLBABN2UlHRv9Y308.png.png","g33/M02/1B/A1/2400x0_autohomecar__ChxpVWqO0L2AeDm6ABMENd_DJLM714.png.png","g33/M05/1B/A1/2400x0_autohomecar__ChxpVWqO0MKAMSSbABN1Z1rZjGk810.png.png","g33/M01/1B/A1/2400x0_autohomecar__ChxpVmqO0L2AF9ZSABPfm6GdjuM378.png.png","g33/M04/1B/A1/2400x0_autohomecar__ChxpVWqO0L6APyqsABPU6V462zw517.png.png","g33/M05/1B/BC/2400x0_autohomecar__Chto52qO0L6AQAc-ABOMg2CotLU900.png.png","g33/M08/1B/A1/2400x0_autohomecar__ChxpVWqO0L-AMiT1ABL-a8W8V_0550.png.png","g33/M0B/1B/A1/2400x0_autohomecar__ChxpVWqO0MCAZkmsABGajDXcpkQ925.png.png","g33/M03/1B/A2/2400x0_autohomecar__ChxpVmqO0L-ADNG_AA9OAbz6ViA540.png.png","g33/M08/1B/A1/2400x0_autohomecar__ChxpVWqO0L-AR0MtAAz6HqguIMA761.png.png","g33/M09/1B/A2/2400x0_autohomecar__ChxpVmqO0L-AB2rKAAo8fDThUcc616.png.png","g33/M09/1B/A2/2400x0_autohomecar__ChxpVmqO0L-AewexAAxUxOyF3IU763.png.png","g33/M01/1B/BC/2400x0_autohomecar__Chto52qO0MCAbaT-AA5BRCk_L_8406.png.png","g33/M05/1B/BD/2400x0_autohomecar__Chto52qO0MCAAXywABAXvlxwSNo068.png.png","g33/M01/1B/A1/2400x0_autohomecar__ChxpVWqO0MCAU1WgABGnHYkY_XA137.png.png","g33/M04/1B/BC/2400x0_autohomecar__Chto52qO0MCAZ6QbABK7U2tzOzc235.png.png","g33/M00/1B/A2/2400x0_autohomecar__ChxpVmqO0MGAL8KnABNtBZE3Wuc072.png.png","g33/M08/1B/BD/2400x0_autohomecar__Chto52qO0MOAQVUPABM9prrrhM4386.png.png","g33/M08/1B/A2/2400x0_autohomecar__ChxpVmqO0MOAUfgiABLRzx8jr1A093.png.png","g33/M04/1B/BD/2400x0_autohomecar__Chto52qO0MOAGq0YABMr0I7oypQ535.png.png","g33/M02/1B/A2/2400x0_autohomecar__ChxpVmqO0MCAKj0gABNqG1LRnXs289.png.png","g33/M06/1B/A1/2400x0_autohomecar__ChxpVWqO0MOAbvV3ABOiRn9VtMo225.png.png","g33/M05/1B/A2/2400x0_autohomecar__ChxpVmqO0MKAI1cwABPESlzHvak884.png.png","g33/M07/1B/BD/2400x0_autohomecar__Chto52qO0MOAL4eyABKOPGELXVc449.png.png","g33/M0B/1B/BD/2400x0_autohomecar__Chto52qO0MOAI4F-ABHoYBTMsfg929.png.png"],"Белый перламутр"],[["g33/M01/D6/89/2400x0_autohomecar__ChxpVmpynyCAaofVABIbuaQmPW4282.png.png","g33/M07/D6/A0/2400x0_autohomecar__Chto52pynyCAMtn4AA897h8oI-U956.png.png","g33/M02/D6/89/2400x0_autohomecar__ChxpVmpynyCAX7M6AAzswoRQZAQ326.png.png","g33/M0B/D6/A0/2400x0_autohomecar__Chto52pynx-ALBgSAArCXnLBQsI503.png.png","g33/M02/D6/88/2400x0_autohomecar__ChxpVWpynyCAA5jhAA0U_iUyg7w729.png.png","g33/M0A/D6/88/2400x0_autohomecar__ChxpVWpynyCAQpg_AA-SycRPLN8309.png.png","g33/M03/D6/88/2400x0_autohomecar__ChxpVWpynyGAb8GFABGBcGTkz0c938.png.png","g33/M04/D6/89/2400x0_autohomecar__ChxpVmpynyGAIvzQABMoBVUjs94156.png.png","g33/M05/D6/89/2400x0_autohomecar__ChxpVmpynyGATjk-ABTVqTY5CPI731.png.png","g33/M01/D6/88/2400x0_autohomecar__ChxpVWpynyKACZtVABYLdpUirXM459.png.png","g33/M07/D6/88/2400x0_autohomecar__ChxpVWpynyKAbHXKABabGWV6dMU682.png.png","g33/M0A/D6/A0/2400x0_autohomecar__Chto52pynyGAFryIABaPfxr2jGE744.png.png","g33/M0A/D6/88/2400x0_autohomecar__ChxpVWpynyGAaCiJABYPrVZc-Xk492.png.png","g33/M06/D6/88/2400x0_autohomecar__ChxpVWpynyKAKDwKABZ6qgHRmbY247.png.png","g33/M08/D6/88/2400x0_autohomecar__ChxpVWpynySAPtAQABbb6YQ297o716.png.png","g33/M0B/D6/A0/2400x0_autohomecar__Chto52pynyGAelZVABbCnlKhUcw175.png.png","g33/M02/D6/88/2400x0_autohomecar__ChxpVWpynyOAbfIhABZPWX26ycI539.png.png","g33/M04/D6/88/2400x0_autohomecar__ChxpVWpynyOAeTGdABVscZD5LXY643.png.png","g33/M01/D6/89/2400x0_autohomecar__ChxpVmpynyKAVfoCABOXTDJ0fdU644.png.png","g33/M04/D6/A1/2400x0_autohomecar__Chto52pynySAPHuiABD4yW8MoM4730.png.png","g33/M03/D6/A1/2400x0_autohomecar__Chto52pynyOAcSqDAA5U8Oq9LAc843.png.png","g33/M09/D6/A1/2400x0_autohomecar__Chto52pynyaAUjnIAAsfihEx44U008.png.png","g33/M03/D6/88/2400x0_autohomecar__ChxpVWpynyOAQodeAA2g2ta3Dck906.png.png","g33/M0B/D6/A1/2400x0_autohomecar__Chto52pynyaABBf_AA_htPOy3pM673.png.png","g33/M07/D6/8A/2400x0_autohomecar__ChxpVmpynyaAJi4qABHzhx4hkC0584.png.png","g33/M02/D6/8A/2400x0_autohomecar__ChxpVmpynyaAfqWhABPJadjY4Mg515.png.png","g33/M03/D6/88/2400x0_autohomecar__ChxpVWpynyeABUmKABVR9Idgg_o538.png.png","g33/M05/D6/88/2400x0_autohomecar__ChxpVWpynyiAZMkzABZuUyT0Az8717.png.png","g33/M0B/D6/88/2400x0_autohomecar__ChxpVWpynyeABMTrABZlUDpFaeY068.png.png","g33/M02/D6/88/2400x0_autohomecar__ChxpVWpynyeAcKrGABXr2PAG4UI351.png.png","g33/M08/D6/88/2400x0_autohomecar__ChxpVWpynyeAZAYYABY5U6zllfU775.png.png","g33/M02/D6/A1/2400x0_autohomecar__Chto52pynyiAcrOSABZvHcbKmU0012.png.png","g33/M04/D6/8A/2400x0_autohomecar__ChxpVmpynyiAZtO3ABaOtyWjtW4575.png.png","g33/M04/D6/88/2400x0_autohomecar__ChxpVWpynyiAMHhjABap1RcJLMc855.png.png","g33/M00/D6/A1/2400x0_autohomecar__Chto52pynymAHsamABUUiBZq6zs489.png.png","g33/M07/D6/8A/2400x0_autohomecar__ChxpVmpynymAUZSAABRIhZoEIiU201.png.png"],"Голубой"],[["g33/M02/1B/A0/2400x0_autohomecar__ChxpVWqO0LSALZzCABCWZZiNRJ4749.png.png","g33/M0B/1B/A1/2400x0_autohomecar__ChxpVmqO0LSAMafxAA44cA8xAmw635.png.png","g33/M05/1B/A0/2400x0_autohomecar__ChxpVWqO0LWAbTLPAAwTgAMOl0s362.png.png","g33/M00/1B/A1/2400x0_autohomecar__ChxpVmqO0LSASrk4AAnsJ7ST7cI400.png.png","g34/M02/17/2E/2400x0_autohomecar__ChxpWGqO0LWAFMDGAAwxti4jAQU514.png.png","g33/M01/1B/A0/2400x0_autohomecar__ChxpVWqO0LeAWCHrAA6CF4QcVIc257.png.png","g33/M02/1B/BC/2400x0_autohomecar__Chto52qO0LaAZlYNABAssMWrGls762.png.png","g33/M01/1B/A1/2400x0_autohomecar__ChxpVmqO0LSAOn0QABGf4nreb44272.png.png","g34/M00/17/2E/2400x0_autohomecar__ChxpWGqO0LSABKnqABMH1bxX-ho095.png.png","g33/M09/1B/A0/2400x0_autohomecar__ChxpVWqO0LaAE2_IABPf3JmXAZQ391.png.png","g33/M03/1B/A0/2400x0_autohomecar__ChxpVWqO0LWAI5xOABQwTKelgtE500.png.png","g33/M06/1B/A1/2400x0_autohomecar__ChxpVmqO0LWAZLM1ABPvnv3d3zc291.png.png","g33/M08/1B/A0/2400x0_autohomecar__ChxpVWqO0LaAf46JABNee2SIt80056.png.png","g33/M07/1B/A0/2400x0_autohomecar__ChxpVWqO0LaALTmaABPM0mJMqLY076.png.png","g33/M02/1B/A1/2400x0_autohomecar__ChxpVmqO0LiAaER0ABReWwvSltM212.png.png","g33/M05/1B/BC/2400x0_autohomecar__Chto52qO0LeAEaxWABRW8a0AhE8164.png.png","g33/M03/1B/BC/2400x0_autohomecar__Chto52qO0LmAe_BbABQUgs9WLk0661.png.png","g34/M00/17/25/2400x0_autohomecar__ChxpV2qO0LiAMx5fABNhBw6K28g352.png.png","g34/M07/14/2D/2400x0_autohomecar__ChtpWGqO0LaAR9jiABG_WhuPavo891.png.png","g34/M05/14/2D/2400x0_autohomecar__ChtpWGqO0LaAZERnAA-CGuqNC9Q265.png.png","g33/M0A/1B/BC/2400x0_autohomecar__Chto52qO0LiAGfXDAA0F4gi_4ws785.png.png","g33/M09/1B/A1/2400x0_autohomecar__ChxpVWqO0LiAcvVeAAnwm3ROw_I636.png.png","g33/M03/1B/A1/2400x0_autohomecar__ChxpVWqO0LmAD2lgAAxGiigjxwc442.png.png","g34/M06/17/2F/2400x0_autohomecar__ChxpWGqO0LiAal8zAA5zQnJvZqw636.png.png","g33/M06/1B/A0/2400x0_autohomecar__ChxpVWqO0LiAIHPUABBG5k1g8Vw959.png.png","g34/M07/17/25/2400x0_autohomecar__ChxpV2qO0LqAKqp3ABHZDbp-pVI783.png.png","g33/M00/1B/A1/2400x0_autohomecar__ChxpVmqO0LmAOP2-ABMvdr_KS2U456.png.png","g33/M03/1B/A1/2400x0_autohomecar__ChxpVWqO0LmAX2IGABQF-F6RKuY962.png.png","g34/M09/17/2F/2400x0_autohomecar__ChxpWGqO0LmAM1s6ABOs0Jji3Rk566.png.png","g33/M09/1B/A1/2400x0_autohomecar__ChxpVWqO0LuAcOhXABMcyBlKgYc582.png.png","g33/M06/1B/A1/2400x0_autohomecar__ChxpVmqO0LuAAqZtABNh2rNqz80285.png.png","g33/M04/1B/A1/2400x0_autohomecar__ChxpVmqO0LuAPbkfABOXzkVybj8986.png.png","g34/M03/17/2F/2400x0_autohomecar__ChxpWGqO0LqAMixTABPv3gMf784210.png.png","g33/M03/1B/BC/2400x0_autohomecar__Chto52qO0LqAbgc8ABQuTq9EfGY382.png.png","g33/M05/1B/BC/2400x0_autohomecar__Chto52qO0LqAPv8-ABL1beS2CAA541.png.png","g33/M0B/1B/BC/2400x0_autohomecar__Chto52qO0LuAX_9PABJc8JgPMXg672.png.png"],"Чёрный"],[["g34/M08/17/24/2400x0_autohomecar__ChxpV2qO0KWALqMtABB2UtVI9HA338.png.png","g33/M00/1B/BB/2400x0_autohomecar__Chto52qO0KWAONJOAA3qnK5z8hY208.png.png","g34/M00/14/2C/2400x0_autohomecar__ChtpWGqO0KSAWudGAAvinIuJDOQ468.png.png","g33/M0B/1B/A0/2400x0_autohomecar__ChxpVWqO0KSADV_FAAnQr9Bsz7o270.png.png","g34/M01/14/2C/2400x0_autohomecar__ChtpWGqO0KWAZbIAAAvv2Nmn48w864.png.png","g34/M0A/17/24/2400x0_autohomecar__ChxpV2qO0KWAVFZ6AA4PaygvZ40834.png.png","g34/M08/17/2D/2400x0_autohomecar__ChxpWGqO0KWACMeQAA_j0g3l_r0207.png.png","g34/M0A/17/2D/2400x0_autohomecar__ChxpWGqO0KaAc7H9ABFumKIY-IY002.png.png","g34/M04/14/2C/2400x0_autohomecar__ChtpWGqO0KaAFK8BABLU-Q3eZzo423.png.png","g34/M05/17/2D/2400x0_autohomecar__ChxpWGqO0KaADBf_ABO5yxy3wtw924.png.png","g34/M0A/17/2D/2400x0_autohomecar__ChxpWGqO0KaAWzkrABQtCDHOVok025.png.png","g34/M05/17/24/2400x0_autohomecar__ChxpV2qO0KiAXRXZABQX1s_MdpY564.png.png","g34/M02/17/24/2400x0_autohomecar__ChxpV2qO0KaAexeYABOdNSuNVic473.png.png","g33/M06/1B/A0/2400x0_autohomecar__ChxpVWqO0KyAQZNxABQQvP2U8cs526.png.png","g34/M03/17/24/2400x0_autohomecar__ChxpV2qO0KeAOq1DABSJOC2VpsM315.png.png","g34/M02/17/24/2400x0_autohomecar__ChxpV2qO0KeAHQ9iABR_VqHU0es331.png.png","g34/M0A/14/2C/2400x0_autohomecar__ChtpWGqO0KiAbNxNABQjuhxCWQE741.png.png","g34/M09/17/24/2400x0_autohomecar__ChxpV2qO0KiABXcZABNoEPSzY6E510.png.png","g34/M08/17/2E/2400x0_autohomecar__ChxpWGqO0KqAPffOABHjBkH7dck575.png.png","g34/M0A/17/2D/2400x0_autohomecar__ChxpWGqO0KiAQiFsAA-Qi-GWyl0790.png.png","g34/M04/14/2C/2400x0_autohomecar__ChtpWGqO0KqAGpQEAA0zSPVoG1c111.png.png","g34/M06/17/24/2400x0_autohomecar__ChxpV2qO0KiAfA-zAApNAVxe_kw603.png.png","g34/M00/17/24/2400x0_autohomecar__ChxpV2qO0KiAPOYyAAyEHFQsMtA934.png.png","g34/M0B/17/24/2400x0_autohomecar__ChxpV2qO0KiAaeyWAA6PwsN_axQ622.png.png","g34/M00/14/2C/2400x0_autohomecar__ChtpWGqO0KiAVjkNABBdRHE3KRI572.png.png","g34/M09/17/24/2400x0_autohomecar__ChxpV2qO0KyAPlFAABH8M8ECE3Q055.png.png","g34/M0A/17/2E/2400x0_autohomecar__ChxpWGqO0KmAIOjEABMxYTqIgBU903.png.png","g34/M00/17/2E/2400x0_autohomecar__ChxpWGqO0KmATM_rABQGndI25sE184.png.png","g34/M01/17/24/2400x0_autohomecar__ChxpV2qO0KqAWHf_ABPQ47gDWyo696.png.png","g34/M06/17/2E/2400x0_autohomecar__ChxpWGqO0KuAfLzdABNJqP82Pgk179.png.png","g34/M05/14/2C/2400x0_autohomecar__ChtpWGqO0KqAMUhtABOX-sTS9kI542.png.png","g34/M00/14/2C/2400x0_autohomecar__ChtpWGqO0KuAObLNABPZBVC43p4707.png.png","g34/M03/17/2E/2400x0_autohomecar__ChxpWGqO0KuAEEvVABQaiAplZIE362.png.png","g34/M07/17/24/2400x0_autohomecar__ChxpV2qO0KuAT1Q3ABRE_fmZIJ8825.png.png","g34/M07/14/2C/2400x0_autohomecar__ChtpWGqO0KqAY_bKABMAoNqu7YA271.png.png","g34/M07/17/24/2400x0_autohomecar__ChxpV2qO0KuABK_wABJXlWCLt7Q919.png.png"],"Серебристый"],[["g34/M09/14/2B/2400x0_autohomecar__ChtpWGqO0J2AC5xnABCt34GLknk431.png.png","g34/M06/17/2D/2400x0_autohomecar__ChxpWGqO0J6AZJ6FAA4gYyLqaCc685.png.png","g33/M02/1B/BB/2400x0_autohomecar__Chto52qO0J6APX_mAAwJ02CAEaE348.png.png","g33/M0A/1B/9F/2400x0_autohomecar__ChxpVWqO0J2AQLBaAAnqlPGMcRE345.png.png","g34/M06/14/2B/2400x0_autohomecar__ChtpWGqO0J2AN_GfAAwZCGhNmF8639.png.png","g34/M08/17/23/2400x0_autohomecar__ChxpV2qO0J6ACoVVAA5Nm61Eh9E383.png.png","g34/M04/17/2D/2400x0_autohomecar__ChxpWGqO0J6AdytuABA0ZLbwvYs015.png.png","g34/M09/17/2D/2400x0_autohomecar__ChxpWGqO0J6AespfABG_Mq5S0_U880.png.png","g33/M0B/1B/BB/2400x0_autohomecar__Chto52qO0J6APzJdABMmTozY48A715.png.png","g34/M01/14/2B/2400x0_autohomecar__ChtpWGqO0J6AJIsgABQRcfWpKSk649.png.png","g34/M06/17/2D/2400x0_autohomecar__ChxpWGqO0KGAQGnlABSMF4oL3Lw358.png.png","g34/M04/17/2D/2400x0_autohomecar__ChxpWGqO0KCAEMU2ABRknQJ8yWg100.png.png","g34/M04/17/23/2400x0_autohomecar__ChxpV2qO0KCAdOtMABPgax5y_s0475.png.png","g34/M03/14/2C/2400x0_autohomecar__ChtpWGqO0KOAPElWABRMdzXVDVY689.png.png","g34/M06/17/2D/2400x0_autohomecar__ChxpWGqO0KCAQ17MABTW_dP8qa8227.png.png","g34/M03/17/2D/2400x0_autohomecar__ChxpWGqO0KSAE4cpABTSCr-eiM4543.png.png","g33/M03/1B/BB/2400x0_autohomecar__Chto52qO0J-AP8MAABR9RbQ2rTo653.png.png","g33/M02/1B/A0/2400x0_autohomecar__ChxpVmqO0KKATPLDABPF1kqVuvY669.png.png","g34/M08/14/2B/2400x0_autohomecar__ChtpWGqO0J-ASVfRABIyDO832pM509.png.png","g34/M07/17/24/2400x0_autohomecar__ChxpV2qO0KGAAoaeAA_m9JLeCR0585.png.png","g34/M09/14/2C/2400x0_autohomecar__ChtpWGqO0J-AS1gVAA12zZZJotQ341.png.png","g34/M03/17/23/2400x0_autohomecar__ChxpV2qO0J-AXtdVAAqI5yUPJl0545.png.png","g34/M03/17/2D/2400x0_autohomecar__ChxpWGqO0KCAIYaRAAzJbY-PHeI260.png.png","g34/M05/17/24/2400x0_autohomecar__ChxpV2qO0KSAIZEhAA7YimKzjQU325.png.png","g34/M0B/14/2C/2400x0_autohomecar__ChtpWGqO0KCAXzBeABC9ToFcPxw496.png.png","g34/M04/14/2C/2400x0_autohomecar__ChtpWGqO0KOAEIpIABJbSuEQgLI701.png.png","g33/M04/1B/A0/2400x0_autohomecar__ChxpVmqO0KOAYPg1ABOElQYSlR0375.png.png","g34/M09/17/2D/2400x0_autohomecar__ChxpWGqO0KGAf1kAABRoaU-Pl5k671.png.png","g33/M01/1B/A0/2400x0_autohomecar__ChxpVWqO0KGALBX7ABQvaOnwntA631.png.png","g34/M03/17/24/2400x0_autohomecar__ChxpV2qO0KOAAYVaABOdOvM5nRY679.png.png","g34/M08/17/2D/2400x0_autohomecar__ChxpWGqO0KKAA0cdABPsJPUE-As485.png.png","g33/M00/1B/BB/2400x0_autohomecar__Chto52qO0KGAdCwqABQ1jhDeXw4525.png.png","g34/M0A/17/2D/2400x0_autohomecar__ChxpWGqO0KKAXEvfABSCUwFmZV8770.png.png","g34/M06/14/2C/2400x0_autohomecar__ChtpWGqO0KKAUaedABSkVmaEldU365.png.png","g34/M0B/17/2D/2400x0_autohomecar__ChxpWGqO0KOAFAaCABNbyuXUpCk482.png.png","g34/M04/17/24/2400x0_autohomecar__ChxpV2qO0KSAZp6RABKqOhr-jG8415.png.png"],"Бирюзово-серый"],[["g33/M04/1B/A0/2400x0_autohomecar__ChxpVmqO0JaAaSzzABAg3hJYPeE546.png.png","g33/M05/1B/BA/2400x0_autohomecar__Chto52qO0JeAXyqVAA2DBsQtHLk566.png.png","g34/M05/14/2B/2400x0_autohomecar__ChtpWGqO0JeAJ2G3AAuORXSNXlE752.png.png","g34/M0A/14/2B/2400x0_autohomecar__ChtpWGqO0JeAI9_XAAmQfqAJh4g005.png.png","g34/M04/17/2C/2400x0_autohomecar__ChxpWGqO0JeANgNNAAueTPwgN30148.png.png","g34/M06/17/2C/2400x0_autohomecar__ChxpWGqO0JiALlCiAA2vV2kgudU233.png.png","g33/M09/1B/A0/2400x0_autohomecar__ChxpVmqO0JeAZcc7AA94nwEEIVY089.png.png","g34/M06/17/23/2400x0_autohomecar__ChxpV2qO0JeABLUbABEB0qPPois818.png.png","g34/M04/17/23/2400x0_autohomecar__ChxpV2qO0JyAcO6uABJn3Ir-P9M182.png.png","g34/M01/14/2B/2400x0_autohomecar__ChtpWGqO0JiAXwprABNVthMyGcs660.png.png","g34/M08/14/2B/2400x0_autohomecar__ChtpWGqO0JeAdnWdABOs6S6tb1M386.png.png","g34/M00/17/2C/2400x0_autohomecar__ChxpWGqO0JmAD_IoABOedBEjRsA274.png.png","g33/M00/1B/A0/2400x0_autohomecar__ChxpVmqO0JiAb8lCABMtw7qUmJY431.png.png","g33/M0B/1B/A0/2400x0_autohomecar__ChxpVmqO0JiAKX6WABOk1Mj0mGU654.png.png","g34/M03/17/23/2400x0_autohomecar__ChxpV2qO0JyALDnHABQWliJrub4897.png.png","g34/M04/14/2B/2400x0_autohomecar__ChtpWGqO0JiAYUOUABQS3nO1D3c629.png.png","g34/M07/14/2B/2400x0_autohomecar__ChtpWGqO0JmACZSgABPM4QoKDyk566.png.png","g34/M01/14/2B/2400x0_autohomecar__ChtpWGqO0JiAJUUaABNDE6mRZQM057.png.png","g34/M0B/17/2C/2400x0_autohomecar__ChxpWGqO0JmAe__XABHgcmY3WrA652.png.png","g34/M08/14/2B/2400x0_autohomecar__ChtpWGqO0JyAA_orAA-PT_koWYI336.png.png","g34/M0B/17/23/2400x0_autohomecar__ChxpV2qO0JmAbFFtAA0ynCVa2gg075.png.png","g34/M03/14/2B/2400x0_autohomecar__ChtpWGqO0JmAMM0_AApshU28azg828.png.png","g34/M0B/14/2B/2400x0_autohomecar__ChtpWGqO0JmAXZD2AAyQ2x5-4-k651.png.png","g33/M04/1B/9F/2400x0_autohomecar__ChxpVWqO0JmAL82cAA6EDWpG64w575.png.png","g33/M08/1B/BA/2400x0_autohomecar__Chto52qO0JqAO8kSABBf2IiaLxs809.png.png","g34/M04/14/2B/2400x0_autohomecar__ChtpWGqO0JyAYaTvABHyLuFomyA141.png.png","g33/M06/1B/A0/2400x0_autohomecar__ChxpVmqO0J2AS5OPABMFWCGSVtM811.png.png","g34/M05/17/2C/2400x0_autohomecar__ChxpWGqO0JqAGzmNABOuvi_D3ZQ109.png.png","g33/M0B/1B/9F/2400x0_autohomecar__ChxpVWqO0JqAauXPABN7WWio7bo662.png.png","g34/M08/17/2C/2400x0_autohomecar__ChxpWGqO0JuAU_xRABMJd2jjAVU164.png.png","g34/M00/17/23/2400x0_autohomecar__ChxpV2qO0JuAUZDBABNYezbJ174834.png.png","g34/M0B/17/2C/2400x0_autohomecar__ChxpWGqO0JyAD5t7ABORWDgocEA506.png.png","g33/M02/1B/9F/2400x0_autohomecar__ChxpVWqO0JuAQqJJABPNV4wJmeQ316.png.png","g34/M0A/17/2C/2400x0_autohomecar__ChxpWGqO0JuAJMcrABPwdk9nK94575.png.png","g34/M00/17/2C/2400x0_autohomecar__ChxpWGqO0JyAcgQLABK2KP9AN1A787.png.png","g33/M03/1B/BB/2400x0_autohomecar__Chto52qO0JyAE1-FABIP5lu1TDg155.png.png"],"Белый / чёрная крыша"],[["g34/M02/17/25/2400x0_autohomecar__ChxpV2qO0K2AS43ZABCsOtPGhdQ590.png.png","g33/M0B/1B/BB/2400x0_autohomecar__Chto52qO0K6ANtJ1AA4KqxIdZYk528.png.png","g34/M05/17/25/2400x0_autohomecar__ChxpV2qO0K2Adwv5AAvxDrzSvU8852.png.png","g34/M05/17/2E/2400x0_autohomecar__ChxpWGqO0KyAWwpiAAnZlQFtfvM207.png.png","g34/M06/17/2E/2400x0_autohomecar__ChxpWGqO0K2Acy68AAv_IOt6rLE245.png.png","g34/M05/14/2D/2400x0_autohomecar__ChtpWGqO0K2AWWKoAA47rhyFINQ785.png.png","g33/M09/1B/BB/2400x0_autohomecar__Chto52qO0K2AT-bOABAYlhCQhPM426.png.png","g34/M06/14/2D/2400x0_autohomecar__ChtpWGqO0K2ABa-pABGmdnOGlb4828.png.png","g34/M01/17/2E/2400x0_autohomecar__ChxpWGqO0K-AL6sOABMbgFFPoQo776.png.png","g33/M01/1B/A0/2400x0_autohomecar__ChxpVmqO0K6ANQEBABP9Yys59nM261.png.png","g34/M07/17/2E/2400x0_autohomecar__ChxpWGqO0K-ALaaIABRdM-bJ77A202.png.png","g34/M08/14/2D/2400x0_autohomecar__ChtpWGqO0K6AWfWIABRCx-EfvO4679.png.png","g34/M09/14/2D/2400x0_autohomecar__ChtpWGqO0K6AK_4qABPKMOPzL9A999.png.png","g34/M0A/17/25/2400x0_autohomecar__ChxpV2qO0K-AcFKSABRF3U0ueio842.png.png","g33/M01/1B/BB/2400x0_autohomecar__Chto52qO0LGAfhVfABS6o4P36mM046.png.png","g33/M09/1B/A0/2400x0_autohomecar__ChxpVWqO0LCADSZPABS39YB025g417.png.png","g34/M04/17/2E/2400x0_autohomecar__ChxpWGqO0K-AFv3qABRuGMM065E560.png.png","g34/M07/17/2E/2400x0_autohomecar__ChxpWGqO0LCAC4mxABPQDBvs7vo684.png.png","g34/M02/17/25/2400x0_autohomecar__ChxpV2qO0K-AGJd3ABJLbXNCCvw457.png.png","g33/M0A/1B/A0/2400x0_autohomecar__ChxpVmqO0LGAIcGmAA_sKnVv5-c881.png.png","g34/M00/17/2E/2400x0_autohomecar__ChxpWGqO0LCAU3lIAA1qo4RqeMs310.png.png","g34/M06/17/25/2400x0_autohomecar__ChxpV2qO0LCAV7JtAAp8n-UtOUU315.png.png","g34/M06/14/2D/2400x0_autohomecar__ChtpWGqO0LCAJiE6AAy2Wecyo3o363.png.png","g34/M02/17/25/2400x0_autohomecar__ChxpV2qO0LSAX8ZkAA7VlNb7FoA130.png.png","g33/M00/1B/A0/2400x0_autohomecar__ChxpVmqO0LGAT0UXABC_-l2exYk489.png.png","g34/M0A/17/2E/2400x0_autohomecar__ChxpWGqO0LGAM4ewABJf-GvRPJ8758.png.png","g34/M00/14/2D/2400x0_autohomecar__ChtpWGqO0LKAeYjnABOPmUcewP0465.png.png","g33/M03/1B/A0/2400x0_autohomecar__ChxpVmqO0LKAXYkZABQ7s7N0uDE797.png.png","g33/M0A/1B/A1/2400x0_autohomecar__ChxpVmqO0LSAUGpQABQFzvYX73s554.png.png","g34/M08/14/2D/2400x0_autohomecar__ChtpWGqO0LGADd5LABONS-58NSk554.png.png","g33/M05/1B/A0/2400x0_autohomecar__ChxpVmqO0LKAP2XcABPcb2xLZtQ730.png.png","g34/M09/14/2D/2400x0_autohomecar__ChtpWGqO0LGAOzicABQPY86WaZU217.png.png","g33/M06/1B/A0/2400x0_autohomecar__ChxpVWqO0LKAOOlOABRSFOKt2ik967.png.png","g34/M0B/17/25/2400x0_autohomecar__ChxpV2qO0LOAD0fxABRv5O1wKdQ915.png.png","g33/M09/1B/A0/2400x0_autohomecar__ChxpVWqO0LOARbvLABM8Ur3dH4w013.png.png","g34/M03/14/2D/2400x0_autohomecar__ChtpWGqO0LOAOsekABKa7UfYo5A755.png.png"],"Голубой / чёрная крыша"]];
-const inside=[["https://car2.autoimg.cn/cardfs/product/g34/M04/A7/D4/autohomecar__ChxpWGpt7BmAFQmtADWniQ3tloo944.jpg","Панель приборов · левый руль"],["https://car2.autoimg.cn/cardfs/product/g33/M0A/AA/EB/autohomecar__Chto52pt7EKAGAhKAC9hzsIY9Vs600.jpg","Передние сиденья"],["https://car3.autoimg.cn/cardfs/product/g33/M08/AA/D4/autohomecar__ChxpVmpt7EOAZuaGADBmU9mFmQE199.jpg","Задние сиденья"]];
-const count=36;
-let color=0,frame=0,zoom=100,mode='out',view=0,playing=false,timer=null,serial=0,drag=null,carry=0;
-const cache=new Map();
-function url(c,f){return base+colors[c][0][f]}
-function load(src){if(cache.has(src))return cache.get(src);const promise=new Promise((resolve,reject)=>{const p=new Image();p.onload=()=>resolve(src);p.onerror=()=>reject(new Error('image'));p.src=src});cache.set(src,promise);promise.catch(()=>cache.delete(src));return promise}
-function prefetch(){if(mode==='out')for(const n of [-1,1])load(url(color,(frame+n+count)%count)).catch(()=>{})}
-function stop(){playing=false;clearTimeout(timer);timer=null;$('at360-play').setAttribute('aria-pressed','false');$('at360-play').textContent='▶ Автовращение'}
-async function render(){
- const token=++serial,ext=mode==='out',src=ext?url(color,frame):inside[view][0];
- stage.classList.toggle('is-interior',!ext);stage.style.setProperty('--at360-scale',ext?zoom/100:1);
- $('at360-out').setAttribute('aria-pressed',String(ext));$('at360-in').setAttribute('aria-pressed',String(!ext));
- $('at360-ext').hidden=!ext;$('at360-int').hidden=ext;
- $('at360-angle').value=frame;$('at360-angle-value').textContent=(frame*10)+'°';$('at360-zoom').value=zoom;$('at360-zoom-value').textContent=zoom+'%';$('at360-color').textContent=colors[color][1];
- root.querySelectorAll('[data-at360-color]').forEach(b=>{b.disabled=!ext;b.setAttribute('aria-pressed',String(+b.dataset.at360Color===color))});
- root.querySelectorAll('[data-at360-int]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.at360Int===view)));
- $('at-request').href='https://t.me/+79192826666?text='+encodeURIComponent('Здравствуйте! Интересует Kia Seltos 2026–2027 под заказ. Цвет кузова: '+colors[color][1]+'. Подскажите доступную комплектацию и стоимость.');
- $('at360-status').textContent='Загрузка изображения…';
- try{await load(src);if(token!==serial)return;img.src=src;img.alt=ext?'Kia Seltos — '+colors[color][1]+', ракурс '+(frame+1):inside[view][1];$('at360-count').textContent=ext?String(frame+1).padStart(2,'0')+' / 36':(view+1)+' / 3';$('at360-hint').textContent=ext?'↔ Вращайте автомобиль':inside[view][1];$('at360-status').textContent=ext?'36 ракурсов · 7 цветов кузова':'3 фотографии салона';prefetch()}
- catch(err){if(token===serial){stop();$('at360-status').textContent='Не удалось загрузить кадр с сайта источника. Выберите другой ракурс или откройте источник.'}}
-}
-function step(n){frame=((frame+n)%count+count)%count;return render()}
-let playSession=0;
-async function tick(session){if(!playing||session!==playSession)return;await step(1);if(playing&&session===playSession)timer=setTimeout(()=>tick(session),160)}
-$('at360-play').addEventListener('click',()=>{if(playing){stop();return}playing=true;$('at360-play').setAttribute('aria-pressed','true');$('at360-play').textContent='Ⅱ Пауза';tick(++playSession)});
-$('at360-prev').addEventListener('click',()=>{stop();step(-1)});$('at360-next').addEventListener('click',()=>{stop();step(1)});
-$('at360-reset').addEventListener('click',()=>{stop();frame=0;zoom=100;render()});
-$('at360-angle').addEventListener('input',e=>{stop();frame=+e.target.value;render()});
-$('at360-zoom').addEventListener('input',e=>{zoom=+e.target.value;stage.style.setProperty('--at360-scale',zoom/100);$('at360-zoom-value').textContent=zoom+'%'});
-$('at360-out').addEventListener('click',()=>{stop();mode='out';render()});$('at360-in').addEventListener('click',()=>{stop();mode='in';render()});
-root.querySelectorAll('[data-at360-color]').forEach(b=>b.addEventListener('click',()=>{stop();color=+b.dataset.at360Color;render()}));
-root.querySelectorAll('[data-at360-int]').forEach(b=>b.addEventListener('click',()=>{view=+b.dataset.at360Int;render()}));
-stage.addEventListener('pointerdown',e=>{if(mode!=='out'||e.button!==0)return;stop();drag=e.clientX;carry=0;stage.setPointerCapture?.(e.pointerId)});
-stage.addEventListener('pointermove',e=>{if(drag===null)return;carry+=e.clientX-drag;drag=e.clientX;const d=Math.trunc(carry/24);if(d){carry-=24*d;step(d)}});
-['pointerup','pointercancel','lostpointercapture'].forEach(t=>stage.addEventListener(t,()=>drag=null));
-stage.addEventListener('keydown',e=>{if(mode==='out'&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();stop();step(e.key==='ArrowLeft'?-1:1)}});
-window.addEventListener('pagehide',stop);document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
-render();
-})();
-</script>
-
-
 <section class="section import-ad order-destinations" id="import">
  <div class="container">
   <div class="import-strip-heading">
@@ -325,7 +189,7 @@ render();
   <div class="catalog-layout">
    <div class="catalog-main-column">
   <div class="section-head">
-   <div><div class="kicker">ALEX.TOPCARS · ФОТОГАЛЕРЕЯ</div><h2 id="catalogTitle">Реальные фотографии автомобилей</h2></div>
+   <div><div class="kicker">ALEX.TOPCARS · КАТАЛОГ</div><h2 id="catalogTitle">Авто под заказ из-за рубежа</h2></div>
    <div class="catalog-intro-actions"><p>Оригинальные фотографии автомобилей из каталога под заказ. Конкретный автомобиль и его комплектацию уточняю индивидуально. Автомобили в наличии можно посмотреть в моём <a href="https://t.me/alex_topcars" target="_blank" rel="noopener noreferrer">Telegram-канале</a>.</p></div>
   </div>
   <div class="ref-catalog-columns"><div class="approved-catalog approved-catalog--merged" id="quick-catalog">
