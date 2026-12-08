@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://alextopcars.github.io/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://alextopcars.github.io/dogovor-kupli-prodazhi-avtomobilya.html</loc>
@@ -19,5 +19,17 @@
   <url>
     <loc>https://alextopcars.github.io/vykup/</loc>
     <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://alextopcars.github.io/auto-iz-kitaya/</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://alextopcars.github.io/auto-iz-korei/</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://alextopcars.github.io/auto-iz-evropy/</loc>
+    <lastmod>2026-12-08</lastmod>
   </url>
 </urlset>
