@@ -54,7 +54,7 @@
 
   async function loadCbrRates() {
     try {
-      const response = await fetch('data/cbr-rates.json', {cache:'no-store'});
+      const response = await fetch('/data/cbr-rates.json', {cache:'no-store'});
       if (!response.ok) throw new Error('HTTP ' + response.status);
       const data = await response.json();
       const rates = data?.rates;
@@ -324,7 +324,7 @@
     button.addEventListener('click', () => dialog.close());
   });
   dialog.addEventListener('click', (event) => {
-    if (event.target === dialog) dialog.close();
+    if (event.target === dialog && typeof dialog.close === 'function') dialog.close();
   });
   form.addEventListener('submit', (event) => {
     event.preventDefault();
