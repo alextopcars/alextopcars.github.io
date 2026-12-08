@@ -193,119 +193,102 @@
     <a class="at-showroom-textlink" href="#catalog">Реальные фотографии <span aria-hidden="true">↓</span></a>
   </div>
   <div class="at-showroom-card" id="showroom">
-    <div class="at-showroom-top"><span class="at-showroom-kicker">ИНТЕРАКТИВНЫЙ КАТАЛОГ</span><span class="at-showroom-count">1 модель · под заказ</span></div>
-    <div class="at-showroom-models" id="at-models" role="group" aria-label="Выбор автомобиля"><button type="button" data-at-model="0" aria-pressed="true">Kia Seltos</button></div>
+    <div class="at-showroom-top"><span class="at-showroom-kicker">ИНТЕРАКТИВНЫЙ КАТАЛОГ</span><span class="at-showroom-count">Фотомодель · 360°</span></div>
+    <div class="at-showroom-models at360-tabs" role="group" aria-label="Вид автомобиля">
+      <button type="button" id="at360-out" aria-pressed="true">Экстерьер · 360°</button><button type="button" id="at360-in" aria-pressed="false">Салон</button>
+    </div>
     <div class="at-showroom-grid">
       <div class="at-showroom-media">
-        <div class="at-photo-stage">
-          <button type="button" class="at-photo-open" id="at-photo-open" aria-label="Увеличить фотографию"><img id="at-photo" src="/assets/homepage-media/kia-seltos/photo_1_kia_seltos_catalog.jpg" alt="Kia Seltos — оригинальное фото" fetchpriority="high" decoding="async"><span class="at-photo-zoom" aria-hidden="true">⌕ &nbsp; Увеличить фото</span></button>
-          <button type="button" class="at-photo-arrow at-photo-prev" id="at-prev" aria-label="Предыдущее фото">‹</button>
-          <button type="button" class="at-photo-arrow at-photo-next" id="at-next" aria-label="Следующее фото">›</button>
-          <span class="at-photo-count" id="at-photo-count">01 / 09</span>
+        <div class="at-photo-stage at360-stage" id="at360-stage" tabindex="0" aria-label="Вращение автомобиля: перетаскивайте или используйте стрелки">
+          <img id="at360-image" src="https://www.kia.com/content/dam/kia2/in/en/images/360vr/new_seltos/1mw5k8g1ugg205/exterior/ewe/08-d.png" alt="Kia Seltos — оливковый" fetchpriority="high" decoding="async" draggable="false">
+          <span class="at-photo-count" id="at360-count">03 / 24</span><span class="at-photo-zoom" id="at360-hint">↔ Вращайте автомобиль</span>
         </div>
-        <div id="at-thumbs" class="at-photo-thumbs" role="group" aria-label="Фотографии автомобиля"></div>
-        <p class="at-photo-note">Оригинальные фото автомобиля из каталога · нажмите для просмотра вблизи</p>
+        <div id="at360-ext">
+          <div class="at360-controls"><button type="button" id="at360-prev" aria-label="Повернуть влево">←</button><button type="button" id="at360-play" aria-pressed="false">▶ Автовращение</button><button type="button" id="at360-next" aria-label="Повернуть вправо">→</button><button type="button" id="at360-reset" aria-label="Сбросить ракурс и масштаб">↺</button></div>
+          <label class="at360-range">Ракурс <input id="at360-angle" type="range" min="0" max="23" value="2"><output id="at360-angle-value">30°</output></label>
+          <label class="at360-range">Масштаб <input id="at360-zoom" type="range" min="100" max="180" value="100" step="5"><output id="at360-zoom-value">100%</output></label>
+        </div>
+        <div class="at360-controls" id="at360-int" hidden><button type="button" data-at360-int="0" aria-pressed="true">Панель</button><button type="button" data-at360-int="1" aria-pressed="false">Сиденья</button><button type="button" data-at360-int="2" aria-pressed="false">Мультимедиа</button></div>
+        <p id="at360-status" class="at-photo-note" role="status">24 ракурса · 4 цвета кузова · 3 фото салона</p>
       </div>
       <div class="at-showroom-details">
-        <div class="at-model-origin" id="at-model-origin">Китай · 2026</div>
-        <h2 id="at-model-name">Kia Seltos</h2>
-        <p id="at-model-spec">1.5 · 115 л.с.</p>
-        <div class="at-option">
-          <div class="at-option-title"><span>Цвет кузова</span><strong id="at-paint-name">Выберите оттенок</strong></div>
-          <div class="at-swatches" id="at-paint" role="group" aria-label="Цвет кузова"></div>
+        <div class="at-model-origin">Демонстрационная версия · GT-Line</div>
+        <h2 id="at-model-name">Kia Seltos 2026–2027</h2><p id="at-model-spec">Интерактивная фотомодель</p>
+        <div class="at-option"><div class="at-option-title"><span>Цвет кузова</span><strong id="at360-color">Pewter Olive</strong></div>
+          <div class="at-swatches" id="at360-paint" role="group" aria-label="Цвет кузова">
+            <button type="button" data-at360-color="0" style="background:#777d66" aria-label="Оливковый" title="Pewter Olive" aria-pressed="true"></button>
+            <button type="button" data-at360-color="1" style="background:#eaeae5" aria-label="Белый перламутр" title="Glacier White Pearl" aria-pressed="false"></button>
+            <button type="button" data-at360-color="2" style="background:#212527" aria-label="Чёрный" title="Aurora Black Pearl" aria-pressed="false"></button>
+            <button type="button" data-at360-color="3" style="background:#9eafb8" aria-label="Голубой" title="Frost Blue" aria-pressed="false"></button>
+          </div>
         </div>
-        <div class="at-option">
-          <div class="at-option-title"><span>Цвет салона</span><strong id="at-trim-name">Выберите отделку</strong></div>
-          <div class="at-swatches at-trims" id="at-trim" role="group" aria-label="Цвет салона"></div>
-        </div>
-        <div class="at-config-note">Образцы оттенков ориентировочные; фотографии не перекрашиваются. Наличие цветов зависит от комплектации.</div>
-        <div class="at-showroom-actions">
-          <a class="at-showroom-cta" id="at-request" href="https://t.me/+79192826666" target="_blank" rel="noopener noreferrer">Узнать стоимость этой модели <span aria-hidden="true">↗</span></a>
-          <a class="at-showroom-secondary" href="#selection">Подобрать другой автомобиль →</a>
-        </div>
-        <details class="at-palette-source"><summary>О палитре и комплектации</summary><p id="at-model-basis"></p><div id="at-sources"></div></details>
+        <p class="at-config-note">Фотомодель показывает версию для рынка Индии. Комплектации, цвета и расположение руля у автомобилей для других рынков могут отличаться. Доступность уточняется при заказе.</p>
+        <div class="at-showroom-actions"><a class="at-showroom-cta" id="at-request" href="https://t.me/+79192826666" target="_blank" rel="noopener noreferrer">Узнать стоимость этой модели <span aria-hidden="true">↗</span></a><a class="at-showroom-secondary" href="#selection">Подобрать другой автомобиль →</a></div>
+        <details class="at-palette-source"><summary>Источник фотомодели</summary><p>Демонстрационные изображения загружаются с сайта производителя.</p><a href="https://www.kia.com/in/our-vehicles/seltos/showroom.html" target="_blank" rel="noopener noreferrer">Kia India · оригинальный конфигуратор ↗</a></details>
       </div>
     </div>
   </div>
 </div>
-<dialog id="at-photo-dialog" class="at-photo-dialog" aria-label="Фотография автомобиля">
-  <div class="at-dialog-bar"><strong id="at-dialog-title"></strong><button id="at-dialog-zoom" type="button" aria-pressed="false">Увеличить</button><button id="at-dialog-close" type="button" aria-label="Закрыть просмотр">✕</button></div>
-  <div class="at-dialog-image"><img id="at-dialog-img" alt=""></div>
-  <div class="at-dialog-nav"><button id="at-dialog-prev" type="button" aria-label="Предыдущее фото">←</button><span id="at-dialog-count"></span><button id="at-dialog-next" type="button" aria-label="Следующее фото">→</button></div>
-</dialog>
 </section>
-<script type="application/json" id="at-showroom-data">[{"title":"Kia Seltos","year":2026,"country":"Китай","engine":"1.5","power":"115 л.с.","color":"Белый","images":["/assets/homepage-media/kia-seltos/photo_1_kia_seltos_catalog.jpg","/assets/homepage-media/kia-seltos/photo_2_kia_seltos_catalog.jpg","/assets/homepage-media/kia-seltos/photo_3_kia_seltos_catalog.jpg","/assets/homepage-media/kia-seltos/photo_4_kia_seltos_catalog.jpg","/assets/homepage-media/kia-seltos/photo_5_kia_seltos_catalog.jpg","/assets/homepage-media/kia-seltos/photo_6_kia_seltos_catalog.jpg","/assets/homepage-media/kia-seltos/photo_7_kia_seltos_catalog.jpg","/assets/homepage-media/kia-seltos/photo_8_kia_seltos_catalog.jpg","/assets/homepage-media/kia-seltos/photo_9_kia_seltos_catalog.jpg"],"basis":"Китай · 2026 · 1.5 CVT, варианты по комплектации","paint":[["Белый перламутр","#f0efe7"],["Чёрный","#171c1d"],["Тёмно-серый","#656a6d"],["Оливковый зелёный","#68765c"],["Ледяной синий","#6c8fa5"],["Жёлтый","#d6ae45"],["Красный","#a92531"],["Белый перламутр / чёрная крыша","#f0efe7","#1c2224"],["Тёмно-серый / чёрная крыша","#656a6d","#1c2224"],["Оливковый зелёный / чёрная крыша","#68765c","#1c2224"],["Ледяной синий / чёрная крыша","#6c8fa5","#1c2224"],["Жёлтый / чёрная крыша","#d6ae45","#1c2224"],["Красный / чёрная крыша","#a92531","#1c2224"]],"trim":[["Чёрный","#171c1d"],["Чёрно-серый","#55595d","#1e2325"]],"sources":[["Kia China — модельный год 2026","https://www.kia.cn/brand/news/official-news/2025/20250702/"],["Конкретная версия 1.5 CVT","https://dealer.yiche.com/100019359/price_detail/182184.html?leads_source=p032006"]]}]</script>
+<style id="at360-style">
+#showroom .at360-tabs{display:grid;grid-template-columns:1fr 1fr}
+#showroom .at360-stage{aspect-ratio:2/1;display:grid;place-items:center;touch-action:pan-y;cursor:grab;user-select:none;background:radial-gradient(ellipse at 50% 55%,#fff 12%,#e6e8df 74%,#d6ded5)}
+#showroom .at360-stage:active{cursor:grabbing}
+#showroom .at360-stage img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;transform:scale(var(--at360-scale,1));user-select:none}
+#showroom .at360-stage.is-interior{cursor:default;background:#1c2f27}
+#showroom .at360-controls{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+#showroom .at360-controls button{font-family:inherit;font-size:12px;font-weight:600;min-height:36px;flex:1;border:1px solid #d8d6cc;border-radius:6px;background:#fffdf8;color:#183c32;cursor:pointer;padding:7px 10px}
+#showroom .at360-controls button[aria-pressed=true],#showroom #at360-play{background:#123f32;color:white;border-color:#123f32}
+#showroom #at360-play{flex:4}
+#showroom .at360-range{display:grid;grid-template-columns:65px minmax(0,1fr) 43px;gap:8px;align-items:center;font-size:12px;color:#52665b;margin:9px 0}
+#showroom .at360-range input{width:100%;min-width:0;accent-color:#123f32}
+#showroom .at360-range output{text-align:right}
+#showroom [hidden]{display:none!important}#showroom button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:760px){#showroom .at360-stage{aspect-ratio:1.65}#showroom .at360-controls button{min-height:40px}#showroom .at-photo-zoom{font-size:10px;padding:5px 7px}}
+</style>
 <script id="at-showroom-script">
 (function(){
-  'use strict';
-  const $=id=>document.getElementById(id);
-  const models=JSON.parse($('at-showroom-data').textContent);
-  let model=0,photo=0,paint=-1,trim=-1;
-  const dialog=$('at-photo-dialog'), img=$('at-photo'), thumbs=$('at-thumbs');
-  function makeButton(label,fn){
-    const b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label',label); b.addEventListener('click',fn);return b;
-  }
-  function setLink(){
-    const m=models[model], lines=['Здравствуйте! Интересует '+m.title+' под заказ.'];
-    if(paint>=0)lines.push('Цвет кузова: '+m.paint[paint][0]);
-    if(trim>=0)lines.push('Цвет салона: '+m.trim[trim][0]);
-    lines.push('Подскажите доступность комплектации и стоимость.');
-    $('at-request').href='https://t.me/+79192826666?text='+encodeURIComponent(lines.join('\n'));
-  }
-  function swatches(kind,items){
-    const group=$(kind==='paint'?'at-paint':'at-trim'), label=$(kind==='paint'?'at-paint-name':'at-trim-name');
-    group.replaceChildren();
-    label.textContent=kind==='paint'?'Выберите оттенок':'Выберите отделку';
-    items.forEach((s,i)=>{
-      const b=makeButton(s[0],()=>{
-        if(kind==='paint')paint=i;else trim=i;
-        label.textContent=s[0]; Array.from(group.children).forEach((v,k)=>v.setAttribute('aria-pressed',String(k===i)));setLink();
-      });
-      b.title=s[0];b.setAttribute('aria-pressed','false');
-      b.style.background=s[2]?'linear-gradient(150deg,'+s[2]+' 0%,'+s[2]+' 35%,'+s[1]+' 36%,'+s[1]+' 100%)':'radial-gradient(circle at 30% 20%,#ffffff40,transparent 63%),'+s[1];
-      group.append(b);
-    });
-  }
-  function setPhoto(i){
-    const m=models[model];photo=(i+m.images.length)%m.images.length;
-    img.src=m.images[photo];img.alt=m.title+' — оригинальное фото '+(photo+1);
-    $('at-photo-count').textContent=String(photo+1).padStart(2,'0')+' / '+String(m.images.length).padStart(2,'0');
-    Array.from(thumbs.children).forEach((b,k)=>b.setAttribute('aria-pressed',String(k===photo)));
-    if(dialog.open){$('at-dialog-img').src=img.src;$('at-dialog-img').alt=img.alt;$('at-dialog-count').textContent=$('at-photo-count').textContent;setZoom(false);}
-  }
-  function setModel(i){
-    model=i;photo=0;paint=-1;trim=-1;
-    const m=models[i];
-    document.querySelectorAll('[data-at-model]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.atModel)===i)));
-    $('at-model-origin').textContent=[m.country,m.year].filter(Boolean).join(' · ');
-    $('at-model-name').textContent=m.title;
-    $('at-model-spec').textContent=[m.engine,m.power].filter(Boolean).join(' · ');
-    $('at-model-basis').textContent=m.basis;
-    const sources=$('at-sources');sources.replaceChildren();
-    m.sources.forEach(s=>{const a=document.createElement('a');a.href=s[1];a.textContent=s[0]+' ↗';a.target='_blank';a.rel='noopener noreferrer';sources.append(a);});
-    thumbs.replaceChildren();
-    m.images.forEach((src,k)=>{const b=makeButton('Фото '+(k+1),()=>setPhoto(k));const t=document.createElement('img');t.src=src;t.alt='';t.loading='lazy';t.decoding='async';b.append(t);thumbs.append(b);});
-    swatches('paint',m.paint);swatches('trim',m.trim);setPhoto(0);setLink();
-  }
-  function setZoom(yes){
-    dialog.querySelector('.at-dialog-image').classList.toggle('is-zoomed',yes);
-    $('at-dialog-zoom').setAttribute('aria-pressed',String(yes));
-    $('at-dialog-zoom').textContent=yes?'Уменьшить':'Увеличить';
-  }
-  $('at-models').addEventListener('click',e=>{const b=e.target.closest('[data-at-model]');if(b)setModel(Number(b.dataset.atModel));});
-  $('at-prev').addEventListener('click',()=>setPhoto(photo-1));$('at-next').addEventListener('click',()=>setPhoto(photo+1));
-  $('at-photo-open').addEventListener('click',()=>{
-    if(typeof dialog.showModal!=='function'){window.open(img.src,'_blank','noopener');return;}
-    $('at-dialog-title').textContent=models[model].title;
-    dialog.showModal();setPhoto(photo);setZoom(false);$('at-dialog-close').focus();
-  });
-  $('at-dialog-close').addEventListener('click',()=>dialog.close());
-  $('at-dialog-zoom').addEventListener('click',()=>setZoom($('at-dialog-zoom').getAttribute('aria-pressed')!=='true'));
-  $('at-dialog-prev').addEventListener('click',()=>setPhoto(photo-1));$('at-dialog-next').addEventListener('click',()=>setPhoto(photo+1));
-  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
-  dialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();setPhoto(photo+(e.key==='ArrowLeft'?-1:1));}});
-  dialog.addEventListener('close',()=> $('at-photo-open').focus());
-  setModel(model);
+"use strict";
+const $=id=>document.getElementById(id),root=$('showroom'),stage=$('at360-stage'),img=$('at360-image');
+const base="https://www.kia.com/content/dam/kia2/in/en/images/360vr/new_seltos/1mw5k8g1ugg205/exterior/",interiorBase='https://www.kia.com/content/dam/kia2/in/en/our-vehicles/new-seltos/showroom/';
+const colors=[['ewe','Pewter Olive'],['gwp','Glacier White Pearl'],['abp','Aurora Black Pearl'],['ebb','Frost Blue']];
+const inside=[['interior/int_desk_5.png','Панель приборов'],['interior/int_desk_4.png','Сиденья'],['gtx-o/pc-3.png','Мультимедиа']];
+let color=0,frame=2,zoom=100,mode='out',view=0,playing=false,timer=null,serial=0,drag=null,carry=0;
+const cache=new Map();
+function url(c,f){return base+colors[c][0]+'/'+String(2+3*f).padStart(2,'0')+'-d.png'}
+function load(src){if(cache.has(src))return cache.get(src);const promise=new Promise((resolve,reject)=>{const p=new Image();p.onload=()=>resolve(src);p.onerror=()=>reject(new Error('image'));p.src=src});cache.set(src,promise);promise.catch(()=>cache.delete(src));return promise}
+function prefetch(){if(mode==='out')for(const n of [-1,1,2])load(url(color,(frame+n+24)%24)).catch(()=>{})}
+function stop(){playing=false;clearTimeout(timer);timer=null;$('at360-play').setAttribute('aria-pressed','false');$('at360-play').textContent='▶ Автовращение'}
+async function render(){
+ const token=++serial,ext=mode==='out',src=ext?url(color,frame):interiorBase+inside[view][0];
+ stage.classList.toggle('is-interior',!ext);stage.style.setProperty('--at360-scale',ext?zoom/100:1);
+ $('at360-out').setAttribute('aria-pressed',String(ext));$('at360-in').setAttribute('aria-pressed',String(!ext));
+ $('at360-ext').hidden=!ext;$('at360-int').hidden=ext;
+ $('at360-angle').value=frame;$('at360-angle-value').textContent=(frame*15)+'°';$('at360-zoom').value=zoom;$('at360-zoom-value').textContent=zoom+'%';$('at360-color').textContent=colors[color][1];
+ root.querySelectorAll('[data-at360-color]').forEach(b=>{b.disabled=!ext;b.setAttribute('aria-pressed',String(+b.dataset.at360Color===color))});
+ root.querySelectorAll('[data-at360-int]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.at360Int===view)));
+ $('at-request').href='https://t.me/+79192826666?text='+encodeURIComponent('Здравствуйте! Интересует Kia Seltos 2026–2027 под заказ. Цвет кузова: '+colors[color][1]+'. Подскажите доступную комплектацию и стоимость.');
+ $('at360-status').textContent='Загрузка изображения…';
+ try{await load(src);if(token!==serial)return;img.src=src;img.alt=ext?'Kia Seltos — '+colors[color][1]+', ракурс '+(frame+1):inside[view][1];$('at360-count').textContent=ext?String(frame+1).padStart(2,'0')+' / 24':(view+1)+' / 3';$('at360-hint').textContent=ext?'↔ Вращайте автомобиль':inside[view][1];$('at360-status').textContent=ext?'24 ракурса · 4 цвета кузова':'3 фотографии салона';prefetch()}
+ catch(err){if(token===serial){stop();$('at360-status').textContent='Не удалось загрузить кадр с сайта Kia. Выберите другой ракурс или откройте источник.'}}
+}
+function step(n){frame=((frame+n)%24+24)%24;return render()}
+let playSession=0;
+async function tick(session){if(!playing||session!==playSession)return;await step(1);if(playing&&session===playSession)timer=setTimeout(()=>tick(session),160)}
+$('at360-play').addEventListener('click',()=>{if(playing){stop();return}playing=true;$('at360-play').setAttribute('aria-pressed','true');$('at360-play').textContent='Ⅱ Пауза';tick(++playSession)});
+$('at360-prev').addEventListener('click',()=>{stop();step(-1)});$('at360-next').addEventListener('click',()=>{stop();step(1)});
+$('at360-reset').addEventListener('click',()=>{stop();frame=2;zoom=100;render()});
+$('at360-angle').addEventListener('input',e=>{stop();frame=+e.target.value;render()});
+$('at360-zoom').addEventListener('input',e=>{zoom=+e.target.value;stage.style.setProperty('--at360-scale',zoom/100);$('at360-zoom-value').textContent=zoom+'%'});
+$('at360-out').addEventListener('click',()=>{stop();mode='out';render()});$('at360-in').addEventListener('click',()=>{stop();mode='in';render()});
+root.querySelectorAll('[data-at360-color]').forEach(b=>b.addEventListener('click',()=>{stop();color=+b.dataset.at360Color;render()}));
+root.querySelectorAll('[data-at360-int]').forEach(b=>b.addEventListener('click',()=>{view=+b.dataset.at360Int;render()}));
+stage.addEventListener('pointerdown',e=>{if(mode!=='out'||e.button!==0)return;stop();drag=e.clientX;carry=0;stage.setPointerCapture?.(e.pointerId)});
+stage.addEventListener('pointermove',e=>{if(drag===null)return;carry+=e.clientX-drag;drag=e.clientX;const d=Math.trunc(carry/24);if(d){carry-=24*d;step(d)}});
+['pointerup','pointercancel','lostpointercapture'].forEach(t=>stage.addEventListener(t,()=>drag=null));
+stage.addEventListener('keydown',e=>{if(mode==='out'&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();stop();step(e.key==='ArrowLeft'?-1:1)}});
+window.addEventListener('pagehide',stop);document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+render();
 })();
 </script>
 
