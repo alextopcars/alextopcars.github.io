@@ -1,0 +1,64 @@
+/* Premium growth refresh — homepage only. */
+.at-growth-section{padding:clamp(34px,5vw,68px) 0;background:#f2f0e7;color:#173b2e}
+.at-growth-heading{max-width:800px;margin-bottom:28px}
+.at-growth-kicker{font:750 11px/1.5 Raleway,Arial,sans-serif;letter-spacing:.14em;color:#866329;text-transform:uppercase;margin:0 0 8px}
+.at-growth-section h2{font-weight:750;font-size:clamp(27px,3.5vw,43px);letter-spacing:-.035em;line-height:1.08;margin:0 0 12px;color:#15382c}
+.at-growth-section p:not(.at-growth-kicker){font-size:15px;line-height:1.6;margin:0;color:#40574e}
+.at-growth-cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.at-growth-cases article{overflow:hidden;min-width:0;background:#fffdf7;border:1px solid #ded9cb;border-radius:12px;display:flex;flex-direction:column}
+.at-growth-case-image{display:block;aspect-ratio:16/10;overflow:hidden;background:#dfe5de}
+.at-growth-case-image img{width:100%;height:100%;object-fit:cover;display:block}
+.at-growth-case-body{padding:16px;display:flex;flex-direction:column;flex:1;gap:6px}
+.at-growth-case-body h3{font-size:clamp(19px,2vw,24px);line-height:1.2;color:#133b2b;margin:0}
+.at-growth-case-body p{margin:0!important}
+.at-growth-case-body a,.at-growth-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#174a35;font-weight:750;text-decoration:underline;text-underline-offset:4px}
+.at-growth-link{margin-top:18px}
+.at-growth-about{background:#0b3025;color:#fffaf0}
+.at-growth-about-inner{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(20px,5vw,60px);padding:clamp(20px,4vw,44px);border:1px solid #d5ba794d;border-radius:16px;background:linear-gradient(110deg,#0b3025,#153d30)}
+.at-growth-about h2{color:#fffaf0;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(34px,4vw,53px);font-weight:600}
+.at-growth-about h2 em{color:#eacb8a}
+.at-growth-about p:not(.at-growth-kicker){color:#e5e9e4}
+.at-growth-about .at-growth-kicker{color:#ebcd91}
+.at-growth-button{display:inline-flex;align-items:center;min-height:48px;padding:10px 19px;background:#eacb8a;color:#092d20!important;font-weight:800;border-radius:7px;margin-top:22px}
+.at-growth-about-points{display:grid;align-content:center;gap:4px}
+.at-growth-about-points>div{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;padding:16px 0;border-bottom:1px solid #eacb8a30}
+.at-growth-about-points b{font:600 25px/1 "Cormorant Garamond",Georgia,serif;color:#eacb8a}
+.at-growth-about-points span{color:#e3e8e3;font-size:14px}
+.at-growth-about-points strong{display:block;font-size:16px;color:#fffaf0}
+#catalog .stock-car-title{font-size:clamp(18px,1.5vw,23px)!important;line-height:1.15!important;font-weight:750}
+#catalog .stock-car-subtitle{font-size:13px!important;color:#506258}
+#catalog .stock-car-price{font-size:18px!important;line-height:1.25}
+#catalog .stock-car-gallery{position:relative;background:#e5e4dd;aspect-ratio:16/10}
+#catalog .stock-car-main-image{object-fit:contain!important;background:#e6e5df;filter:none!important}
+#catalog .stock-car-body{padding:13px!important}
+#catalog .stock-car-contact{min-height:44px}
+#catalog .stock-car-thumbs{scrollbar-width:thin}
+#catalog .at-photo-enlarge{position:absolute;z-index:6;bottom:8px;right:8px;border-radius:7px;display:grid;place-items:center;width:42px;height:42px;background:#092d20df;color:#fffaf0;border:1px solid #ffffff65;cursor:pointer}
+#catalog .at-photo-enlarge svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+#catalog .at-photo-enlarge:focus-visible{outline:3px solid #eacb8a}
+#at-gallery-dialog{background:#071f19;color:#fffaf0;padding:16px;border:1px solid #eacb8a66;border-radius:14px;width:min(1100px,calc(100% - 24px));max-height:calc(100dvh - 30px);overflow:auto;box-sizing:border-box}
+#at-gallery-dialog::backdrop{background:#00160fe8}
+#at-gallery-dialog .at-gallery-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+#at-gallery-dialog h2{font-size:clamp(18px,3vw,26px)!important;color:#fffaf0;margin:0}
+#at-gallery-dialog #at-gallery-counter{font-size:13px;color:#eacb8a}
+#at-gallery-dialog button{border:1px solid #eacb8a55;border-radius:8px;color:#fffaf0;background:#183d31;min-width:44px;min-height:44px;font-size:28px;cursor:pointer}
+#at-gallery-dialog button:disabled{opacity:.35;cursor:default}
+#at-gallery-dialog .at-gallery-stage{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:10px}
+#at-gallery-dialog img{width:100%;height:min(72dvh,700px);object-fit:contain;display:block}
+.at-mobile-contact{display:none}
+@media(min-width:1101px){#catalog .approved-catalog__filters{grid-template-columns:repeat(5,minmax(0,1fr)) auto}}
+@media(max-width:760px){.at-growth-cases{grid-template-columns:1fr}.at-growth-about-inner{grid-template-columns:1fr}.at-growth-case-image{aspect-ratio:16/9}
+.at-mobile-contact{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#092d20f5;border-top:1px solid #eacb8a50;z-index:90;box-shadow:0 -4px 20px #00160c38}
+.at-mobile-contact a{display:flex;justify-content:center;align-items:center;gap:8px;min-height:46px;border:1px solid #eacb8a6e;border-radius:7px;color:#fffaf0;font:750 14px/1.2 Raleway,Arial,sans-serif}
+.at-mobile-contact a:last-child{background:#eacb8a;color:#092d20}
+.at-mobile-contact svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+body#at-premium-typography{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+#catalog .approved-catalog__filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#catalog .approved-filter select{min-height:44px;width:100%;font-size:14px}
+#catalog .approved-find,#catalog .ref-reset-filter{min-height:44px}
+#catalog .stock-car-body{padding:12px!important}
+#at-gallery-dialog .at-gallery-stage{grid-template-columns:36px minmax(0,1fr) 36px;gap:3px}
+#at-gallery-dialog .at-gallery-stage button{min-width:36px}
+#at-gallery-dialog img{height:min(60dvh,500px)}
+}
+@media(max-width:360px){#catalog .approved-catalog__filters{grid-template-columns:1fr}}
