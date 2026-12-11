@@ -187,6 +187,32 @@
 #catalog .stock-car-price.stock-car-price--amount{font-family:"Onest",Arial,sans-serif!important;font-size:clamp(24px,2.25vw,31px)!important;font-weight:750!important;font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.035em;line-height:1.1!important;white-space:nowrap}
 @media(max-width:600px){#catalog .stock-car-price.stock-car-price--amount{font-size:clamp(20px,6vw,26px)!important}}
 </style>
+<style id="at-sportage-pilot-style">
+#catalog .at-sportage-pilot .stock-car-gallery{position:relative;overflow:hidden;aspect-ratio:16/11;border-bottom:1px solid #e1d7c3}
+#catalog .at-sportage-pilot .stock-car-main-image{object-fit:contain!important;object-position:center}
+#kia-sportage-card{scroll-margin-top:calc(var(--header, 76px) + 12px)}
+#catalog .at-sportage-pilot .stock-car-gallery .at-pilot-photo-button{position:absolute;inset:0;transform:none;width:100%;height:100%;min-width:0;min-height:0;border:0;border-radius:0;background:transparent;cursor:zoom-in;z-index:7}
+.at-pilot-photo-button:focus-visible{outline:3px solid #e7c17a;outline-offset:-4px}
+.at-pilot-photo-count{position:absolute;top:8px;right:8px;padding:4px 7px;border-radius:4px;background:#0b2d25e8;color:#fffaf2;font-size:11px;font-weight:700;z-index:5}
+#catalog .at-sportage-pilot .stock-car-body{gap:7px}
+.at-pilot-perks{display:flex;flex-wrap:wrap;gap:5px;list-style:none;padding:0;margin:2px 0 4px}
+.at-pilot-perks li{color:#294437;background:#edf0e6;border:1px solid #e0e5d7;border-radius:5px;padding:4px 7px;font-size:11px;font-weight:700;line-height:1.25}
+#catalog .at-sportage-pilot .stock-car-actions{gap:6px}
+#catalog .at-sportage-pilot .at-pilot-view{min-height:44px;border:1px solid #b6aa8e;background:#fffef9;color:#163b2f;border-radius:7px;font-size:13px;font-weight:750;cursor:pointer}
+#catalog .at-sportage-pilot .at-pilot-view:hover{background:#f5edda}
+#catalog .at-sportage-pilot .at-pilot-source{border:0;background:transparent;color:#425d52;min-height:44px;padding:3px;font-size:12px;text-decoration:underline;text-underline-offset:3px}
+#at-gallery-dialog.at-gallery-pilot{background:#fffdf7;color:#14352a;border-color:#bab098}
+#at-gallery-dialog.at-gallery-pilot h2{color:#14352a}
+#at-gallery-dialog.at-gallery-pilot #at-gallery-counter{color:#594a2d}
+#at-gallery-dialog.at-gallery-pilot img{height:min(55dvh,550px);background:#f1eee6;border-radius:6px}
+#at-pilot-detail{padding:18px 6px 4px}
+#at-pilot-detail[hidden]{display:none!important}
+#at-pilot-detail .at-pilot-modal-price{font:750 clamp(22px,3vw,32px)/1.1 "Onest",Arial,sans-serif;color:#153e2f}
+#at-pilot-detail .stock-car-price-terms,#at-pilot-detail .stock-car-price-note{font-size:14px;color:#40574b;margin:7px 0;line-height:1.55}
+#at-pilot-detail .stock-car-specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px}
+#at-pilot-detail .stock-car-spec{display:grid;background:#f3f0e7;border-radius:5px;padding:8px;color:#233f32;font-size:13px}
+#at-pilot-detail .at-pilot-modal-quote{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 15px;background:#0c3327;color:#fffdf3;border-radius:7px;font-weight:750;margin-top:12px}
+</style>
 </head>
 <body id="at-premium-typography">
 <noscript><div><img src="https://mc.yandex.ru/watch/114014724" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
@@ -392,7 +418,7 @@
 </section>
 </main>
 <nav class="at-mobile-contact" aria-label="Быстрая связь"><a href="tel:+79192826666"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3 4 5c-2 5 10 17 15 15l2-3-5-4-3 3-5-5 3-3z"/></svg>Позвонить</a><a href="https://t.me/+79192826666" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-8-4 18-6-6-4 3 1-6 10-7-12 8z"/></svg>Telegram</a></nav>
-<dialog id="at-gallery-dialog" aria-labelledby="at-gallery-title"><div class="at-gallery-head"><div><h2 id="at-gallery-title">Фотографии автомобиля</h2><span id="at-gallery-counter" aria-live="polite"></span></div><button type="button" id="at-gallery-close" aria-label="Закрыть просмотр">×</button></div><div class="at-gallery-stage"><button type="button" id="at-gallery-prev" aria-label="Предыдущее фото">‹</button><img id="at-gallery-image" alt=""><button type="button" id="at-gallery-next" aria-label="Следующее фото">›</button></div></dialog>
+<dialog id="at-gallery-dialog" aria-labelledby="at-gallery-title"><div class="at-gallery-head"><div><h2 id="at-gallery-title">Фотографии автомобиля</h2><span id="at-gallery-counter" aria-live="polite"></span></div><button type="button" id="at-gallery-close" aria-label="Закрыть просмотр">×</button></div><div class="at-gallery-stage"><button type="button" id="at-gallery-prev" aria-label="Предыдущее фото">‹</button><img id="at-gallery-image" alt=""><button type="button" id="at-gallery-next" aria-label="Следующее фото">›</button></div><section id="at-pilot-detail" aria-label="Характеристики и цена" hidden></section></dialog>
 <footer class="footer footer-premium">
  <div class="container footer-main">
   <div class="footer-identity">
@@ -464,6 +490,8 @@ function stockSpec(label,value){
 }
 function renderStockCar(car, orderExample){
  const card=document.createElement('article');card.className='stock-car-card';
+ const pilot=orderExample&&car.make==='Kia'&&car.model==='Sportage'&&Number(car.year)===2026;
+ if(pilot){card.classList.add('at-sportage-pilot');card.id='kia-sportage-card';}
  const gallery=document.createElement('div');gallery.className='stock-car-gallery';
  const images=(Array.isArray(car.images)?car.images:[]).filter(Boolean);
  let imageIndex=0;
@@ -480,9 +508,10 @@ function renderStockCar(car, orderExample){
   gallery.classList.add('stock-car-no-image');
   gallery.style.background='linear-gradient(135deg,#e6e1d3,#c5c9bd)';
  });
- images.forEach((src,i)=>{const t=document.createElement('button');t.type='button';t.className='stock-car-thumb';t.setAttribute('aria-label','Фото '+(i+1));t.setAttribute('aria-current',String(i===0));const ti=document.createElement('img');ti.src=src;ti.alt='';ti.loading='lazy';ti.addEventListener('error',()=>{t.hidden=true;});t.append(ti);t.addEventListener('click',()=>setImage(i));thumbs.append(t);});
+ if(!pilot)images.forEach((src,i)=>{const t=document.createElement('button');t.type='button';t.className='stock-car-thumb';t.setAttribute('aria-label','Фото '+(i+1));t.setAttribute('aria-current',String(i===0));const ti=document.createElement('img');ti.src=src;ti.alt='';ti.loading='lazy';ti.addEventListener('error',()=>{t.hidden=true;});t.append(ti);t.addEventListener('click',()=>setImage(i));thumbs.append(t);});
  if(images.length){
   gallery.append(img,badge);
+  if(!pilot){
   const enlarge=document.createElement('button');enlarge.type='button';enlarge.className='at-photo-enlarge';enlarge.setAttribute('aria-label','Открыть фотографии '+car.title+' на весь экран');enlarge.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg>';enlarge.addEventListener('click',()=>window.TopcarsGallery?.open(images,imageIndex,car.title,enlarge));gallery.append(enlarge);
   img.addEventListener('click',()=>window.TopcarsGallery?.open(images,imageIndex,car.title,enlarge));img.style.cursor='zoom-in';
   if (images.length > 1) {
@@ -522,6 +551,9 @@ function renderStockCar(car, orderExample){
    }
   }
   if(images.length>1){gallery.append(counter);const prev=document.createElement('button');prev.type='button';prev.className='stock-car-prev';prev.textContent='‹';prev.setAttribute('aria-label','Предыдущее фото');prev.addEventListener('click',()=>setImage(imageIndex-1));const next=document.createElement('button');next.type='button';next.className='stock-car-next';next.textContent='›';next.setAttribute('aria-label','Следующее фото');next.addEventListener('click',()=>setImage(imageIndex+1));gallery.append(prev,next);}
+  }else{
+   const photoCount=document.createElement('span');photoCount.className='at-pilot-photo-count';photoCount.textContent='Фото: '+images.length;gallery.append(photoCount);
+  }
   setImage(0);
  }else{gallery.classList.add('stock-car-no-image');gallery.append(badge);gallery.style.background='linear-gradient(135deg,#e6e1d3,#c5c9bd)';}
  const body=document.createElement('div');body.className='stock-car-body';
@@ -530,6 +562,11 @@ function renderStockCar(car, orderExample){
  const subtitle=document.createElement('div');subtitle.className='stock-car-subtitle';subtitle.textContent=[car.year||'',car.engine?car.engine+' л':'',car.power||''].filter(Boolean).join(' · ');
  if(!subtitle.textContent)subtitle.textContent='Индивидуальный подбор';
  titleBox.append(title,subtitle);titleRow.append(titleBox);body.append(titleRow);
+ if(pilot){
+  const perks=document.createElement('ul');perks.className='at-pilot-perks';
+  for(const text of ['Панорамная крыша','Камеры 360°']){const li=document.createElement('li');li.textContent=text;perks.append(li);}
+  body.append(perks);
+ }
  const price=document.createElement('div');price.className='stock-car-price';
  const listedPrice=car.priceRub!==null&&car.priceRub!==undefined&&Number.isFinite(Number(car.priceRub))&&Number(car.priceRub)>0?Number(car.priceRub):null;
  price.textContent=listedPrice===null?'Цена по запросу':rubles.format(listedPrice);
@@ -560,7 +597,8 @@ function renderStockCar(car, orderExample){
  }
  const actions=document.createElement('div');actions.className='stock-car-actions';
  const contact=document.createElement('a');contact.className='stock-car-contact';contact.href=leadContactUrl+'?text='+encodeURIComponent('Здравствуйте! Интересует автомобиль '+car.title+(car.year?' '+car.year+' г.':'')+'. Рассчитайте, пожалуйста, точную стоимость и уточните сроки доставки.');contact.target='_blank';contact.rel='noopener';contact.textContent=orderExample?'Узнать точную стоимость':'Оставить заявку';
- if(orderExample)contact.setAttribute('aria-label','Узнать точную стоимость: '+title.textContent);
+ if(pilot)contact.textContent='Получить точный расчёт';
+ if(orderExample)contact.setAttribute('aria-label',contact.textContent+': '+title.textContent);
  const details=document.createElement('a');details.className='stock-car-details';details.href='#contacts';details.textContent='Уточнить условия';
  actions.append(contact);
  const post=document.createElement('a');post.className='stock-car-telegram';post.target='_blank';post.rel='noopener noreferrer';
@@ -568,8 +606,10 @@ function renderStockCar(car, orderExample){
  post.href=exactPost?car.sourceUrl:'https://t.me/alex_topcars';
  post.textContent=exactPost?'Посмотреть в Telegram':'Канал в Telegram';
  post.setAttribute('aria-label',exactPost?'Посмотреть публикацию '+car.title+' в Telegram':'Открыть канал ALEX.TOPCARS в Telegram');
+ if(pilot){post.textContent='Публикация в Telegram';post.classList.add('at-pilot-source');}
  actions.append(post);body.append(actions);
- details.classList.add('stock-car-conditions');detailsContent.append(details);detailsPanel.append(detailsContent);body.append(detailsPanel);
+ details.classList.add('stock-car-conditions');detailsContent.append(details);detailsPanel.append(detailsContent);
+ if(!pilot)body.append(detailsPanel);
  const creditLink=document.createElement('a');
  creditLink.className='stock-car-credit';
  if(listedPrice!==null){
@@ -577,7 +617,23 @@ function renderStockCar(car, orderExample){
   creditLink.textContent='Рассчитать покупку в кредит →';
   detailsContent.append(creditLink);
  }
- card.append(gallery);if(images.length>1)card.append(thumbs);card.append(body);return card;
+ if(pilot){
+  function openPilot(event){
+   const trigger=event.currentTarget, dlg=document.getElementById('at-gallery-dialog'), panel=document.getElementById('at-pilot-detail');
+   const api=window.TopcarsGallery;
+   if(!api||!dlg||!panel||!images.length){detailsPanel.open=true;if(!detailsPanel.isConnected)body.append(detailsPanel);detailsPanel.scrollIntoView({block:'nearest'});return;}
+   const content=detailsContent.cloneNode(true);content.querySelector('.stock-car-conditions')?.remove();
+   const modalPrice=price.cloneNode(true),modalTerms=body.querySelector('.stock-car-price-terms').cloneNode(true),modalQuote=contact.cloneNode(true);
+   modalPrice.classList.add('at-pilot-modal-price');modalQuote.classList.add('at-pilot-modal-quote');
+   panel.replaceChildren(modalPrice,modalTerms,content,modalQuote);
+   panel.hidden=false;dlg.classList.add('at-gallery-pilot');
+   dlg.addEventListener('close',()=>{panel.hidden=true;dlg.classList.remove('at-gallery-pilot');},{once:true});
+   api.open(images,imageIndex,car.title,trigger);
+  }
+  const view=document.createElement('button');view.type='button';view.className='at-pilot-view';view.textContent='Смотреть автомобиль';view.addEventListener('click',openPilot);actions.prepend(view);
+  if(images.length){const photo=document.createElement('button');photo.type='button';photo.className='at-pilot-photo-button';photo.setAttribute('aria-label','Смотреть фото и характеристики '+title.textContent);photo.addEventListener('click',openPilot);gallery.append(photo);}
+ }
+ card.append(gallery);if(!pilot&&images.length>1)card.append(thumbs);card.append(body);return card;
 }
 /* The public catalog contains only order examples. */
 const catalogPageSize=8;
@@ -634,6 +690,7 @@ fetchStockFeed('data/cars.json').then(available=>{
  window.__topcarsCatalog=available;
  window.__topcarsRenderStockCar=renderStockCar;
  window.dispatchEvent(new CustomEvent('topcars:catalog-ready',{detail:{items:available}}));
+ if(location.hash==='#kia-sportage-card')requestAnimationFrame(()=>document.getElementById('kia-sportage-card')?.scrollIntoView({block:'start'}));
 }).catch(error=>{
  stockCount.textContent='Каталог временно недоступен';
  document.getElementById('approvedSearchNote').textContent='Каталог временно недоступен. Напишите мне для подбора автомобиля.';
