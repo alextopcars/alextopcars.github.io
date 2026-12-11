@@ -183,6 +183,10 @@
 #catalog .catalog-main-column > .section-head{display:block;width:100%;max-width:none}
 #catalog .section-head .catalog-intro-actions,#catalog .section-head .catalog-intro-actions p{width:100%;max-width:none}
 </style>
+<style id="catalog-amount-type">
+#catalog .stock-car-price.stock-car-price--amount{font-family:"Onest",Arial,sans-serif!important;font-size:clamp(24px,2.25vw,31px)!important;font-weight:750!important;font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.035em;line-height:1.1!important;white-space:nowrap}
+@media(max-width:600px){#catalog .stock-car-price.stock-car-price--amount{font-size:clamp(20px,6vw,26px)!important}}
+</style>
 </head>
 <body id="at-premium-typography">
 <noscript><div><img src="https://mc.yandex.ru/watch/114014724" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
@@ -529,6 +533,7 @@ function renderStockCar(car, orderExample){
  const price=document.createElement('div');price.className='stock-car-price';
  const listedPrice=car.priceRub!==null&&car.priceRub!==undefined&&Number.isFinite(Number(car.priceRub))&&Number(car.priceRub)>0?Number(car.priceRub):null;
  price.textContent=listedPrice===null?'Цена по запросу':rubles.format(listedPrice);
+ if(listedPrice!==null)price.classList.add('stock-car-price--amount');
  body.append(price);
  if(orderExample){
   const priceTerms=document.createElement('p');
