@@ -1,0 +1,40 @@
+.at-services-panel{padding:clamp(20px,3vw,42px) 0;background:#f8f6f0;scroll-margin-top:100px}
+.at-services-panel-inner{padding:clamp(16px,3vw,34px);border:1px solid #e6decd;border-radius:20px;background:linear-gradient(130deg,#fffefa,#f6f1e7)}
+.at-services-kicker{color:#765521;font-size:11px;letter-spacing:.16em;font-weight:800;margin:0 0 7px}
+.at-services-panel h2{color:#173b2d;margin:0 0 17px;font-size:clamp(23px,3vw,37px);line-height:1.13}
+.at-service-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.at-service-links .at-service-link{box-sizing:border-box;display:grid;grid-template-columns:40px minmax(0,1fr) 19px;align-items:center;gap:12px;min-height:84px;padding:12px;background:#fffefa;border:1px solid #dfd6c3;border-radius:12px;color:#143a2d;text-decoration:none;text-align:left;transition:background .16s,border-color .16s,box-shadow .16s}
+.at-service-links .at-service-link--priority{border-color:#b79254;background:#faf0dc}
+.at-service-links .at-service-link:hover{background:#f7ecd5;border-color:#a78247;box-shadow:0 4px 14px #4f432512}
+.at-service-links .at-service-link:focus-visible{outline:3px solid #9a6e26;outline-offset:3px}
+.at-service-link-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:#e9efe5;color:#2d5a48}
+.at-service-link--priority .at-service-link-icon{background:#ebd9b6;color:#745018}
+.at-service-link svg{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.at-service-link svg.at-service-link-arrow{width:19px;height:19px;color:#815912}
+.at-service-link-copy{min-width:0}
+.at-service-link-copy strong,.at-service-link-copy small{display:block;line-height:1.26}
+.at-service-link-copy strong{font-size:clamp(14px,1.3vw,17px)}
+.at-service-link-copy small{font-size:12px;color:#4b5c53;margin-top:4px}
+.at-light-logo{display:block;width:min(254px,53vw);height:auto;max-width:100%;border-radius:5px}
+.at-calc-jumps{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 15px}
+.at-calc-jumps a{display:inline-flex;align-items:center;min-height:44px;background:#fffdf9;border:1px solid #dcd1bc;border-radius:8px;padding:7px 12px;color:#214737;text-decoration:none;font-weight:650;font-size:14px}
+.at-calc-jumps a:hover{background:#f5ebd7}
+#approvedCalculator[data-inline-calculator],.at-listing-shell{scroll-margin-top:18px}
+.at-listing-shell{margin-top:24px;padding:clamp(17px,3vw,28px);background:#fffefb;border:1px solid #dcd5c7;border-radius:14px}
+.at-listing-shell h3{margin:0 0 8px;font-size:clamp(21px,3vw,29px)}
+.at-listing-shell label{display:grid;gap:5px;font-weight:600;font-size:14px;margin:12px 0}
+.at-listing-shell p{margin:6px 0 12px}
+.at-listing-shell .at-cost-label{font-size:11px;letter-spacing:.10em;font-weight:800;color:#765521}
+.at-listing-shell .at-form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.at-listing-shell .at-form-note{font-size:13px;color:#506054}
+.at-listing-shell .at-form-error{font-size:14px;color:#862e24}
+.at-listing-shell button{min-height:44px;border:1px solid #936d38;border-radius:8px;padding:8px 13px;color:#133a2b;background:#f5e8ca;font-weight:700;cursor:pointer}
+.at-listing-shell #atFullCalc{background:#fffdf8;margin-top:6px}
+.at-listing-shell .at-calc-result{background:#eef3eb;border:1px solid #d2dad0;padding:14px;border-radius:9px;margin:13px 0}
+.at-listing-shell .at-result-lines,.at-listing-shell .at-result-top{display:grid;gap:5px;margin-bottom:8px}
+.at-listing-shell #openListing{display:inline-block;margin:7px 5px}
+.at-related-services{margin-top:24px}
+.at-related-services>.btn{margin-top:16px}
+@media(max-width:900px){.at-service-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:585px){.at-service-links,.at-listing-shell .at-form-row{grid-template-columns:1fr}.at-listing-shell .at-form-row{gap:0}.at-service-links .at-service-link{min-height:66px;gap:9px;padding:9px}.at-service-link-icon{width:34px;height:34px}.at-service-links .at-service-link{grid-template-columns:34px minmax(0,1fr) 19px}.at-listing-shell button{width:100%}}
+@media(prefers-reduced-motion:reduce){.at-service-links .at-service-link{transition:none}}

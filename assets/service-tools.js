@@ -17,7 +17,9 @@ if(selection){
    window.location.assign(href);
  });
 }
-const calc=document.getElementById("importCalculator"), calcValue=function(name){return calc.querySelector('[name="'+name+'"]');}, currency=calcValue("currency"), rate=calcValue("rate"), rateLabel=document.getElementById("rateLabel"), calcError=document.getElementById("calcError");
+const calc=document.getElementById("importCalculator");
+if(!calc)return;
+const calcValue=function(name){return calc.querySelector('[name="'+name+'"]');}, currency=calcValue("currency"), rate=calcValue("rate"), rateLabel=document.getElementById("rateLabel"), calcError=document.getElementById("calcError");
 const resetResult=()=>{document.getElementById("calcResult").hidden=true;calcError.hidden=true;};calc.addEventListener("input",resetResult);calc.addEventListener("change",resetResult);
 currency.addEventListener("change",function(){const rub=currency.value==="RUB";rate.required=!rub;rate.disabled=rub;rate.placeholder=rub?"Для RUB курс не нужен":"Введите курс вручную";rateLabel.firstChild.textContent=rub?"Курс не требуется":"Курс, ₽ за 1 единицу валюты";});
 function formatRub(v){return new Intl.NumberFormat("ru-RU",{style:"currency",currency:"RUB",maximumFractionDigits:0}).format(v);}
@@ -46,13 +48,16 @@ document.getElementById("calculate").addEventListener("click",function(){
 // Open the existing customs calculator without altering its algorithms.
 const full=document.getElementById("atFullCalc");if(full)full.addEventListener("click",()=>{
  const target=document.getElementById("autoImportCalculator"), opener=document.querySelector("[data-open-calculator]");
- if(!target||!opener)return;
- // Open first: the country selector sets a default currency on the opener click.
- // The listing's explicit currency and price must take precedence.
- opener.click();
+ if(!target)return;
+ if(opener)opener.click();
  const price=calcValue("price").valueAsNumber;if(Number.isFinite(price)&&price>0&&price<=1e12)target.elements.namedItem("price").value=String(price);
  if(currency.value)target.elements.namedItem("currency").value=currency.value;
  target.dispatchEvent(new Event("change",{bubbles:true}));
+ if(!opener){
+   const firstField=target.elements.namedItem("make");
+   target.closest("section")?.scrollIntoView({block:"start"});
+   firstField?.focus({preventScroll:true});
+ }
 });
 // Use the same published CBR feed as the existing calculator; manual override is allowed.
 let listingRates=null;let rateEdited=false;
@@ -60,6 +65,6 @@ const rateSource=document.getElementById("atRateSource");
 rate.addEventListener("input",()=>{rateEdited=true;rateSource.textContent="Курс указан вручную.";});
 function applyListingRate(){const code=currency.value;const n=Number(listingRates?.rates?.[code]);if(code==="RUB"){rateSource.textContent="Цена в рублях — курс не нужен.";return;}if(!code){rateSource.textContent="Выберите валюту.";return;}if(rateEdited)return;if(Number.isFinite(n)&&n>0){rate.value=String(n);resetResult();rateSource.textContent="Курс ЦБ РФ на "+listingRates.date+"; можно изменить вручную.";}else{rateSource.textContent="Введите курс вручную, если он ещё не загружен.";}}
 currency.addEventListener("change",()=>{rateEdited=false;rate.value="";applyListingRate();});
-fetch("data/cbr-rates.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(d=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(d.date))throw Error();listingRates=d;applyListingRate();}).catch(()=>{applyListingRate();});
+fetch("/data/cbr-rates.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(d=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(d.date))throw Error();listingRates=d;applyListingRate();}).catch(()=>{applyListingRate();});
 
 })();

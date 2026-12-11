@@ -2,8 +2,7 @@
 (() => {
   const origin=document.getElementById('quickOrigin');
   const form=document.getElementById('autoImportCalculator');
-  if(!origin||!form)return;
-  document.querySelectorAll('.quick-estimate [data-open-calculator]').forEach(button=>{
+  if(origin&&form) document.querySelectorAll('.quick-estimate [data-open-calculator]').forEach(button=>{
     button.addEventListener('click',()=>{
       const currency=form.elements.namedItem('currency');
       const value={'Корея':'KRW','Китай':'CNY','Европа':'EUR'}[origin.value];
