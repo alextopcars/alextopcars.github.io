@@ -127,14 +127,14 @@
 /* Full-bleed original Porsche photograph, with a restrained emerald fade. */
 .opening-cinema.at-photo-opening{background:linear-gradient(145deg,#082d25,#143e32 60%,#092b24)!important;min-height:0!important}
 .opening-cinema.at-photo-opening::before,.opening-cinema.at-photo-opening::after{background:none!important}
-#home.at-photo-hero{position:relative;isolation:isolate;overflow:hidden;z-index:2;min-height:max(620px,calc(100svh - var(--header,116px)))!important;background:#082d25!important;color:#fffaf0;display:flex;align-items:center;padding:clamp(48px,7vw,104px) 0;scroll-margin-top:100px}
+#home.at-photo-hero{position:relative;isolation:isolate;overflow:hidden;z-index:2;min-height:clamp(420px,62svh,560px)!important;background:#082d25!important;color:#fffaf0;display:flex;align-items:center;padding:clamp(34px,4.5vw,68px) 0;scroll-margin-top:100px}
 #home.at-photo-hero figure{position:absolute;inset:0;margin:0;z-index:-2;border:0;border-radius:0;overflow:hidden}
 #home.at-photo-hero figure img{width:100%;height:100%;max-width:none;display:block;object-fit:cover;object-position:66% 80%;filter:none;opacity:1}
 #home.at-photo-hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#06261fea 0%,#06261fd9 21%,#06261f9e 38%,#06261f24 59%,transparent 78%),linear-gradient(0deg,#082d25 0%,#082d25c2 7%,transparent 30%),linear-gradient(180deg,#061d1770,transparent 24%)}
 #home.at-photo-hero .at-photo-grid{display:block;position:relative;width:min(1440px,calc(100% - 128px));margin:auto}
 #home.at-photo-hero .at-photo-copy{width:min(56%,730px);min-width:0}
 #home.at-photo-hero .at-photo-kicker{font:700 12px/1.5 Raleway,Arial,sans-serif;letter-spacing:.19em;text-transform:uppercase;color:#efd49c;margin:0 0 20px}
-#home.at-photo-hero h1{font-family:"Cormorant Garamond",Georgia,serif!important;font-size:clamp(50px,5.65vw,88px)!important;font-weight:600;line-height:.99!important;letter-spacing:-.035em!important;color:#fffaf0!important;margin:0 0 24px;text-shadow:0 3px 18px #001c1766;text-wrap:balance}
+#home.at-photo-hero h1{font-family:"Cormorant Garamond",Georgia,serif!important;font-size:clamp(46px,5.1vw,76px)!important;font-weight:600;line-height:.99!important;letter-spacing:-.035em!important;color:#fffaf0!important;margin:0 0 24px;text-shadow:0 3px 18px #001c1766;text-wrap:balance}
 #home.at-photo-hero h1 em{display:block;color:#f2d292;font-weight:600;font-style:italic}
 #home.at-photo-hero .at-photo-copy>p:not(.at-photo-kicker){font:500 clamp(17px,1.55vw,22px)/1.6 Raleway,Arial,sans-serif;color:#f8f6ef;max-width:550px;margin:0 0 28px;text-shadow:0 2px 8px #001a14}
 #home.at-photo-hero .at-photo-actions{display:flex;flex-wrap:wrap;gap:12px}
@@ -144,16 +144,18 @@
 #home.at-photo-hero .at-photo-actions .at-photo-secondary{color:#fffaf0;border:1px solid #eacb8a9c;background:#082d2566}
 #home.at-photo-hero .at-photo-secondary:hover{background:#ffffff22;border-color:#eacb8a}
 #home.at-photo-hero .at-photo-actions a:focus-visible{outline:2px solid #f2dcae;outline-offset:4px}
+#home.at-photo-hero .at-photo-check{display:inline-flex;align-items:center;min-height:44px;margin-top:3px;color:#f2d292;font:700 14px/1.35 Raleway,Arial,sans-serif;text-decoration:underline;text-underline-offset:4px}
+#home.at-photo-hero .at-photo-check:focus-visible{outline:2px solid #f2d292;outline-offset:3px}
 #home.at-photo-hero .at-photo-actions svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
 @media(max-width:1050px){#home.at-photo-hero .at-photo-grid{width:calc(100% - 80px)}#home.at-photo-hero .at-photo-copy{width:59%}#home.at-photo-hero h1{font-size:clamp(42px,5.9vw,68px)!important}}
-@media(max-width:700px){#home.at-photo-hero{min-height:max(570px,calc(100svh - var(--header,76px)))!important;align-items:flex-end;padding:clamp(290px,74vw,490px) 0 30px}
-#home.at-photo-hero figure{inset:0 0 auto;height:clamp(300px,76vw,510px)}#home.at-photo-hero figure img{object-position:center 83%}
-#home.at-photo-hero::after{background:linear-gradient(180deg,transparent 0%,transparent 27%,#082d2550 41%,#082d25 68%,#082d25 100%)}
+@media(max-width:700px){#home.at-photo-hero{min-height:0!important;align-items:flex-end;padding:clamp(175px,47vw,270px) 0 22px}
+#home.at-photo-hero figure{inset:0 0 auto;height:clamp(215px,57vw,322px)}#home.at-photo-hero figure img{object-position:center 83%}
+#home.at-photo-hero::after{background:linear-gradient(180deg,transparent 0%,transparent 22%,#082d2566 35%,#082d25 56%,#082d25 100%)}
 #home.at-photo-hero .at-photo-grid{width:calc(100% - 32px)}
 #home.at-photo-hero .at-photo-copy{width:100%;max-width:540px}
-#home.at-photo-hero h1{font-size:clamp(38px,8.7vw,56px)!important;line-height:1.01!important;margin-bottom:15px;text-wrap:initial}
+#home.at-photo-hero h1{font-size:clamp(33px,8.15vw,49px)!important;line-height:1.01!important;margin-bottom:12px;text-wrap:initial}
 #home.at-photo-hero .at-photo-kicker{margin-bottom:11px;font-size:10px}
-#home.at-photo-hero .at-photo-copy>p:not(.at-photo-kicker){margin-bottom:18px;font-size:15px}
+#home.at-photo-hero .at-photo-copy>p:not(.at-photo-kicker){margin-bottom:14px;font-size:15px}
 #home.at-photo-hero .at-photo-actions{gap:8px}#home.at-photo-hero .at-photo-actions a{min-height:48px;padding:11px 14px;font-size:13px}}
 @media(max-width:360px){#home.at-photo-hero .at-photo-actions a{width:100%}}
 @media(prefers-reduced-motion:reduce){#home.at-photo-hero .at-photo-actions a{transition:none}}
@@ -223,7 +225,7 @@
       <a href="#home" class="reference-nav-home">Главная</a>
       <a href="#catalog">Каталог</a>
       <a href="#selection">Подбор авто</a>
-      <details class="nav-more"><summary>Услуги ▾</summary><div class="nav-more-links"><a href="/ekspert-na-chas/">Эксперт на час</a><a href="/kompleksnaya-proverka-avto/">Комплексная проверка авто</a><a href="/vykup/">Выкуп автомобилей</a><a href="#services">Комиссионная продажа</a><a href="/credit/">Автокредит</a><a href="/check/">Отчёт Автотеки об автомобиле</a><a href="#dogovor-kupli-prodazhi">Договор купли-продажи</a><a href="https://t.me/+79192826666" target="_blank" rel="noopener">Trade-in</a></div></details>
+      <details class="nav-more"><summary>Услуги ▾</summary><div class="nav-more-links"><a href="/ekspert-na-chas/">Эксперт на час</a><a href="/kompleksnaya-proverka-avto/">Комплексная проверка авто</a><a href="/vykup/">Выкуп автомобилей</a><a href="#services">Комиссионная продажа</a><a href="/credit/">Автокредит</a><a href="/check/">Проверка по VIN и Автотека</a><a href="#dogovor-kupli-prodazhi">Договор купли-продажи</a><a href="https://t.me/+79192826666" target="_blank" rel="noopener">Trade-in</a></div></details>
       <a href="#about">О компании</a>
       <a href="#contacts">Контакты</a>
     </nav>
@@ -249,6 +251,7 @@
         <a class="at-photo-primary" href="https://t.me/+79192826666" target="_blank" rel="noopener noreferrer">Подобрать автомобиль <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
         <a class="at-photo-secondary" href="#catalog">Смотреть каталог</a>
       </div>
+      <a class="at-photo-check" href="/check/#autoteka">Проверить авто в Автотеке ↗</a>
     </div>
   </div>
 </section>
