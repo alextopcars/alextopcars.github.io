@@ -3,13 +3,12 @@
  const byId=id=>document.getElementById(id);
  const form=byId('request'), vin=byId('vin'), feedback=byId('feedback'), ready=byId('ready');
  const vinout=byId('vinout'), copy=byId('copy-vin'), copyStatus=byId('copy-status');
- const police=byId('police-vin'), telegram=byId('telegram');
- const base='https://госавтоинспекция.рф/check/auto';
+ const telegram=byId('telegram');
  const clean=value=>value.trim().replace(/[\s\u2010-\u2015-]+/g,'').toUpperCase();
  function clear(){
    ready.hidden=true; feedback.hidden=true; copyStatus.textContent='';
    vin.removeAttribute('aria-invalid'); vinout.textContent='';
-   police.href=base; telegram.removeAttribute('href');
+   telegram.removeAttribute('href');
  }
  vin.addEventListener('input',clear);
  form.addEventListener('submit',e=>{
@@ -21,7 +20,6 @@
      return;
    }
    vin.value=value; vinout.textContent=value;
-   police.href=base+'#'+encodeURIComponent(value);
    telegram.href='https://t.me/+79192826666?text='+encodeURIComponent('Здравствуйте! Хочу проверить историю автомобиля в России через TOPCAR CHECK. VIN: '+value+'.');
    ready.hidden=false; ready.focus();
  });
