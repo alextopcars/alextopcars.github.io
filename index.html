@@ -131,6 +131,7 @@
 <meta name="twitter:image" content="https://alextopcars.github.io/assets/homepage-media/porsche-911-sunset.webp">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"AutoDealer","@id":"https://alextopcars.github.io/#business","name":"ALEX.TOPCARS","url":"https://alextopcars.github.io/","image":"https://alextopcars.github.io/assets/homepage-media/porsche-911-sunset.webp","logo":"https://alextopcars.github.io/assets/alex-topcars-original-logo.jpg","telephone":"+79192826666","address":{"@type":"PostalAddress","addressLocality":"Белгород","addressCountry":"RU"},"areaServed":{"@type":"Country","name":"Россия"},"sameAs":["https://t.me/alex_topcars","https://www.instagram.com/alex.topcars/","https://vk.ru/alex_topcars","https://yandex.ru/maps/org/67319503204/","https://2gis.ru/belgorod/firm/70000001118835670"]},{"@type":"WebSite","@id":"https://alextopcars.github.io/#website","url":"https://alextopcars.github.io/","name":"ALEX.TOPCARS","inLanguage":"ru-RU","publisher":{"@id":"https://alextopcars.github.io/#business"}},{"@type":"Service","name":"Подбор, покупка и доставка автомобилей из-за рубежа","provider":{"@id":"https://alextopcars.github.io/#business"},"areaServed":{"@type":"Country","name":"Россия"},"serviceType":"Индивидуальный подбор автомобиля"}]}</script>
 <style id="at-catalog-telegram-vk">
+#catalog .stock-car-price-terms{margin:0;color:#415a4c;font:550 12px/1.45 Raleway,Arial,sans-serif}
 #catalog .stock-car-customization{margin:4px 0 8px;color:#405c4c;font:600 13px/1.45 Raleway,Arial,sans-serif}
 #catalog .stock-car-actions{gap:6px}
 #catalog .stock-car-actions .stock-car-telegram{display:flex;align-items:center;justify-content:center;min-height:44px;padding:9px 8px;background:#edf5f7;border:1px solid #b9d5df;border-radius:7px;color:#185c7c;text-decoration:none;font-weight:750;line-height:1.25;text-align:center}
@@ -530,6 +531,10 @@ function renderStockCar(car, orderExample){
  price.textContent=listedPrice===null?'Цена по запросу':rubles.format(listedPrice);
  body.append(price);
  if(orderExample){
+  const priceTerms=document.createElement('p');
+  priceTerms.className='stock-car-price-terms';
+  priceTerms.textContent='Стоимость ориентировочная и может измениться при изменении курса валют или размера таможенных платежей.';
+  body.append(priceTerms);
   const customization=document.createElement('p');
   customization.className='stock-car-customization';
   customization.textContent='Цвет и комплектацию можно подобрать индивидуально';
@@ -549,7 +554,8 @@ function renderStockCar(car, orderExample){
   const description=document.createElement('p');description.className='stock-car-price-note stock-car-description';description.textContent=car.description;detailsContent.append(description);
  }
  const actions=document.createElement('div');actions.className='stock-car-actions';
- const contact=document.createElement('a');contact.className='stock-car-contact';contact.href=leadContactUrl+'?text='+encodeURIComponent('Здравствуйте! Интересует автомобиль '+car.title+(car.year?' '+car.year+' г.':'')+'. Подскажите актуальную стоимость и сроки доставки.');contact.target='_blank';contact.rel='noopener';contact.textContent='Оставить заявку';
+ const contact=document.createElement('a');contact.className='stock-car-contact';contact.href=leadContactUrl+'?text='+encodeURIComponent('Здравствуйте! Интересует автомобиль '+car.title+(car.year?' '+car.year+' г.':'')+'. Рассчитайте, пожалуйста, точную стоимость и уточните сроки доставки.');contact.target='_blank';contact.rel='noopener';contact.textContent=orderExample?'Узнать точную стоимость':'Оставить заявку';
+ if(orderExample)contact.setAttribute('aria-label','Узнать точную стоимость: '+title.textContent);
  const details=document.createElement('a');details.className='stock-car-details';details.href='#contacts';details.textContent='Уточнить условия';
  actions.append(contact);
  const post=document.createElement('a');post.className='stock-car-telegram';post.target='_blank';post.rel='noopener noreferrer';
