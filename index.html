@@ -168,6 +168,7 @@
 <meta name="twitter:image" content="https://alextopcars.github.io/assets/homepage-media/porsche-911-sunset.webp">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"AutoDealer","@id":"https://alextopcars.github.io/#business","name":"ALEX.TOPCARS","url":"https://alextopcars.github.io/","image":"https://alextopcars.github.io/assets/homepage-media/porsche-911-sunset.webp","logo":"https://alextopcars.github.io/assets/alex-topcars-original-logo.jpg","telephone":"+79192826666","address":{"@type":"PostalAddress","addressLocality":"Белгород","addressCountry":"RU"},"areaServed":{"@type":"Country","name":"Россия"},"sameAs":["https://t.me/alex_topcars","https://www.instagram.com/alex.topcars/","https://vk.ru/alex_topcars","https://yandex.ru/maps/org/67319503204/","https://2gis.ru/belgorod/firm/70000001118835670"]},{"@type":"WebSite","@id":"https://alextopcars.github.io/#website","url":"https://alextopcars.github.io/","name":"ALEX.TOPCARS","inLanguage":"ru-RU","publisher":{"@id":"https://alextopcars.github.io/#business"}},{"@type":"Service","name":"Подбор, покупка и доставка автомобилей из-за рубежа","provider":{"@id":"https://alextopcars.github.io/#business"},"areaServed":{"@type":"Country","name":"Россия"},"serviceType":"Индивидуальный подбор автомобиля"}]}</script>
 <style id="at-catalog-telegram-vk">
+#catalog .stock-car-customization{margin:4px 0 8px;color:#405c4c;font:600 13px/1.45 Raleway,Arial,sans-serif}
 #catalog .stock-car-actions{gap:6px}
 #catalog .stock-car-actions .stock-car-telegram{display:flex;align-items:center;justify-content:center;min-height:44px;padding:9px 8px;background:#edf5f7;border:1px solid #b9d5df;border-radius:7px;color:#185c7c;text-decoration:none;font-weight:750;line-height:1.25;text-align:center}
 #catalog .stock-car-actions .stock-car-telegram:hover{background:#dcecf2;border-color:#77b3ca}
@@ -579,7 +580,7 @@ function stockSpec(label,value){
  const val=document.createElement('b');val.textContent=String(value);
  item.append(cap,val);return item;
 }
-function renderStockCar(car){
+function renderStockCar(car, orderExample){
  const card=document.createElement('article');card.className='stock-car-card';
  const gallery=document.createElement('div');gallery.className='stock-car-gallery';
  const images=(Array.isArray(car.images)?car.images:[]).filter(Boolean);
@@ -651,6 +652,12 @@ function renderStockCar(car){
  const listedPrice=car.priceRub!==null&&car.priceRub!==undefined&&Number.isFinite(Number(car.priceRub))&&Number(car.priceRub)>0?Number(car.priceRub):null;
  price.textContent=listedPrice===null?'Цена по запросу':rubles.format(listedPrice);
  body.append(price);
+ if(orderExample){
+  const customization=document.createElement('p');
+  customization.className='stock-car-customization';
+  customization.textContent='Цвет и комплектацию можно подобрать индивидуально';
+  body.append(customization);
+ }
  const detailsPanel=document.createElement('details');detailsPanel.className='stock-car-expand';
  const detailsSummary=document.createElement('summary');detailsSummary.textContent='Характеристики и комплектация';detailsPanel.append(detailsSummary);
  const detailsContent=document.createElement('div');detailsContent.className='stock-car-expand-content';
@@ -709,7 +716,7 @@ function renderGroupedCatalog(items){
   const page=Math.min(Math.max(1,catalogPageState[group.id]||1),pageCount);
   catalogPageState[group.id]=page;
   const start=(page-1)*catalogPageSize;
-  group.items.slice(start,start+catalogPageSize).forEach(car=>cards.append(renderStockCar(car)));
+  group.items.slice(start,start+catalogPageSize).forEach(car=>cards.append(renderStockCar(car,group.id==='abroad')));
   section.append(cards);
   if(pageCount>1){
    const pagination=document.createElement('nav');pagination.className='catalog-pagination';pagination.setAttribute('aria-label','Страницы раздела '+group.title);
