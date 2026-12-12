@@ -1,0 +1,25 @@
+/* ALEX.TOPCARS — unified light studio treatment for every catalog vehicle. */
+#catalog .stock-car-gallery,
+#catalog .at-showcase-card .stock-car-gallery{
+  background:linear-gradient(145deg,#f7f8f6 0%,#ecefeb 52%,#e5e9e5 100%)!important;
+  border-bottom:1px solid #dfe4de;
+}
+#catalog .stock-car-gallery .stock-car-main-image,
+#catalog .stock-car-gallery .stock-car-hover-preview{
+  background:transparent!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  filter:none!important;
+}
+#catalog .stock-car-thumbs,
+#catalog .stock-car-thumb{
+  background:#f0f2ef!important;
+}
+#catalog .stock-car-thumb{border-color:#dce2dc}
+#catalog .stock-car-thumb[aria-current=true]{border-color:#9b865e}
+#at-gallery-dialog img{
+  background:linear-gradient(145deg,#f7f8f6 0%,#ecefeb 52%,#e5e9e5 100%)!important;
+}
+@media(prefers-reduced-motion:no-preference){
+  #catalog .stock-car-gallery{transition:background .2s ease}
+}
