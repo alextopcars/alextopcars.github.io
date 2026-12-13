@@ -1,4 +1,4 @@
-/* ALEX.TOPCARS customs estimator — reference date 29 Nov 2026.
+/* ALEX.TOPCARS customs estimator — 2026/2027 enacted rates, checked 13 Dec 2026.
    Conservative estimates only: see method notes and official source links in the dialog. */
 (() => {
   'use strict';
@@ -71,11 +71,32 @@
     calculate(false);
   }
 
-  function ageAtReferenceYear(year) {
-    // When exact manufacture date is unknown, the EAEU/vehicle rules use 1 July of the manufacture year.
-    const manufactured = new Date(Number(year), 6, 1);
-    const now = new Date(2026, 10, 29);
-    return (now - manufactured) / (365.2425 * 24 * 60 * 60 * 1000);
+  // Use calendar dates, not elapsed time divided by an average year.
+  function todayMoscow() {
+    const parts = new Intl.DateTimeFormat('en-GB', {
+      timeZone:'Europe/Moscow', year:'numeric', month:'2-digit', day:'2-digit'
+    }).formatToParts(new Date());
+    const part = type => parts.find(p => p.type === type).value;
+    return part('year') + '-' + part('month') + '-' + part('day');
+  }
+
+  function validDate(value) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    const date = new Date(value + 'T00:00:00Z');
+    return Number.isFinite(date.getTime()) && date.toISOString().slice(0,10) === value;
+  }
+
+  function anniversary(date, years) {
+    const [y,m,d] = date.split('-').map(Number);
+    const lastDay = new Date(Date.UTC(y + years, m, 0)).getUTCDate();
+    return String(y + years) + '-' + String(m).padStart(2,'0') + '-' + String(Math.min(d,lastDay)).padStart(2,'0');
+  }
+
+  function ageCategory(year, manufactureDate, clearanceDate) {
+    // EEC Decision No. 74 and PP No. 1291: when only year is known, 1 July.
+    const manufactured = manufactureDate || year + '-07-01';
+    return clearanceDate <= anniversary(manufactured,3) ? 3 :
+      clearanceDate <= anniversary(manufactured,5) ? 5 : 6;
   }
 
   function unifiedPersonalRate(age, valueEur, cc) {
@@ -113,7 +134,9 @@
     117.68, 139.75, 161.81, 183.88, 205.94, 228, 250.07,
     272.13, 294.20, 316.26, 338.33, 367.75, Infinity
   ];
-  const utilTables = {
+  // PP RF No. 1291, section I, point 2 (M1), 2026 and 2027 columns.
+  // Rows with identical coefficients below 117.68 kW are grouped.
+  const utilTables2026 = {
     upTo1000: [
       [14.88,27.6],[15.36,28.43],[15.84,29.28],[16.2,30.12],
       [17.28,30.12],[17.28,30.12],[17.28,30.12],[17.28,30.12],
@@ -127,29 +150,49 @@
     upTo3000: [
       [112.52,170.36],[115.34,172.8],[118.2,175.08],[120.12,177.6],
       [126,183],[131.04,188.52],[136.32,193.68],[141.72,199.08],
-      [147.48,204.72],[153.36,210.48],[159.48,216.36]
+      [147.48,204.72],[153.36,210.48],[159.48,216.36],[165.84,222.36],[172.44,228.6]
     ]
   };
+  const utilTables2027 = {
+    upTo1000: [
+      [16.37,30.36],[16.9,31.27],[17.42,32.21],[17.82,33.13],
+      [19.01,33.13],[19.01,33.13],[19.01,33.13],[19.01,33.13],
+      [19.01,33.13],[19.01,33.13],[19.01,33.13],[19.01,33.13],[19.01,33.13]
+    ],
+    upTo2000: [
+      [44.04,77.48],[49.5,82.1],[52.4,87.12],[55.57,92.27],
+      [62.83,101.11],[71.02,110.62],[80.26,121.18],[91.48,132.66],
+      [104.28,145.2],[118.8,159.06],[135.56,174.24],[154.44,190.74],[176.09,208.82]
+    ],
+    upTo3000: [
+      [123.78,187.4],[126.87,190.08],[130.02,192.59],[132.13,195.36],
+      [138.6,201.3],[144.14,207.37],[149.95,213.05],[155.89,218.99],
+      [162.23,225.19],[168.7,231.53],[175.43,238],[182.42,244.6],[189.68,251.46]
+    ]
+  };
+  const utilTablesByYear = {2026:utilTables2026,2027:utilTables2027};
 
-  function generalUtilFee(cc, hp, age) {
-    const kw = hp * .73549875;
+  function generalUtilFee(cc, hp, age, rateYear) {
+    const kw = Math.round(hp * .73549875 * 100) / 100;
     const bandIndex = powerBands.findIndex((limit) => kw <= limit);
-    if (bandIndex < 0 || cc > 3000) return null;
+    const utilTables = utilTablesByYear[rateYear];
+    if (!utilTables || bandIndex < 0 || cc <= 0 || cc > 3000 || hp <= 0) return null;
     let table;
     if (cc <= 1000) table = utilTables.upTo1000;
     else if (cc <= 2000) table = utilTables.upTo2000;
     else table = utilTables.upTo3000;
     const coeff = table[bandIndex];
     if (!coeff) return null;
-    return { amount: 20000 * coeff[age > 3 ? 1 : 0], coefficient: coeff[age > 3 ? 1 : 0], kw };
+    return { amount: Math.round(20000 * coeff[age > 3 ? 1 : 0]), coefficient: coeff[age > 3 ? 1 : 0], kw };
   }
 
-  function recyclingFeeRu({purpose, personalEligible, hp, cc, age}) {
+  function recyclingFeeRu({purpose, personalEligible, hp, cc, age, rateYear}) {
+    if (!utilTablesByYear[rateYear] || cc <= 0 || hp <= 0) return null;
     if (purpose === 'personal' && personalEligible && hp <= 160 && cc <= 3000) {
       const coefficient = age > 3 ? .26 : .17;
-      return { amount: 20000 * coefficient, coefficient, reduced: true };
+      return { amount: Math.round(20000 * coefficient), coefficient, reduced: true };
     }
-    const general = generalUtilFee(cc, hp, age);
+    const general = generalUtilFee(cc, hp, age, rateYear);
     return general ? { ...general, reduced: false } : null;
   }
 
@@ -168,7 +211,8 @@
     const parts = [
       'Здравствуйте! Прошу подготовить точный расчёт автомобиля.',
       'Автомобиль: ' + data.make,
-      'Год выпуска: ' + data.year,
+      'Год выпуска: ' + data.year + (data.manufactureDate ? ' (' + formatCbrDate(data.manufactureDate) + ')' : ''),
+      'Дата предполагаемой регистрации таможенной декларации: ' + formatCbrDate(data.clearanceDate),
       'Страна покупки: уточняется по заявке',
       'Оформление: Россия',
       'Цель: ' + (data.purpose === 'personal' ? 'личное использование' : 'коммерческий ввоз'),
@@ -195,12 +239,19 @@
     const eurRate = num('eurRate');
     const freight = Math.max(0, num('freight') || 0);
     const target = targetCurrency();
-    const age = ageAtReferenceYear(year);
+    const clearanceDate = text('clearanceDate');
+    const manufactureDate = text('manufactureDate');
+    const rateYear = Number(clearanceDate.slice(0,4));
+    const age = ageCategory(year, manufactureDate, clearanceDate);
+    if ($('year')) $('year').max = String(utilTablesByYear[rateYear] ? rateYear : 2027);
+    if ($('manufactureDate')) $('manufactureDate').max = clearanceDate || '2027-12-31';
     const personalEligible = Boolean($('personalEligible')?.checked);
 
     const required = [
       [make, 'Укажите марку автомобиля.'],
-      [Number.isInteger(year) && year >= 1980 && year <= 2026, 'Укажите год выпуска от 1980 до 2026.'],
+      [validDate(clearanceDate) && Boolean(utilTablesByYear[rateYear]), 'Укажите дату оформления в 2026 или 2027 году.'],
+      [Number.isInteger(year) && year >= 1980 && year <= rateYear, 'Укажите год выпуска не позднее года оформления (от 1980).'],
+      [!manufactureDate || (validDate(manufactureDate) && Number(manufactureDate.slice(0,4)) === year && manufactureDate <= clearanceDate), 'Дата изготовления должна совпадать с годом выпуска и не быть позже даты оформления.'],
       [purpose === 'personal' || purpose === 'commercial', 'Выберите цель ввоза.'],
       [engine === 'petrol' || engine === 'diesel' || engine === 'hybrid' || engine === 'electric', 'Выберите тип двигателя.'],
       [validNumber('hp'), 'Укажите мощность двигателя в л.с.'],
@@ -231,7 +282,7 @@
     const customsValue = priceLocal + freight;
     const valueEur = eurRate > 0 ? customsValue / eurRate : 0;
     const yearsText = age <= 3 ? 'до 3 лет' : age <= 5 ? 'более 3, но не более 5 лет' : 'более 5 лет';
-    const data = {make,year,purpose,engine,cc,hp,price,currency,priceRate,eurRate,freight,target,cbrDate:cbrData?.date};
+    const data = {make,year,manufactureDate,clearanceDate,purpose,engine,cc,hp,price,currency,priceRate,eurRate,freight,target,cbrDate:cbrData?.date};
     resultLines.replaceChildren();
     let total = null;
     let complete = true;
@@ -241,6 +292,10 @@
       'Не включены доставка до конечного адреса, страхование, СВХ, СБКТС, ЭПТС, лаборатория, брокер и регистрационные расходы.'
     ];
 
+    if (clearanceDate > todayMoscow()) warnings.unshift('Расчёт на будущую дату по уже утверждённым коэффициентам утильсбора; курс ЦБ взят текущий, прочие ставки могут измениться.');
+    if (clearanceDate < todayMoscow()) warnings.unshift('Для выбранной прошедшей даты используется последний опубликованный курс ЦБ, а не исторический курс.');
+    if (!manufactureDate) warnings.push('Возраст рассчитан по 1 июля года выпуска; если известна точная дата или месяц изготовления, уточните их. Это особенно важно около границ 3 и 5 лет.');
+    addLine('Дата оформления / таблица утильсбора', formatCbrDate(clearanceDate) + ' / ' + rateYear, target);
     addLine('Стоимость автомобиля', priceLocal, target);
     if (freight > 0) addLine('Доставка и страхование (введено)', freight, target);
     addLine('Расчётная таможенная стоимость', customsValue, target);
@@ -262,12 +317,13 @@
         addLine('Единая ставка ЕАЭС (пошлина и налоги)', singleLocal, target);
         addLine('Возрастная категория', yearsText, target);
         const fee = customsFeeRu(customsValue);
-          addLine('Таможенный сбор за операции (ставки 2026)', fee, target);
-          const recycle = recyclingFeeRu({purpose,personalEligible,hp,cc,age});
+          addLine('Таможенный сбор за операции (действующие с 01.01.2026)', fee, target);
+          const recycle = recyclingFeeRu({purpose,personalEligible,hp,cc,age,rateYear});
           if (recycle) {
-            addLine('Утилизационный сбор', recycle.amount, target);
+            addLine('Утилизационный сбор (' + rateYear + ')', recycle.amount, target);
+            addLine('Коэффициент утильсбора', String(recycle.coefficient).replace('.',','), target);
             if (recycle.reduced) {
-              warnings.unshift('Льготный утильсбор применён по вашему подтверждению: мощность не выше 160 л.с., объём двигателя не выше 3 000 см³, и должны одновременно соблюдаться условия личного ввоза, регистрации на плательщика и ограничения на отчуждение в течение 12 месяцев. При нарушении возможна доплата до общего размера.');
+              warnings.unshift('Льготный утильсбор применён по вашему подтверждению: мощность не выше 160 л.с., объём двигателя не выше 3 000 см³, и должны одновременно соблюдаться условия личного ввоза, регистрации на плательщика и ограничения на отчуждение и повторный ввоз в течение 12 месяцев. При нарушении возможна доплата до общего размера.');
             } else {
               warnings.unshift('Льготный коэффициент личного пользования не применён. Использован общий коэффициент для M1 по объёму и мощности двигателя.');
             }
@@ -280,10 +336,11 @@
       }
     } else {
       const fee = customsFeeRu(customsValue);
-      addLine('Таможенный сбор за операции (ставки 2026)', fee, target);
-      const recycle = recyclingFeeRu({purpose,personalEligible:false,hp,cc,age});
+      addLine('Таможенный сбор за операции (действующие с 01.01.2026)', fee, target);
+      const recycle = recyclingFeeRu({purpose,personalEligible:false,hp,cc,age,rateYear});
       if (recycle) {
-        addLine('Утилизационный сбор (общий коэффициент)', recycle.amount, target);
+        addLine('Утилизационный сбор (' + rateYear + ', общий)', recycle.amount, target);
+        addLine('Коэффициент утильсбора', String(recycle.coefficient).replace('.',','), target);
         total = customsValue + fee + recycle.amount;
       } else {
         complete = false;
@@ -340,6 +397,7 @@
     calculate(false);
   });
   $('currency')?.addEventListener('change', setRateDefaults);
+  if ($('clearanceDate')) $('clearanceDate').value = todayMoscow();
   updateVisibility();
   loadCbrRates();
 
