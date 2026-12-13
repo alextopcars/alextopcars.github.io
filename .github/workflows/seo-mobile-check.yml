@@ -49,15 +49,15 @@ jobs:
                   if(metrics.content>width+2||metrics.viewport>width+2) failures.push({width,path,metrics});
                   if(width===390) await page.screenshot({path:'/tmp/mobile-review/'+(path==='/'?'home':path.replaceAll('/',''))+'.png',fullPage:true,animations:'disabled'});
                   if(path==='/kalkulyator-utilsbora/'){
-                    await page.locator('[name=make]').fill('Test vehicle');
-                    await page.locator('[name=year]').fill('2024');
-                    await page.locator('[name=manufactureDate]').fill('2024-02-01');
-                    await page.locator('[name=clearanceDate]').fill('2027-01-01');
-                    await page.locator('[name=cc]').fill('1998');
-                    await page.locator('[name=hp]').fill('190');
-                    await page.locator('[name=price]').fill('2000000');
-                    await page.locator('[name=currency]').selectOption('RUB');
-                    await page.locator('.calc-submit').click();
+                    await page.locator('#autoImportCalculator [name=make]').fill('Test vehicle');
+                    await page.locator('#autoImportCalculator [name=year]').fill('2024');
+                    await page.locator('#autoImportCalculator [name=manufactureDate]').fill('2024-02-01');
+                    await page.locator('#autoImportCalculator [name=clearanceDate]').fill('2027-01-01');
+                    await page.locator('#autoImportCalculator [name=cc]').fill('1998');
+                    await page.locator('#autoImportCalculator [name=hp]').fill('190');
+                    await page.locator('#autoImportCalculator [name=price]').fill('2000000');
+                    await page.locator('#autoImportCalculator [name=currency]').selectOption('RUB');
+                    await page.locator('#autoImportCalculator .calc-submit').click();
                     await page.locator('[data-calc-result]').waitFor({state:'visible'});
                     const result=await page.locator('[data-calc-lines]').innerText();
                     assert.match(result,/Утилизационный сбор \(2027\)/);
