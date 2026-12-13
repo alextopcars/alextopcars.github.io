@@ -31,7 +31,7 @@ jobs:
             const browser=await chromium.launch({channel:'chrome',headless:true});
             let failures=[];
             for(const width of [320,390,430]){
-              const context=await browser.newContext({viewport:{width,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true});
+              const context=await browser.newContext({viewport:{width,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true,locale:'ru-RU',timezoneId:'Europe/Moscow'});
               // No analytics or external requests during local test.
               await context.route('**/*',route=>route.request().url().startsWith(base+'/')?route.continue():route.abort());
               for(const path of pages){
@@ -47,7 +47,17 @@ jobs:
                   }));
                   console.log(JSON.stringify({width,path,...metrics}));
                   if(metrics.content>width+2||metrics.viewport>width+2) failures.push({width,path,metrics});
-                  if(width===390) await page.screenshot({path:'/tmp/mobile-review/'+(path==='/'?'home':path.replaceAll('/',''))+'.png',fullPage:true,animations:'disabled'});
+                  if(width===390) {
+                    // Full-page screenshots must include locally hosted lazy images below the fold.
+                    const broken=await page.evaluate(async()=>{
+                      const imgs=[...document.images].filter(i=>i.src.startsWith(location.origin+'/'));
+                      imgs.forEach(i=>i.loading='eager');
+                      await Promise.allSettled(imgs.map(i=>i.decode()));
+                      return imgs.filter(i=>!i.naturalWidth).map(i=>i.getAttribute('src'));
+                    });
+                    if(broken.length) failures.push({width,path,brokenLocalImages:broken});
+                    await page.screenshot({path:'/tmp/mobile-review/'+(path==='/'?'home':path.replaceAll('/',''))+'.png',fullPage:true,animations:'disabled'});
+                  }
                   if(path==='/kalkulyator-utilsbora/'){
                     await page.locator('#autoImportCalculator [name=make]').fill('Test vehicle');
                     await page.locator('#autoImportCalculator [name=year]').fill('2024');
