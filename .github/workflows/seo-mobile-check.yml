@@ -1,0 +1,86 @@
+name: SEO branch mobile check
+on:
+  push:
+    branches: ['seo/wordstat-2026-12-13']
+    paths:
+      - '**.html'
+      - 'assets/**'
+      - '.github/workflows/seo-mobile-check.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install test dependency (no production changes)
+        run: npm install --no-save --ignore-scripts playwright@1.57.0
+      - name: Render locally and test mobile sizes
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/seo-preview.log 2>&1 &
+          mkdir -p /tmp/mobile-review
+          node <<'NODE'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          const base='http://127.0.0.1:8765';
+          const pages=['/','/auto-iz-korei/','/auto-iz-kitaya/','/auto-iz-evropy/','/kalkulyator-utilsbora/','/kompleksnaya-proverka-avto/','/check/','/vykup/'];
+          (async()=>{
+            const browser=await chromium.launch({channel:'chrome',headless:true});
+            let failures=[];
+            for(const width of [320,390,430]){
+              const context=await browser.newContext({viewport:{width,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true});
+              // No analytics or external requests during local test.
+              await context.route('**/*',route=>route.request().url().startsWith(base+'/')?route.continue():route.abort());
+              for(const path of pages){
+                const page=await context.newPage();
+                try{
+                  const response=await page.goto(base+path,{waitUntil:'load',timeout:25000});
+                  assert.equal(response.status(),200);
+                  const metrics=await page.evaluate(()=>({
+                    viewport:document.documentElement.clientWidth,
+                    content:Math.max(document.documentElement.scrollWidth,document.body.scrollWidth),
+                    heading:document.querySelector('h1')?.innerText?.trim(),
+                    offenders:[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.right>innerWidth+2&&getComputedStyle(e).position!=='fixed'}).slice(0,6).map(e=>({tag:e.tagName,c:e.className?.toString().slice(0,80)}))
+                  }));
+                  console.log(JSON.stringify({width,path,...metrics}));
+                  if(metrics.content>width+2||metrics.viewport>width+2) failures.push({width,path,metrics});
+                  if(width===390) await page.screenshot({path:'/tmp/mobile-review/'+(path==='/'?'home':path.replaceAll('/',''))+'.png',fullPage:true,animations:'disabled'});
+                  if(path==='/kalkulyator-utilsbora/'){
+                    await page.locator('[name=make]').fill('Test vehicle');
+                    await page.locator('[name=year]').fill('2024');
+                    await page.locator('[name=manufactureDate]').fill('2024-02-01');
+                    await page.locator('[name=clearanceDate]').fill('2027-01-01');
+                    await page.locator('[name=cc]').fill('1998');
+                    await page.locator('[name=hp]').fill('190');
+                    await page.locator('[name=price]').fill('2000000');
+                    await page.locator('[name=currency]').selectOption('RUB');
+                    await page.locator('.calc-submit').click();
+                    await page.locator('[data-calc-result]').waitFor({state:'visible'});
+                    const result=await page.locator('[data-calc-lines]').innerText();
+                    assert.match(result,/Утилизационный сбор \(2027\)/);
+                    assert.match(result,/990\s*000/);
+                    if(width===390) await page.locator('[data-calc-result]').screenshot({path:'/tmp/mobile-review/calculator-result.png'});
+                    const after=await page.evaluate(()=>Math.max(document.documentElement.scrollWidth,document.body.scrollWidth));
+                    if(after>width+2) failures.push({width,path,resultOverflow:after});
+                  }
+                }catch(e){failures.push({width,path,error:String(e)});}
+                finally{await page.close();}
+              }
+              await context.close();
+            }
+            await browser.close();
+            if(failures.length){console.error(JSON.stringify(failures));process.exitCode=1;}
+            else console.log('PASS: 8 pages × 3 mobile widths; 2027 calculator result verified.');
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          NODE
+      - name: Save screenshots (one day retention)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-review
+          path: /tmp/mobile-review/
+          retention-days: 1
+          if-no-files-found: ignore
