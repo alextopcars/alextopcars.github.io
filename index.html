@@ -215,6 +215,18 @@
 #at-pilot-detail .at-pilot-modal-quote{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 15px;background:#0c3327;color:#fffdf3;border-radius:7px;font-weight:750;margin-top:12px}
 </style>
 <style id="at-service-grid-refined">#service-formats .at-service-grid{grid-template-columns:repeat(4,minmax(0,1fr))}#service-formats .at-service-grid>.at-service-card:nth-child(n){grid-column:auto}@media(max-width:1050px){#service-formats .at-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){#service-formats .at-service-grid{grid-template-columns:minmax(0,1fr)}}</style>
+<style id="at-review-widget-style">
+.reviews-locations .reviews-grid{align-items:start}
+.reviews-locations .at-live-reviews{min-width:0}
+.at-review-frame{margin:14px 0 7px;min-width:0}
+.at-review-frame iframe{display:block;width:100%;height:520px;border:1px solid #e1d9c8;border-radius:12px;background:#fff}
+.at-review-links{display:flex;flex-wrap:wrap;column-gap:12px;align-items:center}
+.at-review-links a.at-contact-link{margin-right:0}
+.at-review-invite{margin-top:12px;padding-top:12px;border-top:1px solid #e1d9c8}
+.reviews-locations .at-review-write{padding:10px 18px;min-height:44px;background:#153b2d;color:#fffaf0;border:1px solid #153b2d;border-radius:8px;text-decoration:none}
+.reviews-locations .at-review-write:hover{background:#24503c}
+@media(max-width:370px){.at-review-frame{width:calc(100vw - 20px);margin-inline:calc((100% - (100vw - 20px))/2)}}
+</style>
 </head>
 <body id="at-premium-typography">
 <noscript><div><img src="https://mc.yandex.ru/watch/114014724" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
@@ -393,13 +405,20 @@
  <div class="container">
   <div class="reviews-heading"><div><span>ALEX.TOPCARS · БЕЛГОРОД</span><h2 id="reviewsHeading">Отзывы и контакты</h2></div></div>
   <div class="reviews-grid">
-   <article class="reviews-card" id="reviews">
-    <h3>Отзывы клиентов</h3>
-    <p>Репутация складывается из реальных сделок и впечатлений покупателей. Посмотрите мнения клиентов и информацию о компании в Яндекс Картах и 2ГИС.</p>
-    <p class="review-note">Я рекомендую проверять отзывы и рейтинг в Яндекс Картах и 2ГИС. На сайте я не публикую неподтверждённые оценки и комментарии.</p>
-    <a class="at-contact-link" href="https://yandex.ru/maps/org/67319503204/" target="_blank" rel="noopener noreferrer"><svg class="at-contact-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6" fill="#fff"/><path fill="#FC3F1D" d="M12 2.5a7.7 7.7 0 0 0-7.7 7.7c0 5.5 7.7 11.3 7.7 11.3s7.7-5.8 7.7-11.3A7.7 7.7 0 0 0 12 2.5Z"/><circle cx="12" cy="10.2" r="3.4" fill="#fff"/></svg><span>Отзывы в Яндекс Картах →</span></a>
-    <a class="at-contact-link" href="https://2gis.ru/belgorod/firm/70000001118835670" target="_blank" rel="noopener noreferrer"><svg class="at-contact-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6" fill="#66B821"/><text x="12" y="15.4" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="9.2" fill="white">2ГИС</text></svg><span>Посмотреть отзывы в 2ГИС →</span></a>
-    <p style="margin-top:22px">Уже работали со мной? Ваш отзыв поможет другим людям сделать осознанный выбор.</p>
+   <article class="reviews-card at-live-reviews" id="reviews" aria-labelledby="atLiveReviewsTitle">
+    <h3 id="atLiveReviewsTitle">Отзывы клиентов</h3>
+    <p>Что клиенты пишут о подборе, покупке и доставке автомобилей.</p>
+    <div class="at-review-frame">
+     <iframe title="Отзывы о ALEX.TOPCARS в Яндекс Картах" src="https://yandex.ru/maps-reviews-widget/67319503204?comments" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+    <div class="at-review-links">
+     <a class="at-contact-link" href="https://yandex.ru/maps/org/alex_topcars/67319503204/reviews/" target="_blank" rel="noopener noreferrer"><svg class="at-contact-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6" fill="#fff"/><path fill="#FC3F1D" d="M12 2.5a7.7 7.7 0 0 0-7.7 7.7c0 5.5 7.7 11.3 7.7 11.3s7.7-5.8 7.7-11.3A7.7 7.7 0 0 0 12 2.5Z"/><circle cx="12" cy="10.2" r="3.4" fill="#fff"/></svg><span>Читать в Яндекс Картах</span></a>
+     <a class="at-contact-link" href="https://2gis.ru/belgorod/firm/70000001118835670" target="_blank" rel="noopener noreferrer"><svg class="at-contact-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6" fill="#66B821"/><text x="12" y="15.4" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="9.2" fill="white">2ГИС</text></svg><span>Отзывы в 2ГИС</span></a>
+    </div>
+    <div class="at-review-invite">
+     <p>Уже работали со мной? Расскажите, как всё прошло.</p>
+     <a class="btn at-review-write" href="https://yandex.ru/maps/org/alex_topcars/67319503204/reviews/?add-review" target="_blank" rel="noopener noreferrer">Оставить отзыв</a>
+    </div>
    </article>
    <article class="map-card">
     <h3>Где меня найти</h3>
