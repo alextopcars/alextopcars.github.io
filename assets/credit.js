@@ -17,7 +17,7 @@
   const consent=document.getElementById('creditConsent');
   const formatter=new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',maximumFractionDigits:0});
   const LEAD_API_URL='https://alex-topcars-lead-bot-mg47.onrender.com/website/lead';
-  const consentVersion='credit-2026-11-28';
+  const consentVersion='credit-2026-12-14';
 
   const params=new URLSearchParams(location.search);
   const car=params.get('car');
