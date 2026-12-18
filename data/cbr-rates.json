@@ -1,13 +1,13 @@
 {
   "source": "https://www.cbr.ru/scripts/XML_daily.asp",
   "baseCurrency": "RUB",
-  "date": "2026-12-18",
-  "fetchedAt": "2026-12-18T16:54+03:00",
+  "date": "2026-12-19",
+  "fetchedAt": "2026-12-18T21:56+03:00",
   "rates": {
     "RUB": 1.0,
-    "USD": 83.2852,
-    "EUR": 89.1485,
-    "CNY": 12.3969,
-    "KRW": 0.0616562
+    "USD": 83.4458,
+    "EUR": 89.3788,
+    "CNY": 12.3702,
+    "KRW": 0.0618163
   }
 }
