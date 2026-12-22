@@ -1,0 +1,32 @@
+name: SEO model pages checks
+on:
+  pull_request:
+    paths:
+      - 'catalog/**'
+      - 'auto-iz-*/**'
+      - 'assets/model-landing.css'
+      - 'index.html'
+      - 'data/cars.json'
+      - 'sitemap.xml'
+      - 'tests/test_seo_models*.py'
+      - '.github/workflows/seo-models-verify.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Static SEO and catalog checks
+        run: python tests/test_seo_models.py
+      - name: Install browser test tools
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Responsive model and catalogue checks
+        run: python tests/test_seo_models_browser.py

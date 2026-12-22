@@ -1,0 +1,18 @@
+/* Scoped model landing styles; shared country layout remains unchanged. */
+.model-hero-grid,.model-detail-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(20px,4vw,48px);align-items:center}
+.model-hero-grid h1{font-size:clamp(40px,5vw,67px)}
+.model-hero-grid p.model-price{margin:0 0 6px;font-size:clamp(18px,2.4vw,25px);color:var(--gold)}
+.model-price strong{white-space:nowrap;display:inline-block}
+.model-hero-grid p.model-price-note{font-size:13px;line-height:1.55;margin-bottom:20px}
+.model-photo,.model-secondary-photo{margin:0;min-width:0}
+.model-photo img,.model-secondary-photo img{width:100%;height:auto;aspect-ratio:8/5;object-fit:contain;background:#f0ede5;border:1px solid #d5c9b0;border-radius:12px}
+.model-photo figcaption,.model-secondary-photo figcaption{font-size:12px;line-height:1.5;margin-top:8px;opacity:.85}
+.model-specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+.model-specs div{min-width:0;background:#fffdf7;border:1px solid #dedbd0;border-radius:8px;padding:12px}
+.model-specs dt{font-size:13px;color:#526459;margin-bottom:3px}
+.model-specs dd{margin:0;font-weight:750;overflow-wrap:anywhere}
+.model-checklist{background:#eeeee3}
+.model-checklist h3{margin:0 0 10px;font-size:19px}
+.model-checklist p{margin:0}
+@media(max-width:760px){.model-hero-grid,.model-detail-grid{grid-template-columns:1fr}.model-photo{max-width:540px}.model-hero-grid h1{font-size:clamp(38px,9vw,54px)}}
+@media(max-width:340px){.model-specs{grid-template-columns:1fr}}
