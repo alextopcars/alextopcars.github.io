@@ -227,6 +227,7 @@
 .reviews-locations .at-review-write:hover{background:#24503c}
 @media(max-width:370px){.at-review-frame{width:calc(100vw - 20px);margin-inline:calc((100% - (100vw - 20px))/2)}}
 </style>
+<link rel="stylesheet" href="assets/cinema/cinema.css?v=1">
 </head>
 <body id="at-premium-typography">
 <noscript><div><img src="https://mc.yandex.ru/watch/114014724" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
@@ -254,21 +255,69 @@
   </div>
 </header>
 <main id="mainContent" tabindex="-1">
-<div class="opening-cinema at-photo-opening">
-<section class="at-photo-hero" id="home" aria-labelledby="at-hero-title">
-    <figure><img src="assets/homepage-media/porsche-911-sunset.webp" alt="Тёмно-зелёный Porsche 911 Turbo S на фоне заката" width="1448" height="1086" fetchpriority="high" decoding="async"></figure>
-  <div class="container at-photo-grid">
-    <div class="at-photo-copy">
-      <p class="at-photo-kicker">ALEX.TOPCARS · БЕЛГОРОД · ВСЯ РОССИЯ</p>
-      <h1 id="at-hero-title">Хороший автомобиль — <em>начинается с правильного выбора!</em></h1>
-      <p>Подбираю, проверяю и сопровождаю покупку автомобилей из Кореи, Китая и Европы.</p>
-      <div class="at-photo-actions">
-        <a class="at-photo-primary" href="https://t.me/+79192826666" target="_blank" rel="noopener noreferrer">Подобрать автомобиль <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-        <a class="at-photo-secondary" href="#catalog">Смотреть каталог</a>
+<div id="home"><section id="atCinema" aria-label="ALEX.TOPCARS — автомобили под заказ">
+  <div class="ac-track">
+    <div class="ac-show">
+      <div class="ac-main">
+        <div class="ac-copy">
+          <div class="ac-domain">Белгород · Работаю по всей России</div>
+          <div class="ac-panel is-current">
+            <h1>Автомобиль из‑за рубежа <em>под ваш запрос.</em></h1>
+            <p>Подбираю, проверяю и сопровождаю покупку автомобилей из Южной Кореи, Китая и Европы.</p>
+          </div>
+          <div class="ac-panel">
+            <h2>Подбор без <em>случайностей.</em></h2>
+            <p>Обсуждаем бюджет и требования. Сравниваю рынок, комплектации и подходящие предложения.</p>
+          </div>
+          <div class="ac-panel">
+            <h2>Проверка <em>до покупки.</em></h2>
+            <p>Организую осмотр, проверяю доступную историю и документы. Обсуждаем результаты перед решением.</p>
+          </div>
+          <div class="ac-panel">
+            <h2>Понятная стоимость <em>и оформление.</em></h2>
+            <p>Согласуем стоимость услуг, расходы на покупку и порядок оплаты. Сопровождаю оформление сделки.</p>
+          </div>
+          <div class="ac-panel">
+            <h2>Доставка <em>под контролем.</em></h2>
+            <p>Координирую логистику, оформление и информирую о ходе доставки. Сроки зависят от маршрута.</p>
+          </div>
+          <div class="ac-panel">
+            <h2>Ваш автомобиль. <em>Ваш новый путь.</em></h2>
+            <p>Сопровождаю заказ до передачи автомобиля. Начнём с индивидуального расчёта под ваш бюджет.</p>
+          </div>
+          <div class="ac-actions">
+            <a class="ac-btn" href="https://t.me/+79192826666" target="_blank" rel="noopener noreferrer">Подобрать автомобиль</a>
+            <a class="ac-link" href="#catalog">Каталог моделей</a>
+          </div>
+        </div>
+        <div class="ac-art">
+          <figure class="ac-visual" aria-label="Визуализация Porsche 911 в разных ракурсах">
+            <img class="ac-frame" src="assets/cinema/view-01.webp" alt="Porsche 911 Turbo S, передний ракурс" width="512" height="342" fetchpriority="high" decoding="async">
+            <img class="ac-frame" src="assets/cinema/view-02.webp" alt="" width="512" height="342" decoding="async">
+            <img class="ac-frame" src="assets/cinema/view-03.webp" alt="" width="512" height="342" decoding="async">
+            <img class="ac-frame" src="assets/cinema/view-04.webp" alt="" width="512" height="342" decoding="async">
+            <img class="ac-frame" src="assets/cinema/view-05.webp" alt="" width="512" height="342" decoding="async">
+            <img class="ac-frame" src="assets/cinema/view-06.webp" alt="" width="512" height="342" decoding="async">
+          </figure>
+          <p class="ac-visual-caption"><b>Porsche 911 Turbo S</b><span>Визуализация · не объявление</span></p>
+        </div>
+      </div>
+      <div class="ac-controls">
+        <div class="ac-scrollhint"><span aria-hidden="true">↓</span> Листайте, чтобы узнать<br>как проходит заказ</div>
+        <div class="ac-nav" role="group" aria-label="Этапы заказа">
+          <button type="button" class="ac-step" aria-current="step"><small>01</small>Автомобиль</button>
+          <button type="button" class="ac-step"><small>02</small>Подбор</button>
+          <button type="button" class="ac-step"><small>03</small>Проверка</button>
+          <button type="button" class="ac-step"><small>04</small>Покупка</button>
+          <button type="button" class="ac-step"><small>05</small>Доставка</button>
+          <button type="button" class="ac-step"><small>06</small>Выдача</button>
+        </div>
       </div>
     </div>
   </div>
 </section>
+</div>
+<div class="opening-cinema at-photo-opening">
 <section class="section import-ad order-destinations" id="import">
  <div class="container">
   <div class="import-strip-heading">
@@ -763,5 +812,6 @@ fetchStockFeed('data/cars.json').then(available=>{
 
 <script src="assets/service-tools.js?v=20261211-separate" defer></script>
 <script src="assets/premium-growth.js?v=20261208" defer></script>
+<script src="assets/cinema/cinema.js?v=1" defer></script>
 </body>
 </html>
