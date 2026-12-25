@@ -20,7 +20,7 @@
      return;
    }
    vin.value=value; vinout.textContent=value;
-   telegram.href='https://t.me/+79192826666?text='+encodeURIComponent('Здравствуйте! Хочу проверить историю автомобиля в России через TOPCAR CHECK. VIN: '+value+'.');
+   telegram.href='https://t.me/+79192826666';
    ready.hidden=false; ready.focus();
  });
  copy.addEventListener('click',async()=>{

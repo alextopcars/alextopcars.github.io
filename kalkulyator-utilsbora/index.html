@@ -21,13 +21,13 @@
   <section class="calc-section">
    <h3>01 / Автомобиль</h3>
    <div class="calc-fields-grid">
-    <label class="calc-field calc-field--wide">Марка и модель<input name="make" type="text" required maxlength="120" placeholder="Например, BMW X5"></label>
-    <label class="calc-field">Год выпуска<input name="year" type="number" min="1980" max="2026" step="1" required placeholder="2022"></label>
+    <label class="calc-field calc-field--wide">Марка и модель<input id="make" type="text" required maxlength="120" placeholder="Например, BMW X5"></label>
+    <label class="calc-field">Год выпуска<input id="year" type="number" min="1980" max="2026" step="1" required placeholder="2022"></label>
     <label class="calc-field">Тип двигателя
-     <select name="engine" required><option value="petrol">Бензин</option><option value="diesel">Дизель</option><option value="hybrid">Гибрид</option><option value="electric">Электро</option></select>
+     <select id="engine" required><option value="petrol">Бензин</option><option value="diesel">Дизель</option><option value="hybrid">Гибрид</option><option value="electric">Электро</option></select>
     </label>
-    <label class="calc-field">Объём двигателя, см³<input name="cc" type="number" min="1" max="10000" step="1" placeholder="1998"></label>
-    <label class="calc-field">Мощность, л.с.<input name="hp" type="number" min="1" max="2000" step="1" required placeholder="150"></label>
+    <label class="calc-field">Объём двигателя, см³<input id="cc" type="number" min="1" max="10000" step="1" placeholder="1998"></label>
+    <label class="calc-field">Мощность, л.с.<input id="hp" type="number" min="1" max="2000" step="1" required placeholder="150"></label>
    </div>
   </section>
   <section class="calc-section">
@@ -35,11 +35,11 @@
    <p class="calc-rate-note calc-rate-note--country">Страна оформления: Россия.</p>
    <div class="calc-fields-grid">
     <label class="calc-field">Цель ввоза
-     <select name="purpose" required><option value="personal">Для личного пользования</option><option value="commercial">Коммерческий ввоз</option></select>
+     <select id="purpose" required><option value="personal">Для личного пользования</option><option value="commercial">Коммерческий ввоз</option></select>
     </label>
    </div>
    <label class="calc-eligibility" data-personal-eligibility-row>
-    <input type="checkbox" name="personalEligible" id="personalEligible">
+    <input type="checkbox" id="personalEligible">
     <span>Подтверждаю, что соблюдаю условия льготного утильсбора в РФ: ввоз для личного пользования, оформление и регистрация на меня в установленный срок, соблюдение ограничений на передачу автомобиля в течение 12 месяцев.</span>
    </label>
    <p class="calc-rate-note">Не отмечайте пункт, если не уверены в соблюдении всех условий. В таком случае будет рассчитан общий, а не льготный коэффициент.</p>
@@ -47,14 +47,14 @@
   <section class="calc-section">
    <h3>03 / Цена и валюта</h3>
    <div class="calc-fields-grid">
-    <label class="calc-field">Стоимость автомобиля<input name="price" type="number" min="1" step="100" required placeholder="Например, 25000"></label>
+    <label class="calc-field">Стоимость автомобиля<input id="price" type="number" min="1" step="100" required placeholder="Например, 25000"></label>
     <label class="calc-field">Валюта цены
-     <select name="currency" required><option value="USD">USD · доллар</option><option value="EUR">EUR · евро</option><option value="CNY">CNY · юань</option><option value="KRW">KRW · вона</option><option value="RUB">RUB · рубль</option></select>
+     <select id="currency" required><option value="USD">USD · доллар</option><option value="EUR">EUR · евро</option><option value="CNY">CNY · юань</option><option value="KRW">KRW · вона</option><option value="RUB">RUB · рубль</option></select>
     </label>
     <p class="calc-rate-note calc-cbr-status calc-field--wide" data-cbr-status role="status">Загружаю последний опубликованный курс Банка России…</p>
     <p class="calc-rate-note calc-field--wide">Источник: <a href="https://www.cbr.ru/currency_base/daily/" target="_blank" rel="noopener">Банк России</a>. Значения обновляются автоматически после публикации нового официального курса.</p>
-    <input name="priceRate" type="hidden">
-    <input name="eurRate" type="hidden">
+    <input id="priceRate" type="hidden">
+    <input id="eurRate" type="hidden">
    </div>
   </section>
   <button class="calc-submit" type="submit">Рассчитать стоимость автомобиля</button>

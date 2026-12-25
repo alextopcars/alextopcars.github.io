@@ -12,8 +12,8 @@
 <meta property="og:description" content="Я подбираю автомобили в наличии и под заказ, проверяю предложения, рассчитываю расходы и сопровождаю сделку на каждом этапе.">
 <meta property="og:type" content="website">
 <title>ALEX.TOPCARS — дизайн-превью Premium Cinematic</title>
-<link rel="icon" href="https://d2ol7oe51mr4n9.cloudfront.net/user_3KwfF8rets4xLY61zvvK7G2MV43/bd5aa2c1-864c-4cd7-8f48-8f6d13d9f0ea.png?v=20261030" type="image/png" sizes="512x512">
-<link rel="apple-touch-icon" href="https://d2ol7oe51mr4n9.cloudfront.net/user_3KwfF8rets4xLY61zvvK7G2MV43/bd5aa2c1-864c-4cd7-8f48-8f6d13d9f0ea.png?v=20261030">
+<link rel="icon" href="/assets/alextopcars-at-icon.svg" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/alextopcars-apple-touch-icon.png">
 
 
 <link href="/assets/fonts/google-fonts-local-f237cb041a.css" rel="stylesheet">
@@ -468,16 +468,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 <link rel="stylesheet" href="assets/alex-premium-cinematic.css?v=preview-05" />
 <meta property="og:image" content="https://alextopcars.github.io/assets/alex-topcars-approved-logo.png">
 <!-- Yandex.Metrika counter -->
-<script type="text/javascript">
-    (function(m,e,t,r,i,k,a){
-        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-        m[i].l=1*new Date();
-        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114014724', 'ym');
 
-    ym(114014724, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-</script>
 <style>@media(min-width:901px){.nav{gap:clamp(10px,1.3vw,23px)}}@media(min-width:901px) and (max-width:1100px){.nav{font-size:11px;gap:10px}.header-inner{gap:12px}}</style>
 <style id="readability-refresh">
 
@@ -525,9 +516,9 @@ button,a{-webkit-tap-highlight-color:transparent}
 @media screen and (max-width:360px){.hero-actions{grid-template-columns:1fr}.stock-car-actions a{font-size:13px}}
 
 </style>
-</head>
+<link rel="stylesheet" href="/assets/privacy-controls.css?v=20261225"></head>
 <body data-design-preview="true">
-<noscript><div><img src="https://mc.yandex.ru/watch/114014724" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+
 <!-- /Yandex.Metrika counter -->
 
 <header class="header approved-header">
@@ -659,17 +650,17 @@ button,a{-webkit-tap-highlight-color:transparent}
   <section class="calc-section">
    <h3>01 / Автомобиль</h3>
    <div class="calc-fields-grid">
-    <label class="calc-field">Марка автомобиля<input name="make" type="text" required maxlength="60" placeholder="Например, BMW"></label>
-    <label class="calc-field">Модель<input name="model" type="text" maxlength="80" placeholder="Например, X5"></label>
-    <label class="calc-field">Год выпуска<input name="year" type="number" min="1980" max="2026" step="1" required placeholder="2022"></label>
+    <label class="calc-field">Марка автомобиля<input id="make" type="text" required maxlength="60" placeholder="Например, BMW"></label>
+    <label class="calc-field">Модель<input id="model" type="text" maxlength="80" placeholder="Например, X5"></label>
+    <label class="calc-field">Год выпуска<input id="year" type="number" min="1980" max="2026" step="1" required placeholder="2022"></label>
     <label class="calc-field">Страна покупки
-     <select name="origin"><option value="Корея">Корея</option><option value="Китай">Китай</option><option value="Европа">Европа</option><option value="Другая страна">Другая страна</option></select>
+     <select id="origin"><option value="Корея">Корея</option><option value="Китай">Китай</option><option value="Европа">Европа</option><option value="Другая страна">Другая страна</option></select>
     </label>
     <label class="calc-field">Тип двигателя
-     <select name="engine" required><option value="petrol">Бензин</option><option value="diesel">Дизель</option><option value="hybrid">Гибрид</option><option value="electric">Электро</option></select>
+     <select id="engine" required><option value="petrol">Бензин</option><option value="diesel">Дизель</option><option value="hybrid">Гибрид</option><option value="electric">Электро</option></select>
     </label>
-    <label class="calc-field">Объём двигателя, см³<input name="cc" type="number" min="1" max="10000" step="1" placeholder="1998"></label>
-    <label class="calc-field">Мощность, л.с.<input name="hp" type="number" min="1" max="2000" step="1" required placeholder="150"></label>
+    <label class="calc-field">Объём двигателя, см³<input id="cc" type="number" min="1" max="10000" step="1" placeholder="1998"></label>
+    <label class="calc-field">Мощность, л.с.<input id="hp" type="number" min="1" max="2000" step="1" required placeholder="150"></label>
    </div>
   </section>
   <section class="calc-section">
@@ -677,11 +668,11 @@ button,a{-webkit-tap-highlight-color:transparent}
    <p class="calc-rate-note calc-rate-note--country">Страна оформления: Россия.</p>
    <div class="calc-fields-grid">
     <label class="calc-field">Цель ввоза
-     <select name="purpose" required><option value="personal">Для личного пользования</option><option value="commercial">Коммерческий ввоз</option></select>
+     <select id="purpose" required><option value="personal">Для личного пользования</option><option value="commercial">Коммерческий ввоз</option></select>
     </label>
    </div>
    <label class="calc-eligibility" data-personal-eligibility-row>
-    <input type="checkbox" name="personalEligible" id="personalEligible">
+    <input type="checkbox" id="personalEligible">
     <span>Подтверждаю, что соблюдаю условия льготного утильсбора в РФ: ввоз для личного пользования, оформление и регистрация на меня в установленный срок, соблюдение ограничений на передачу автомобиля в течение 12 месяцев.</span>
    </label>
    <p class="calc-rate-note">Не отмечайте пункт, если не уверены в соблюдении всех условий. В таком случае будет рассчитан общий, а не льготный коэффициент.</p>
@@ -689,13 +680,13 @@ button,a{-webkit-tap-highlight-color:transparent}
   <section class="calc-section">
    <h3>03 / Стоимость и курсы</h3>
    <div class="calc-fields-grid">
-    <label class="calc-field">Стоимость автомобиля<input name="price" type="number" min="1" step="100" required placeholder="Например, 25000"></label>
+    <label class="calc-field">Стоимость автомобиля<input id="price" type="number" min="1" step="100" required placeholder="Например, 25000"></label>
     <label class="calc-field">Валюта цены
-     <select name="currency" required><option value="USD">USD · доллар</option><option value="EUR">EUR · евро</option><option value="CNY">CNY · юань</option><option value="KRW">KRW · вона</option><option value="RUB">RUB · рубль</option></select>
+     <select id="currency" required><option value="USD">USD · доллар</option><option value="EUR">EUR · евро</option><option value="CNY">CNY · юань</option><option value="KRW">KRW · вона</option><option value="RUB">RUB · рубль</option></select>
     </label>
-    <label class="calc-field"><span data-price-rate-label>Курс USD → RUB</span><input name="priceRate" type="number" min="0.000001" step="0.000001" required placeholder="Курс на дату расчёта"><small>Сколько рублей стоит 1 единица выбранной валюты.</small></label>
-    <label class="calc-field"><span data-eur-rate-label>Курс EUR → RUB</span><input name="eurRate" type="number" min="0.000001" step="0.000001" placeholder="Курс евро"><small>Нужен для расчёта единой ставки ЕАЭС. Вводится вручную на дату декларирования.</small></label>
-    <label class="calc-field calc-field--wide">Доставка и страхование до таможни, в валюте оформления<input name="freight" type="number" min="0" step="100" value="0" placeholder="0"></label>
+    <label class="calc-field"><span data-price-rate-label>Курс USD → RUB</span><input id="priceRate" type="number" min="0.000001" step="0.000001" required placeholder="Курс на дату расчёта"><small>Сколько рублей стоит 1 единица выбранной валюты.</small></label>
+    <label class="calc-field"><span data-eur-rate-label>Курс EUR → RUB</span><input id="eurRate" type="number" min="0.000001" step="0.000001" placeholder="Курс евро"><small>Нужен для расчёта единой ставки ЕАЭС. Вводится вручную на дату декларирования.</small></label>
+    <label class="calc-field calc-field--wide">Доставка и страхование до таможни, в валюте оформления<input id="freight" type="number" min="0" step="100" value="0" placeholder="0"></label>
    </div>
   </section>
   <button class="calc-submit" type="submit">Рассчитать стоимость автомобиля</button>
@@ -776,7 +767,7 @@ button,a{-webkit-tap-highlight-color:transparent}
    <article class="map-card">
     <h3>Где меня найти</h3>
     <p>Я принимаю в Белгороде, в районе Гражданского проспекта. На карте отмечен ориентир; перед визитом напишите мне, чтобы уточнить точное место и вход.</p>
-    <div class="map-frame"><iframe title="Яндекс Карта — alex.topcars, Белгород" src="https://yandex.ru/map-widget/v1/?ll=36.603%2C50.593&amp;z=16" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <div class="map-frame"><button type="button" class="at-widget-open" data-at-widget-url="https://yandex.ru/map-widget/v1/?ll=36.603%2C50.593&amp;z=16"><strong>Загрузить карту</strong><small>Откроется внешний сервис Яндекса</small></button><iframe title="Яндекс Карта — alex.topcars, Белгород" data-at-widget hidden style="display:none" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe></div>
     <p class="map-caption">Карта показывает район расположения. Для точного маршрута и организации встречи свяжитесь со мной.</p>
     <a href="https://yandex.ru/maps/org/67319503204/" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах ↗</a>
     <a href="https://t.me/+79192826666" target="_blank" rel="noopener noreferrer">Написать мне в Telegram ↗</a>
@@ -791,7 +782,7 @@ button,a{-webkit-tap-highlight-color:transparent}
   <nav class="footer-links" aria-label="Навигация в подвале"><a href="#home">Главная</a><a href="#import">Под заказ</a><a href="#catalog">В наличии</a><a href="#services">Комиссия</a><a href="/credit/">Автокредит</a><a href="/check/">Проверка авто</a><a href="#contacts">Отзывы и карта</a></nav>
   <div class="footer-social"><a href="https://t.me/alex_topcars" target="_blank" rel="noopener">Telegram-канал ↗</a><a href="https://www.instagram.com/alex.topcars/" target="_blank" rel="noopener">Instagram ↗</a></div>
  </div>
- <div class="container footer-bottom"><span>© <span id="year"></span> ALEX.TOPCARS. Все права защищены.</span><span><a href="privacy.html?v=20261128c">Политика конфиденциальности</a> · <a href="tel:+79192826666">+7 919 282-66-66</a></span></div>
+ <div class="container footer-bottom"><span>© <span id="footerYear"></span> ALEX.TOPCARS. Все права защищены.</span><span><a href="privacy.html?v=20261128c">Политика конфиденциальности</a> · <a href="tel:+79192826666">+7 919 282-66-66</a></span></div>
 </footer>
 <script>
 const menuToggle=document.getElementById('menuToggle');
@@ -813,7 +804,7 @@ document.addEventListener('keydown',event=>{
 document.addEventListener('pointerdown',event=>{
  if(mainNav.classList.contains('open')&&!mainNav.contains(event.target)&&!menuToggle.contains(event.target))setMobileMenu(false);
 });
-document.getElementById('year').textContent=new Date().getFullYear();
+document.getElementById('footerYear').textContent=new Date().getFullYear();
 const stockGrid=document.getElementById('stockGrid');
 const stockCount=document.getElementById('stockCount');
 const channelUrl='https://t.me/alex_topcars';
@@ -982,5 +973,5 @@ Promise.allSettled([
 <script src="assets/catalog-groups.js?v=20261129-v4" defer></script>
 <script src="assets/approved-home.js?v=20261129-v5" defer></script>
 <script src="assets/auto-import-calculator.js?v=20261130-russia-only-v1" defer></script>
-</body>
+<script src="/assets/privacy-controls.js?v=20261225" defer></script></body>
 </html>

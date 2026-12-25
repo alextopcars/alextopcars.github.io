@@ -8,8 +8,13 @@ on:
       - credit/**
       - assets/credit.js
       - assets/credit.css
+      - assets/privacy-controls.js
+      - assets/privacy-controls.css
       - index.html
       - privacy.html
+      - vykup/index.html
+      - check/**
+      - kalkulyator-utilsbora/index.html
       - sitemap.xml
       - .github/workflows/credit-verify.yml
   workflow_dispatch:
@@ -26,12 +31,15 @@ jobs:
         run: |
           node --check assets/credit.js
           node --check assets/approved-home.js
-      - name: Verify safe credit application and working navigation
+          node --check assets/privacy-controls.js
+          node --check check/report.js
+      - name: Verify local calculation and working navigation
         run: |
           python3 - <<'PY'
           from html.parser import HTMLParser
           from pathlib import Path
           import xml.etree.ElementTree as ET
+          import re
           class Scan(HTMLParser):
               def __init__(self):
                   super().__init__();self.ids=set();self.links=set();self.inputs={};self.forms=[]
@@ -46,29 +54,39 @@ jobs:
           js=Path('assets/credit.js').read_text(encoding='utf8')
           privacy=Path('privacy.html').read_text(encoding='utf8')
           consent=Path('credit/consent.html').read_text(encoding='utf8')
+          controls=Path('assets/privacy-controls.js').read_text(encoding='utf8')
           a=Scan();a.feed(home)
           c=Scan();c.feed(credit)
           assert '/credit/' in a.links
           assert 'stock-car-credit' in home
-          for i in ['creditApplication','carPrice','downPayment','termMonths','annualRate','creditName','creditContact','creditConsent','creditStatus','loanAmount','monthlyPayment']:
+          for i in ['creditApplication','carPrice','downPayment','termMonths','annualRate','creditCall','loanAmount','monthlyPayment']:
               assert i in c.ids, i
-          assert c.inputs['creditConsent'].get('type')=='checkbox'
-          assert 'required' in c.inputs['creditConsent']
+          for i in ['creditName','creditContact','creditSubmit','creditConsent']:
+              assert i not in c.ids, i
+          assert not c.forms
           assert 'https://www.tbank.ru/loans/auto-loan/' in c.links
           assert 'https://www.sberbank.ru/ru/person/credits/money/avtokredit' in c.links
+          assert 'tel:+79192826666' in c.links
           assert 'consent.html' in c.links
           assert '../privacy.html' in c.links
-          assert 'alex-topcars-lead-bot-mg47.onrender.com/website/lead' in js
-          assert 'direction:\'Подбор автомобиля\'' in js
-          assert 'personalDataConsent:true' in js
-          assert 'consentVersion' in js
-          assert 'Не удалось подтвердить отправку заявки' in js
-          assert 'паспорт' in credit.lower()
-          assert 'не передаётся непосредственно в банк' in privacy
-          assert 'не отправляется напрямую в банки' in consent
-          assert '<form' in credit
+          assert not re.search(r'fetch\s*\(|XMLHttpRequest|sendBeacon|onrender\.com', js)
+          assert 'monthlyRate' in js and 'Math.pow' in js
+          assert 'приостановлен' in privacy
+          assert 'временно отключена' in consent
+          assert 'Оценивайте свои финансовые возможности и риски' in credit
+          assert 'webvisor:false' in controls and "choice !== 'allow'" in controls
+          for p in Path('.').rglob('*.html'):
+              if '.git' not in p.parts:
+                  s=p.read_text(encoding='utf8')
+                  assert 'mc.yandex.ru/metrika/tag.js' not in s and 'mc.yandex.ru/watch/' not in s, p
+                  assert 'fonts.googleapis.com' not in s and 'fonts.gstatic.com' not in s, p
+          buyout=Path('vykup/index.html').read_text(encoding='utf8')
+          v=re.search(r'<form id="valuation">.*?</form>',buyout,re.S).group()
+          assert not re.search(r'<(?:input|select|textarea)\b[^>]*\bname=',v)
+          assert 'id="valuation-submit" type="submit" disabled' in v
+          assert "send.href='https://t.me/+79192826666';" in buyout
           assert Path('assets/credit.css').exists()
           root=ET.parse('sitemap.xml').getroot()
           assert any((e.text or '').strip()=='https://alextopcars.github.io/credit/' for e in root.iter() if e.tag.endswith('loc'))
-          print('Credit page, form, bank links, consent, privacy and sitemap verified')
+          print('Credit calculator, bank links, privacy controls, buyout and sitemap verified')
           PY

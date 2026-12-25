@@ -1,4 +1,4 @@
-/* ALEX.TOPCARS credit pre-application: never submit identity documents or banking data.
+/* ALEX.TOPCARS local credit estimator: no contact fields, network requests or submission.
  * Bank credit applications occur independently on official bank websites.
  */
 (() => {
@@ -12,12 +12,7 @@
   const amountOutput=document.getElementById('loanAmount');
   const monthOutput=document.getElementById('monthlyPayment');
   const calcError=document.getElementById('calcError');
-  const status=document.getElementById('creditStatus');
-  const submit=document.getElementById('creditSubmit');
-  const consent=document.getElementById('creditConsent');
   const formatter=new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',maximumFractionDigits:0});
-  const LEAD_API_URL='https://alex-topcars-lead-bot-mg47.onrender.com/website/lead';
-  const consentVersion='credit-2026-12-14';
 
   const params=new URLSearchParams(location.search);
   const car=params.get('car');
@@ -54,78 +49,4 @@
   }
   [priceInput,downInput,monthsInput,rateInput].forEach(input=>input.addEventListener('input',update));
   update();
-  function getBudget(n){
-    return n<=2000000?'До 2 млн ₽':n<=3000000?'2–3 млн ₽':n<=5000000?'3–5 млн ₽':'5 млн ₽ и выше';
-  }
-  function setStatus(message,error=false){
-    status.replaceChildren();
-    status.className=error?'status error':'status';
-    status.textContent=message;
-    status.hidden=false;
-  }
-  form.addEventListener('submit',async e=>{
-    e.preventDefault();
-    if(!form.reportValidity())return;
-    if(!consent.checked){consent.reportValidity();return;}
-    const n=update();
-    if(!n.valid){downInput.reportValidity();return;}
-    const values=new FormData(form);
-    const trap=String(values.get('website')||'').trim();
-    if(trap)return;
-    const name=String(values.get('creditName')||'').trim();
-    const contact=String(values.get('creditContact')||'').trim();
-    const carName=String(values.get('carName')||'').trim();
-    if(!name||!contact){setStatus('Укажите имя и контакт.',true);return;}
-    const date=new Date().toISOString();
-    const details=[
-      'ПРЕДВАРИТЕЛЬНАЯ ЗАЯВКА НА АВТОКРЕДИТ (не заявка в банк)',
-      'Автомобиль: '+(carName||'Не выбран'),
-      'Цена автомобиля: '+formatter.format(n.price),
-      'Первоначальный взнос: '+formatter.format(n.down),
-      'Желаемая сумма кредита: '+formatter.format(n.amount),
-      'Срок: '+n.months+' мес.',
-      n.rate===null?'Ставка: не указана':'Ставка для примера: '+n.rate+'% годовых (не предложение банка)',
-      'Отдельное согласие на обработку данных для консультации: да',
-      'Версия согласия: '+consentVersion,
-      'Дата согласия (браузер): '+date,
-      'Передача заявления в банк не запрашивалась'
-    ].join('\n');
-    const payload={
-      name,contact,
-      budget:getBudget(n.price),
-      direction:'Подбор автомобиля',
-      details,
-      website:'',
-      personalDataConsent:true,
-      consentVersion,
-      consentGivenAt:date
-    };
-    status.hidden=true;
-    submit.disabled=true;
-    const previous=submit.textContent;
-    submit.textContent='Отправляю заявку…';
-    const controller=new AbortController();
-    const timeout=setTimeout(()=>controller.abort(),18000);
-    try{
-      const response=await fetch(LEAD_API_URL,{
-        method:'POST',
-        headers:{'Content-Type':'application/json'},
-        body:JSON.stringify(payload),
-        signal:controller.signal
-      });
-      const result=await response.json().catch(()=>({}));
-      if(!response.ok||result.ok!==true)throw new Error('Сервис заявок не подтвердил получение.');
-      document.getElementById('creditName').value='';
-      document.getElementById('creditContact').value='';
-      consent.checked=false;
-      setStatus('Предварительная заявка принята сервисом сайта. Я свяжусь с вами по указанному контакту. Для подачи заявления непосредственно в банк воспользуйтесь ссылками ниже.');
-    }catch(error){
-      setStatus('Не удалось подтвердить отправку заявки. Попробуйте ещё раз или свяжитесь со мной по телефону +7 919 282 66 66.',true);
-      console.warn('Предварительная кредитная заявка не отправлена:',error?.message);
-    }finally{
-      clearTimeout(timeout);
-      submit.disabled=false;
-      submit.textContent=previous;
-    }
-  });
 })();
