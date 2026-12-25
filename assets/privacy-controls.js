@@ -61,11 +61,13 @@
     const settings=el('button','at-privacy-settings','Настройки аналитики');settings.id='atPrivacySettings';settings.type='button';settings.setAttribute('aria-controls',panel.id);
     settings.setAttribute('aria-expanded','false');
     const footer=document.querySelector('footer')||document.body; const holder=el('div','at-privacy-settings-holder');holder.append(settings);footer.append(holder);
-    const show=()=>{panel.hidden=false;settings.setAttribute('aria-expanded','true');deny.focus();};
+    let settingsOpened=false;
+    const show=()=>{settingsOpened=true;panel.hidden=false;settings.setAttribute('aria-expanded','true');deny.focus({preventScroll:true});};
+    const restoreFocus=()=>{if(settingsOpened){settings.focus({preventScroll:true});settingsOpened=false;}};
     const hide=()=>{panel.hidden=true;settings.setAttribute('aria-expanded','false');};
     settings.addEventListener('click',show);
-    allow.addEventListener('click',()=>{saveChoice('allow');hide();enableAnalytics();settings.focus();});
-    deny.addEventListener('click',()=>{const wasStarted=started;saveChoice('deny');cleanMetrikaStorage();hide();if(wasStarted){location.reload();return;}settings.focus();});
+    allow.addEventListener('click',()=>{saveChoice('allow');hide();enableAnalytics();restoreFocus();});
+    deny.addEventListener('click',()=>{const wasStarted=started;saveChoice('deny');cleanMetrikaStorage();hide();if(wasStarted){location.reload();return;}restoreFocus();});
     if(choice==='allow') enableAnalytics();
     else {cleanMetrikaStorage(); if(choice===null) {panel.hidden=false;settings.setAttribute('aria-expanded','true');}}
     if(location.hash==='#atPrivacySettings') show();
