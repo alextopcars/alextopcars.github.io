@@ -2,7 +2,7 @@
   "source": "https://www.cbr.ru/scripts/XML_daily.asp",
   "baseCurrency": "RUB",
   "date": "2026-12-26",
-  "fetchedAt": "2026-12-25T17:48+03:00",
+  "fetchedAt": "2026-12-25T23:34+03:00",
   "rates": {
     "RUB": 1.0,
     "USD": 81.904,
